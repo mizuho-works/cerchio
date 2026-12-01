@@ -9,6 +9,16 @@
   <title>Cerchio（チェルキオ）｜サッカー大会・リーグ運営、海外交流、選手・指導者サポート</title>
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
+<style>
+.about-copy .rep-name, .rep-profile .rep-name { color: inherit; font-size: clamp(1.35rem, 3.15vw, 2rem); margin: 0 0 .55rem; line-height: 1.35; }
+.about-copy h4, .rep-profile h4 { color: inherit; margin: 1.15rem 0 0; font-size: 1rem; }
+.about-copy .organization-name, .rep-profile .organization-name { color: inherit; border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1.2rem; }
+.service details > p { margin: .55rem 0 .85rem; }
+.hero-copy { text-wrap: pretty; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem 1.1rem; }
+.secondary-action { font-size: .95rem; font-weight: 750; text-underline-offset: .3em; }
+.service details > p { color: var(--muted); }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">本文へ移動</a>
@@ -25,49 +35,38 @@
       <div class="wrap hero-inner">
         <p class="hero-label">サッカー大会・リーグ運営</p>
         <h1 id="hero-title">サッカーの大会をつくり、<br>チームと選手をつなぐ。</h1>
-        <p class="hero-copy">関西での大会・リーグの運営をはじめ、海外チームとの交流、選手の進路相談、試合運営アプリの開発まで。Cerchioはサッカーの現場を支えます。</p>
-        <div class="actions"><a class="button primary" href="#events">大会・リーグを見る</a><a class="button outline" href="#contact">お問い合わせ</a></div>
+        <p class="hero-copy">サッカー大会・リーグの企画と運営を中心に、海外チーム・選手の受け入れ、選手・指導者のサポート、大会運営アプリの開発・販売を行っています。</p>
+        <div class="actions"><a class="button primary" href="#services">ご相談いただけること</a><a class="secondary-action" href="#events">大会・リーグを見る</a></div>
       </div>
       <small class="image-credit">イメージ画像</small>
     </section>
 
     <section class="section wrap" id="services" aria-labelledby="services-title">
       <header class="section-head">
-        <h2 id="services-title">事業内容</h2>
-        <p>大会の運営から選手・指導者へのサポートまで、<br class="desktop-break">ご相談の内容に合わせてお手伝いします。</p>
+        <h2 id="services-title">ご相談いただけること</h2>
       </header>
       <div class="service-grid">
-        <article class="service">
-          <h3>大会・リーグの企画・運営</h3>
-          <p>サッカー大会や交流試合の企画・運営を行います。既存の公式戦や招待大会の運営も請け負い、主催者や大会担当者の負担を軽くします。</p>
-          <a class="text-link" href="#events">大会・リーグを見る</a>
+        <article class="service" id="service-events">
+          <h3>大会を開きたい・運営を任せたい</h3>
+          <p>サッカー大会や交流試合の企画・運営を行います。すでに開催されている公式戦や招待大会の運営もお引き受けします。</p>
+          <a class="text-link" data-topic="大会・リーグ運営" href="#contact">大会運営について相談する</a>
         </article>
-        <article class="service">
-          <h3>海外チーム・選手の受け入れ</h3>
-          <p>海外チームが日本で試合を行う際に、対戦相手を調整します。日本でプレーしたい海外選手には、チームの紹介や練習参加をサポートします。性別や年代を問わずご相談いただけます。</p>
+        <article class="service" id="service-exchange">
+          <h3>海外チーム・選手の受け入れを相談したい</h3>
+          <p>来日する海外チームの対戦相手を調整します。日本でプレーしたい海外選手には、チームを紹介し、練習参加をサポートします。</p>
+          <details><summary>受け入れの対象</summary><p>チーム・選手ともに、性別や年代を問わずご相談いただけます。</p></details>
           <a class="text-link" data-topic="海外チーム・選手の受け入れ" href="#contact">受け入れについて相談する</a>
         </article>
-        <article class="service">
-          <h3>選手・指導者へのサポート</h3>
-          <p>選手の進路、個人やチームのプレー、日々の指導について、課題に応じたアドバイスを行います。</p>
-          <details><summary>サポート内容を見る</summary>
-            <dl>
-              <dt>サッカーの進路相談</dt><dd>性別を問わず、主に8歳から22歳までの選手に、サッカーの進路についてアドバイスします。</dd>
-              <dt>プレー分析・指導</dt><dd>選手個人やチームのプレーを分析し、その内容をもとにアドバイスや指導を行います。</dd>
-              <dt>指導者へのアドバイス</dt><dd>プロ・アマチュアを問わず、指導者の方が現場で抱えている課題について、解決に向けたアドバイスを行います。</dd>
-            </dl>
-          </details>
+        <article class="service" id="service-support">
+          <h3>進路・プレー・指導について相談したい</h3>
+          <p>選手の進路相談、個人やチームのプレー分析・指導、指導者へのアドバイスを行います。</p>
+          <details><summary>サポート内容を見る</summary><dl><dt>サッカーの進路相談</dt><dd>性別を問わず、主に8歳から22歳までの選手の進路についてアドバイスします。</dd><dt>プレー分析・指導</dt><dd>選手個人やチームのプレーを分析し、その内容をもとにアドバイスや指導を行います。</dd><dt>指導者へのアドバイス</dt><dd>プロ・アマチュアを問わず、サッカー指導者の方が現場で抱えている課題について、解決に向けたアドバイスを行います。</dd></dl></details>
           <a class="text-link" data-topic="進路・プレー・指導の相談" href="#contact">進路・プレー・指導について相談する</a>
         </article>
-        <article class="service">
-          <h3>サッカー運営アプリ</h3>
-          <p>試合の公式記録や大会結果の集計に使えるアプリを開発・販売しています。</p>
-          <details><summary>アプリの機能を見る</summary>
-            <dl>
-              <dt>サッカー公式記録作成アプリ</dt><dd>公式記録をスマートフォンで入力し、PDFで出力できます。得点者、警告・退場の対象選手、チーム順位を自動集計します。</dd>
-              <dt>大会トーナメント表・リーグ戦表作成アプリ</dt><dd>試合結果を入力すると、トーナメント表やリーグ戦表が自動で作成されます。PDF出力とWeb公開に対応しています。</dd>
-            </dl>
-          </details>
+        <article class="service" id="service-apps">
+          <h3>試合の記録や結果集計を効率化したい</h3>
+          <p>スマートフォンで公式記録を作るアプリと、試合結果からトーナメント表やリーグ戦表を作るアプリを開発・販売しています。</p>
+          <details><summary>アプリの機能を見る</summary><dl><dt>サッカー公式記録作成アプリ</dt><dd>公式記録をスマートフォンで入力してPDFで出力できます。得点者、警告・退場の対象選手、チーム順位は自動で集計します。</dd><dt>大会トーナメント表・リーグ戦表作成アプリ</dt><dd>試合結果からトーナメント表やリーグ戦表を自動作成します。作成した表はPDFで出力でき、Webでの公開にも対応しています。</dd></dl></details>
           <a class="text-link" data-topic="アプリ" href="#contact">アプリについて問い合わせる</a>
         </article>
       </div>
@@ -76,8 +75,8 @@
     <section class="section events" id="events" aria-labelledby="events-title">
       <div class="wrap events-layout">
         <header class="section-head">
-          <h2 id="events-title">大会・リーグ</h2>
-          <p>女子ユースの交流試合やリーグ戦、復興支援のチャリティー大会など、関わりのある大会・リーグをご紹介します。</p>
+          <h2 id="events-title">関わってきた大会・リーグ</h2>
+          <p>女子ユースの交流試合やリーグ戦、復興支援のチャリティー大会など、関わってきた大会・リーグをご紹介します。</p>
           <a class="button primary" data-topic="大会・リーグ運営" href="#contact">大会運営について相談する</a>
         </header>
         <div class="event-list">
@@ -90,13 +89,15 @@
     </section>
 
     <section class="section wrap about" id="about" aria-labelledby="about-title">
-      <header>
-        <p class="section-label">Cerchioについて</p>
-        <h2 id="about-title">サッカーを通じて、<br>人の輪を広げる。</h2>
+      <header class="section-head">
+        <h2 id="about-title">代表紹介</h2>
       </header>
       <div class="about-copy">
-        <p>Cerchio（チェルキオ）は、イタリア語で「円」や「輪」を意味します。</p>
-        <p>大会でチーム同士が出会う。海外の選手が日本のチームの練習に参加する。選手が自分の進路を考え、指導者がチームの課題を相談する。Cerchioは、サッカーを通じて生まれるこうした出会いや機会を、大会運営や一人ひとりへのサポートを通じて支えています。</p>
+        <h3 class="rep-name">天野 泰男</h3>
+        <p>大阪体育大学卒業後、神戸FCで主に小・中学生年代を指導し、神戸市少年選抜の監督を務めました。その後、日本女子サッカーリーグの田崎ペルーレでコーチ、監督を歴任。フレスカではイタリアの育成方法を研究し、チームの指導に取り入れました。ヴィッセル神戸を経て、2007年に大阪桐蔭高等学校に着任しました。</p>
+        <h4>指導で大切にしてきたこと</h4>
+        <p>「自分で考え、自分で判断し、自分で行動する人間に育てる」ことを指導理念としています。</p>
+        <p class="organization-name">Cerchio（チェルキオ）は、イタリア語で「円」や「輪」を意味します。</p>
       </div>
     </section>
 
@@ -104,7 +105,7 @@
       <div class="wrap contact-layout">
         <header class="section-head">
           <h2 id="contact-title">お問い合わせ</h2>
-          <p>大会・リーグの運営や、海外チーム・選手の受け入れ、進路相談、プレー分析、アプリについてご相談いただけます。</p>
+          <p>大会・リーグの運営や、海外チーム・選手の受け入れ、進路相談、プレー分析、アプリについてご相談いただけます。大会の開催時期や参加チーム数、相談したい内容など、分かる範囲でお聞かせください。</p>
         </header>
         <form id="contact-form">
           <p class="form-note" id="form-note">比較用のフォームです。入力した内容は送信されません。</p>

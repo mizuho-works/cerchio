@@ -358,6 +358,27 @@ a{color:inherit}
   .ft nav ul{grid-template-columns:1fr 1fr;gap:10px 24px}
 }
 </style>
+<style>
+.about-copy .rep-name, .rep-profile .rep-name { color: inherit; font-size: clamp(1.35rem, 3.15vw, 2rem); margin: 0 0 .55rem; line-height: 1.35; }
+.about-copy h4, .rep-profile h4 { color: inherit; margin: 1.15rem 0 0; font-size: 1rem; }
+.about-copy .organization-name, .rep-profile .organization-name { color: inherit; border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1.2rem; }
+.service details > p { margin: .55rem 0 .85rem; }
+.hero-copy { text-wrap: pretty; }
+.svc-entry { grid-template-columns: minmax(2.7rem, .25fr) minmax(0, 1.1fr) minmax(0, 1.55fr); align-items:start; scroll-margin-top: 6rem; }
+.svc-entry:hover { padding-left: 0; }
+.svc-entry .svc-info p { font-size: 1rem; line-height: 1.8; }
+.svc-info details { margin: .75rem 0; }
+.svc-info summary { cursor: pointer; font-weight: 750; }
+.svc-info dl { margin: .45rem 0; }
+.svc-info dt { font-weight: 750; }
+.svc-info dd { margin: 0 0 .7rem; }
+.svc-info a { display: inline-block; margin-top: .55rem; text-underline-offset: .25em; }
+.fx { grid-template-columns: minmax(8rem, 180px) minmax(0, 1fr); }
+.rep-profile { line-height: 1.9; }
+@media (max-width: 850px) { .svc-entry { grid-template-columns: 2.5rem minmax(0,1fr); } .svc-info { grid-column: 2; } }
+@media (max-width: 650px) { .fx { grid-template-columns: 1fr; } }
+
+  </style>
 </head>
 <body>
 
@@ -380,7 +401,7 @@ a{color:inherit}
         <li><a href="#international">海外受け入れ</a></li>
         <li><a href="#consult">相談・指導</a></li>
         <li><a href="#apps">アプリ</a></li>
-        <li><a href="#company">会社概要</a></li>
+        <li><a href="#company">代表紹介</a></li>
         <li class="cta"><a href="#contact">お問い合わせ</a></li>
       </ul>
     </nav>
@@ -412,10 +433,10 @@ a{color:inherit}
   <div class="wrap">
     <p class="kicker">CIRCLE OF FOOTBALL</p>
     <h1><span class="nw">サッカーで</span><span class="nw">つながる<em>輪</em>を、</span><br><span class="nw">もっと大きく。</span></h1>
-    <p class="hero-sub"><strong>Cerchio（チェルキオ）は、イタリア語で「輪」。</strong><br>大会づくりから選手の進路まで、サッカーに関わる人と人をつなぐ仕事をしています。</p>
+    <p class="hero-sub">サッカー大会・リーグの企画と運営を中心に、海外チーム・選手の受け入れ、選手・指導者のサポート、大会運営アプリの開発・販売を行っています。</p>
     <div class="hero-cta">
-      <a href="#services" class="btn btn-acc">事業内容を見る<span class="arw"></span></a>
-      <a href="#contact" class="btn btn-line">お問い合わせ<span class="arw"></span></a>
+      <a href="#services" class="btn btn-acc">ご相談いただけること<span class="arw"></span></a>
+      <a href="#events" class="btn btn-line">大会・リーグを見る<span class="arw"></span></a>
     </div>
   </div>
   <div class="scroll-hint">SCROLL</div>
@@ -428,56 +449,52 @@ a{color:inherit}
   </div>
 </div>
 
-<!-- ================= SCOREBOARD ================= -->
-<section class="score">
-  <div class="wrap rv">
-    <div class="score-top">
-      <h2>数字で見る、Cerchioの大会</h2>
-      <small>※直近の開催実績です。</small>
-    </div>
-    <div class="score-grid">
-      <div class="score-cell">
-        <p class="ev">なでしこU-15/U-18/U-20<br>交流試合 in 関西</p>
-        <p class="num"><span class="pre">約</span>60<small>チーム</small></p>
-        <p class="sub2">260<small>試合</small></p>
-      </div>
-      <div class="score-cell">
-        <p class="ev">U-18女子サッカー<br>リーグ関西</p>
-        <p class="num"><span class="pre">約</span>30<small>チーム</small></p>
-        <p class="sub2">150<small>試合</small></p>
-      </div>
-      <div class="score-cell">
-        <p class="ev">能登復興支援 女子サッカー<br>（U-18）チャリティー大会</p>
-        <p class="num"><span class="pre">約</span>6<small>チーム</small></p>
-        <p class="sub2">3<small>日間</small></p>
-      </div>
-      <div class="score-cell">
-        <p class="ev">大阪女子ユース<br>フェスティバル</p>
-        <p class="num"><span class="pre">約</span>8<small>チーム</small></p>
-        <p class="sub2">3<small>日間</small></p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ================= SERVICES ================= -->
 <section class="sec" id="services">
   <div class="wrap">
     <div class="sec-head rv">
       <div class="sec-no">01</div>
       <p class="sec-label">SERVICES</p>
-      <h2>Cerchioができること</h2>
+      <h2>ご相談いただけること</h2>
     </div>
-    <p class="sec-lead rv">大会の企画・運営から、海外との交流、選手や指導者の相談まで。<br>サッカーに関わるさまざまな場面を、ピッチの外から支えています。</p>
 
     <div class="svc-list">
-      <a class="svc rv" href="#events"><span class="n">01</span><h3><span class="tag">TOURNAMENTS</span>大会の企画・運営</h3><p>女子ユース世代を中心に、関西で交流試合やリーグ戦、フェスティバルを企画・運営しています。</p><span class="go"><i></i></span></a>
-      <a class="svc rv" href="#support"><span class="n">02</span><h3><span class="tag">OPERATIONS</span>大会運営の請負</h3><p>すでにある公式戦や招待大会の運営を引き受け、担当者の負担を軽くします。</p><span class="go"><i></i></span></a>
-      <a class="svc rv" href="#international"><span class="n">03</span><h3><span class="tag">INTERNATIONAL</span>海外チーム・選手の受け入れ</h3><p>来日する海外チームの試合を組み、日本でプレーしたい海外選手には練習参加できるチームを紹介します。</p><span class="go"><i></i></span></a>
-      <a class="svc rv" href="#consult"><span class="n">04</span><h3><span class="tag">CAREER</span>進路相談</h3><p>8歳から22歳までの選手と保護者の方に、サッカーに関する進路のアドバイスをしています。</p><span class="go"><i></i></span></a>
-      <a class="svc rv" href="#consult"><span class="n">05</span><h3><span class="tag">ANALYSIS</span>プレー分析・指導</h3><p>チームや選手個人のプレーを分析し、アドバイスと指導を行います。</p><span class="go"><i></i></span></a>
-      <a class="svc rv" href="#consult"><span class="n">06</span><h3><span class="tag">FOR COACHES</span>指導者サポート</h3><p>プロ・アマチュアを問わず、サッカー指導者が抱える課題の解決をお手伝いします。</p><span class="go"><i></i></span></a>
-      <a class="svc rv" href="#apps"><span class="n">07</span><h3><span class="tag">APPS</span>サッカーアプリ</h3><p>公式記録の作成や、トーナメント表・リーグ戦表の作成を、スマホでかんたんにするアプリを開発・販売しています。</p><span class="go"><i></i></span></a>
+      <article class="svc svc-entry rv" id="support">
+        <span class="n" aria-hidden="true">01</span>
+        <h3><span class="tag">TOURNAMENTS</span>大会を開きたい・運営を任せたい</h3>
+        <div class="svc-info">
+          <p>サッカー大会や交流試合の企画・運営を行います。すでに開催されている公式戦や招待大会の運営もお引き受けします。</p>
+          
+          <a href="#contact" data-contact-topic="大会運営のご依頼">大会運営について相談する</a>
+        </div>
+      </article>
+      <article class="svc svc-entry rv" id="international">
+        <span class="n" aria-hidden="true">02</span>
+        <h3><span class="tag">INTERNATIONAL</span>海外チーム・選手の受け入れを相談したい</h3>
+        <div class="svc-info">
+          <p>来日する海外チームの対戦相手を調整します。日本でプレーしたい海外選手には、チームを紹介し、練習参加をサポートします。</p>
+          <details><summary>受け入れの対象</summary><p>チーム・選手ともに、性別や年代を問わずご相談いただけます。</p></details>
+          <a href="#contact" data-contact-topic="海外チーム・選手の受け入れ">受け入れについて相談する</a>
+        </div>
+      </article>
+      <article class="svc svc-entry rv" id="consult">
+        <span class="n" aria-hidden="true">03</span>
+        <h3><span class="tag">COACHING</span>進路・プレー・指導について相談したい</h3>
+        <div class="svc-info">
+          <p>選手の進路相談、個人やチームのプレー分析・指導、指導者へのアドバイスを行います。</p>
+          <details><summary>サポート内容を見る</summary><dl><dt>サッカーの進路相談</dt><dd>性別を問わず、主に8歳から22歳までの選手の進路についてアドバイスします。</dd><dt>プレー分析・指導</dt><dd>選手個人やチームのプレーを分析し、その内容をもとにアドバイスや指導を行います。</dd><dt>指導者へのアドバイス</dt><dd>プロ・アマチュアを問わず、サッカー指導者の方が現場で抱えている課題について、解決に向けたアドバイスを行います。</dd></dl></details>
+          <a href="#contact">進路・プレー・指導について相談する</a>
+        </div>
+      </article>
+      <article class="svc svc-entry rv" id="apps">
+        <span class="n" aria-hidden="true">04</span>
+        <h3><span class="tag">APPS</span>試合の記録や結果集計を効率化したい</h3>
+        <div class="svc-info">
+          <p>スマートフォンで公式記録を作るアプリと、試合結果からトーナメント表やリーグ戦表を作るアプリを開発・販売しています。</p>
+          <details><summary>アプリの機能を見る</summary><dl><dt>サッカー公式記録作成アプリ</dt><dd>公式記録をスマートフォンで入力してPDFで出力できます。得点者、警告・退場の対象選手、チーム順位は自動で集計します。</dd><dt>大会トーナメント表・リーグ戦表作成アプリ</dt><dd>試合結果からトーナメント表やリーグ戦表を自動作成します。作成した表はPDFで出力でき、Webでの公開にも対応しています。</dd></dl></details>
+          <a href="#contact" data-contact-topic="アプリについて">アプリについて問い合わせる</a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -488,9 +505,9 @@ a{color:inherit}
     <div class="sec-head rv">
       <div class="sec-no">02</div>
       <p class="sec-label">EVENTS</p>
-      <h2>大会・イベント</h2>
+      <h2>関わってきた大会・リーグ</h2>
     </div>
-    <p class="sec-lead rv">Cerchioは、女子ユース世代を中心に、関西でサッカー大会を企画・運営しています。<br>選手が試合経験を積み、チーム同士が交流できる場をつくっています。</p>
+    <p class="sec-lead rv">女子ユースの交流試合やリーグ戦、復興支援のチャリティー大会など、関わってきた大会・リーグをご紹介します。</p>
 
     <div class="season rv">
       <p class="season-label">SEASON CALENDAR</p>
@@ -511,15 +528,9 @@ a{color:inherit}
       <article class="fx rv">
         <div class="fx-date"><span class="lbl">DECEMBER</span><span class="m">12<small>月</small></span></div>
         <div class="fx-body">
-          <div class="fx-tags"><span class="chip acc">最大規模</span><span class="chip">U-15 / U-18 / U-20</span></div>
+          <div class="fx-tags"><span class="chip">U-15 / U-18 / U-20</span></div>
           <h3>なでしこ U-15 / U-18 / U-20 交流試合 in 関西</h3>
-          <p>U-15からU-20まで、幅広い世代の女子チームが集まる交流試合です。約60チームが参加し、260試合が行われる、Cerchioの大会の中でも最大規模のイベントです。</p>
-        </div>
-        <div class="fx-stats">
-          <div><span class="k">参加チーム</span><span class="v">約60<small>チーム</small></span></div>
-          <div><span class="k">試合数</span><span class="v">260<small>試合</small></span></div>
-          <div><span class="k">開催時期</span><span class="v">12<small>月</small></span></div>
-          <div><span class="k">会場</span><span class="v t"><span class="tbd">要確認</span></span></div>
+          <p>U-15・U-18・U-20のチームが集う交流試合です。</p>
         </div>
       </article>
 
@@ -529,13 +540,6 @@ a{color:inherit}
           <div class="fx-tags"><span class="chip">LEAGUE</span><span class="chip">U-18</span></div>
           <h3>U-18女子サッカーリーグ関西</h3>
           <p>関西のU-18女子チームによるリーグ戦です。4月から12月まで、シーズンを通して試合を重ねます。主催は一般社団法人関西サッカー協会です。</p>
-          <p class="fx-role"><b>Cerchioの担当</b>参加申し込みの受付、組み合わせの作成、試合記録</p>
-        </div>
-        <div class="fx-stats">
-          <div><span class="k">参加チーム</span><span class="v">約30<small>チーム</small></span></div>
-          <div><span class="k">試合数</span><span class="v">150<small>試合</small></span></div>
-          <div><span class="k">開催期間</span><span class="v">4–12<small>月</small></span></div>
-          <div><span class="k">主催</span><span class="v t">一般社団法人<br>関西サッカー協会</span></div>
         </div>
       </article>
 
@@ -546,12 +550,6 @@ a{color:inherit}
           <h3>能登復興支援 女子サッカー（U-18）チャリティー大会</h3>
           <p>能登の復興を支援するために開催する、U-18女子チームによるチャリティー大会です。</p>
         </div>
-        <div class="fx-stats">
-          <div><span class="k">参加チーム</span><span class="v">約6<small>チーム</small></span></div>
-          <div><span class="k">期間</span><span class="v">3<small>日間</small></span></div>
-          <div><span class="k">開催時期</span><span class="v">4<small>月</small></span></div>
-          <div><span class="k">対象</span><span class="v t">U-18女子</span></div>
-        </div>
       </article>
 
       <article class="fx rv">
@@ -560,12 +558,6 @@ a{color:inherit}
           <div class="fx-tags"><span class="chip">FESTIVAL</span><span class="chip">OSAKA</span></div>
           <h3>大阪女子ユースフェスティバル</h3>
           <p>夏に大阪で開催する、女子ユースチームのフェスティバルです。</p>
-        </div>
-        <div class="fx-stats">
-          <div><span class="k">参加チーム</span><span class="v">約8<small>チーム</small></span></div>
-          <div><span class="k">期間</span><span class="v">3<small>日間</small></span></div>
-          <div><span class="k">開催時期</span><span class="v">8<small>月</small></span></div>
-          <div><span class="k">対象年代</span><span class="v t"><span class="tbd">要確認</span></span></div>
         </div>
       </article>
     </div>
@@ -580,199 +572,21 @@ a{color:inherit}
   </div>
 </section>
 
-<!-- ================= SUPPORT ================= -->
-<section class="sec" id="support">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div class="sec-no">03</div>
-      <p class="sec-label">OPERATIONS SUPPORT</p>
-      <h2>大会運営サポート</h2>
-    </div>
-    <div class="stmt">
-      <p class="stmt-big rv">大会の運営を、<br><em>Cerchio</em>に<br>おまかせください。</p>
-      <div class="stmt-body rv">
-        <p>公式戦や招待大会の運営には、日程の調整や当日の進行など、多くの準備と手間がかかります。</p>
-        <p>Cerchioは、すでに開催が決まっている大会の運営を引き受け、担当者の方の負担を軽くします。これまで大会を企画・運営してきた経験をもとに、大会をスムーズに進めるお手伝いをします。</p>
-        <p class="checks-cap">CHECK</p>
-        <ul class="checks">
-          <li>大会運営の担当者の負担が大きくなっている</li>
-          <li>運営の手が足りず、大会の継続に不安がある</li>
-          <li>毎年の大会を、より運営しやすくしたい</li>
-        </ul>
-        <a href="#contact" class="btn btn-ink">運営のご相談はこちら<span class="arw"></span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= INTERNATIONAL ================= -->
-<section class="sec intl" id="international">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div class="sec-no">04</div>
-      <p class="sec-label">INTERNATIONAL</p>
-      <h2>海外チーム・選手の受け入れ</h2>
-    </div>
-    <p class="sec-lead rv">海外と日本のサッカーをつなぎます。</p>
-    <div class="intl-grid rv">
-      <div class="intl-card">
-        <span class="big" aria-hidden="true">TEAMS</span>
-        <h3>海外チームの受け入れ</h3>
-        <p>日本で試合をしたい海外チームを受け入れ、対戦相手を探して試合を組みます（マッチメイク）。</p>
-        <span class="chip">男女・年代を問わず対応</span>
-      </div>
-      <div class="intl-card">
-        <span class="big" aria-hidden="true">PLAYERS</span>
-        <h3>海外選手の受け入れ</h3>
-        <p>日本でプレーしたい海外の選手を受け入れ、練習に参加できるチームを紹介します。</p>
-        <span class="chip">男女・年代を問わず対応</span>
-      </div>
-    </div>
-    <div class="intl-bar rv">
-      <div>
-        <h3>国内チームの皆さまへ</h3>
-        <p>海外チームとの試合や、海外選手の練習参加に興味のあるチームの方も、お気軽にご連絡ください。</p>
-      </div>
-      <a href="#contact" class="btn btn-ink">受け入れについて問い合わせる<span class="arw"></span></a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CONSULT ================= -->
-<section class="sec" id="consult">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div class="sec-no">05</div>
-      <p class="sec-label">CONSULTING</p>
-      <h2>進路相談・プレー分析・<br>指導者サポート</h2>
-    </div>
-    <p class="sec-lead rv">選手にも、チームにも、指導者にも。<br>それぞれの悩みに寄り添い、サッカーとの向き合い方を一緒に考えます。</p>
-    <div class="cs-grid rv">
-      <div class="cs">
-        <p class="for">PLAYERS &amp; FAMILY<span>選手・ご家族の方へ</span></p>
-        <h3>サッカーの進路相談</h3>
-        <p>主に8歳から22歳までの選手を対象に、サッカーに関する進路のアドバイスを行っています。男女は問いません。</p>
-        <p>「どのチームに進めばいいか」「この先どうサッカーを続けるか」など、選手やご家族の悩みをお聞かせください。</p>
-        <p class="age">8<small>歳</small>–22<small>歳</small></p>
-      </div>
-      <div class="cs">
-        <p class="for">TEAMS &amp; PLAYERS<span>チーム・選手の方へ</span></p>
-        <h3>プレー分析と指導</h3>
-        <div class="split2">
-          <div><h4>チーム向け</h4><p>チームのプレーを分析し、アドバイスや指導を行います。</p></div>
-          <div><h4>選手個人向け</h4><p>選手一人ひとりのプレーを分析し、アドバイスや指導を行います。</p></div>
-        </div>
-      </div>
-      <div class="cs">
-        <p class="for">COACHES<span>指導者の方へ</span></p>
-        <h3>指導者へのアドバイス</h3>
-        <p>プロ・アマチュアを問わず、サッカー指導者の方が抱える課題の解決をお手伝いします。</p>
-        <p>チームづくりや指導の悩みなど、まずはご相談ください。</p>
-      </div>
-    </div>
-    <div class="cs-cta rv"><a href="#contact" class="btn btn-ink">相談・指導について問い合わせる<span class="arw"></span></a></div>
-  </div>
-</section>
-
-<!-- ================= APPS ================= -->
-<section class="sec apps" id="apps">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div class="sec-no">06</div>
-      <p class="sec-label">APPS</p>
-      <h2>サッカーアプリ</h2>
-    </div>
-    <p class="sec-lead rv">大会運営の「手書き」や「集計」を、もっとかんたんに。<br>Cerchioは、大会運営の現場から生まれたサッカーアプリを開発・販売しています。</p>
-    <div class="app-grid">
-      <article class="app rv">
-        <div class="app-vis" aria-hidden="true">
-          <svg viewBox="0 0 520 220" preserveAspectRatio="xMidYMid slice">
-            <rect x="190" y="22" width="140" height="240" rx="16" fill="#121a17" stroke="rgba(255,255,255,.25)"/>
-            <rect x="204" y="44" width="112" height="16" rx="3" fill="#1fd1a8"/>
-            <g fill="rgba(255,255,255,.18)">
-              <rect x="204" y="72" width="70" height="8" rx="2"/><rect x="290" y="72" width="26" height="8" rx="2"/>
-              <rect x="204" y="90" width="80" height="8" rx="2"/><rect x="290" y="90" width="26" height="8" rx="2"/>
-              <rect x="204" y="108" width="60" height="8" rx="2"/><rect x="290" y="108" width="26" height="8" rx="2"/>
-              <rect x="204" y="126" width="76" height="8" rx="2"/><rect x="290" y="126" width="26" height="8" rx="2"/>
-            </g>
-            <rect x="204" y="152" width="112" height="28" rx="4" fill="none" stroke="#1fd1a8"/>
-            <text x="260" y="171" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="13" fill="#1fd1a8" letter-spacing="2">PDF</text>
-            <circle cx="90" cy="110" r="70" fill="none" stroke="rgba(255,255,255,.08)"/>
-            <circle cx="430" cy="110" r="70" fill="none" stroke="rgba(255,255,255,.08)"/>
-          </svg>
-        </div>
-        <div class="app-body">
-          <p class="k">OFFICIAL RECORD</p>
-          <h3>サッカー公式記録作成アプリ</h3>
-          <p>公式記録をスマホで入力し、そのままPDFで出力できます。</p>
-          <ul class="feat">
-            <li>公式記録をスマホで入力、PDFで出力</li>
-            <li>得点者・警告者・退場者を自動で集計</li>
-            <li>チーム順位を自動で集計</li>
-          </ul>
-        </div>
-      </article>
-      <article class="app rv">
-        <div class="app-vis" aria-hidden="true">
-          <svg viewBox="0 0 520 220" preserveAspectRatio="xMidYMid slice">
-            <g fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5">
-              <path d="M110 40h60v40h40M110 120h60V80M110 140h60v40h40M110 220h60v-40"/>
-              <path d="M210 80h50v50h50M210 180h50v-50"/>
-              <path d="M410 40h-60v40h-40M410 120h-60V80M410 140h-60v40h-40M410 220h-60v-40"/>
-            </g>
-            <g fill="#121a17" stroke="rgba(255,255,255,.3)">
-              <rect x="56" y="30" width="54" height="20" rx="2"/><rect x="56" y="110" width="54" height="20" rx="2"/>
-              <rect x="56" y="130" width="54" height="20" rx="2"/><rect x="56" y="210" width="54" height="20" rx="2"/>
-              <rect x="410" y="30" width="54" height="20" rx="2"/><rect x="410" y="110" width="54" height="20" rx="2"/>
-              <rect x="410" y="130" width="54" height="20" rx="2"/><rect x="410" y="210" width="54" height="20" rx="2"/>
-            </g>
-            <rect x="232" y="114" width="56" height="32" rx="3" fill="#1fd1a8"/>
-            <circle cx="260" cy="130" r="7" fill="none" stroke="#06261c" stroke-width="2"/>
-          </svg>
-        </div>
-        <div class="app-body">
-          <p class="k">TOURNAMENT &amp; LEAGUE</p>
-          <h3>トーナメント表・リーグ戦表作成アプリ</h3>
-          <p>試合結果を入力するだけで、トーナメント表やリーグ戦表が自動で作成されます。</p>
-          <ul class="feat">
-            <li>試合結果の入力だけで、トーナメント表・リーグ戦表を自動作成</li>
-            <li>PDFで出力</li>
-            <li>WEBで公開することも可能</li>
-          </ul>
-        </div>
-      </article>
-    </div>
-    <div class="app-note rv">
-      <p>料金やご利用方法については、お気軽にお問い合わせください。</p>
-      <a href="#contact" class="btn btn-ink">アプリについて問い合わせる<span class="arw"></span></a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= COMPANY ================= -->
-<section class="sec" id="company">
+<!-- ================= REPRESENTATIVE ================= -->
+<section class="sec" id="company" aria-labelledby="rep-title">
   <div class="wrap co">
     <div class="sec-head rv" style="grid-template-columns:1fr;margin:0;align-self:start">
-      <div class="sec-no" style="grid-row:auto">07</div>
-      <p class="sec-label">COMPANY</p>
-      <h2>会社概要</h2>
+      <div class="sec-no" style="grid-row:auto">03</div>
+      <p class="sec-label">PROFILE</p>
+      <h2 id="rep-title">代表紹介</h2>
     </div>
-    <dl class="co-tbl rv" style="margin:0">
-      <div class="co-row"><dt>会社名</dt><dd>Cerchio（チェルキオ） <span class="tbd">正式名称 要確認</span></dd></div>
-      <div class="co-row"><dt>代表者</dt><dd><span class="tbd">要確認</span></dd></div>
-      <div class="co-row"><dt>所在地</dt><dd><span class="tbd">要確認</span></dd></div>
-      <div class="co-row"><dt>設立</dt><dd><span class="tbd">要確認</span></dd></div>
-      <div class="co-row"><dt>事業内容</dt><dd><ul>
-        <li>サッカー大会の企画・運営</li>
-        <li>公式戦・招待大会の運営請負</li>
-        <li>海外チーム・選手の受け入れ</li>
-        <li>サッカーの進路相談</li>
-        <li>プレー分析・指導</li>
-        <li>サッカー指導者へのアドバイス</li>
-        <li>サッカーアプリの開発・販売</li>
-      </ul></dd></div>
-      <div class="co-row"><dt>連絡先</dt><dd><span class="tbd">メールアドレス・電話番号 要確認</span></dd></div>
-    </dl>
+    <div class="rep-profile rv">
+      <h3 class="rep-name">天野 泰男</h3>
+      <p>大阪体育大学卒業後、神戸FCで主に小・中学生年代を指導し、神戸市少年選抜の監督を務めました。その後、日本女子サッカーリーグの田崎ペルーレでコーチ、監督を歴任。フレスカではイタリアの育成方法を研究し、チームの指導に取り入れました。ヴィッセル神戸を経て、2007年に大阪桐蔭高等学校に着任しました。</p>
+        <h4>指導で大切にしてきたこと</h4>
+        <p>「自分で考え、自分で判断し、自分で行動する人間に育てる」ことを指導理念としています。</p>
+      <p class="organization-name">Cerchio（チェルキオ）は、イタリア語で「円」や「輪」を意味します。</p>
+    </div>
   </div>
 </section>
 
@@ -781,11 +595,11 @@ a{color:inherit}
   <div class="wrap ct-grid">
     <div class="rv">
       <div class="sec-head" style="grid-template-columns:1fr;margin-bottom:32px">
-        <div class="sec-no" style="grid-row:auto">08</div>
+        <div class="sec-no" style="grid-row:auto">04</div>
         <p class="sec-label">CONTACT</p>
       </div>
       <p class="ct-big">まずはお気軽に<br>ご相談ください</p>
-      <p class="ct-lead">大会運営のご依頼、海外チーム・選手の受け入れ、進路のご相談、アプリについてなど、どんなことでもお問い合わせください。内容を確認のうえ、担当者よりご連絡いたします。</p>
+      <p class="ct-lead">大会運営のご依頼、海外チーム・選手の受け入れ、進路のご相談、アプリについてなど、どんなことでもお問い合わせください。大会の開催時期や参加チーム数、相談したい内容など、分かる範囲でお聞かせください。</p>
       <div class="ct-types"><span>大会・イベント</span><span>大会運営のご依頼</span><span>海外受け入れ</span><span>進路相談</span><span>プレー分析・指導</span><span>指導者向け</span><span>アプリ</span></div>
     </div>
     <form class="form rv" onsubmit="event.preventDefault(); alert('これはデザイン確認用のサンプルです。送信機能はまだありません。');">
@@ -808,7 +622,7 @@ a{color:inherit}
       </div>
       <div class="f full"><label for="f6">お問い合わせ内容<span class="req">REQUIRED</span></label><textarea id="f6" name="message" required></textarea></div>
       <div class="form-foot">
-        <p><a href="#">プライバシーポリシー</a>に同意のうえ送信してください。</p>
+        <p>比較用のフォームです。入力した内容は送信されません。</p>
         <button type="submit" class="btn btn-acc">送信する<span class="arw"></span></button>
       </div>
     </form>
@@ -836,7 +650,7 @@ a{color:inherit}
           <li><a href="#international">海外受け入れ</a></li>
           <li><a href="#consult">相談・指導</a></li>
           <li><a href="#apps">アプリ</a></li>
-          <li><a href="#company">会社概要</a></li>
+          <li><a href="#company">代表紹介</a></li>
           <li><a href="#contact">お問い合わせ</a></li>
         </ul>
       </nav>
@@ -850,6 +664,10 @@ a{color:inherit}
   const b=document.querySelector('.burger'),n=document.getElementById('nav');
   b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
   n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');b.classList.remove('open');b.setAttribute('aria-expanded',false)}));
+  const contactType = document.getElementById('f5');
+  document.querySelectorAll('[data-contact-topic]').forEach(link => {
+    link.addEventListener('click', () => { contactType.value = link.dataset.contactTopic; });
+  });
   const els=document.querySelectorAll('.rv');
   if('IntersectionObserver' in window){
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
