@@ -79,6 +79,19 @@
   .hero h1 { font-size: clamp(2.05rem, 3.6vw, 3.05rem); }
   .hero::after { background: linear-gradient(90deg, #102033f2 0%, #14283cd1 29%, #14283c72 53%, transparent 78%); }
 }
+
+.service-entrances { --entrance-ink: #102838; --entrance-bg: #f5f9f9; --entrance-line: #c9dcdb; color: var(--entrance-ink); background: var(--entrance-bg); padding-block: 1.25rem; }
+.service-entrances ul { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); list-style: none; padding: 0; gap: .65rem; }
+.service-entrances a { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .3rem; min-height: 50px; padding: .65rem .85rem; background: #fff; border: 1px solid var(--entrance-line); color: inherit; text-decoration: none; font-size: .96rem; font-weight: 750; line-height: 1.4; }
+.service-entrances a::after { content: ""; width: .38rem; height: .38rem; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); }
+.service-entrances a:hover { text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 680px) {
+  .service-entrances { padding-block: .85rem; }
+  .service-entrances ul { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .45rem; }
+  .service-entrances a { padding-inline: .65rem; font-size: .9rem; min-height: 46px; }
+  #service-events, #service-exchange, #service-support, #service-apps { scroll-margin-top: 1rem; }
+}
+.service-entrances { --entrance-bg: #faf9f5; --entrance-line: #d9dbd8; }
 </style>
 </head>
 <body>
@@ -102,12 +115,21 @@
       <img class="hero-image" src="goal.webp" alt="" width="1440" height="960" fetchpriority="high">
       <div class="wrap hero-inner">
         <p class="hero-label">ピッチから、次の舞台へ。</p>
-        <h1 id="hero-title"><span>サッカー大会の企画・運営を</span><span>お引き受けします。</span></h1>
-        <p class="hero-copy" id="service-events">新しい大会づくりから、既存の公式戦・招待大会の運営まで。</p>
-        <div class="actions"><a class="button primary" data-topic="大会・リーグ運営" href="#contact">大会運営について相談する</a><a class="secondary-action" href="#events">関わってきた大会を見る</a></div>
+        <h1 id="hero-title"><span>大会をつくり、</span><span>チームと選手を支える。</span></h1>
+        <p class="hero-copy">サッカー大会・リーグの運営、海外チーム・選手の受け入れ、選手・指導者の支援、試合運営アプリ。</p>
+        <div class="actions"><a class="button primary" href="#contact">相談する</a><a class="secondary-action" href="#events">関わってきた大会を見る</a></div>
       </div>
       <small class="image-credit">イメージ画像</small>
     </section>
+
+<nav class="service-entrances" aria-label="依頼・相談できること">
+  <ul class="wrap">
+    <li><a href="#service-events">大会の企画・運営</a></li>
+    <li><a href="#service-exchange">海外チーム・選手の受け入れ</a></li>
+    <li><a href="#service-support">選手・指導者のサポート</a></li>
+    <li><a href="#service-apps">試合・大会運営アプリ</a></li>
+  </ul>
+</nav>
 
     <section class="section events" id="events" aria-labelledby="events-title">
       <div class="wrap events-layout">
@@ -127,9 +149,16 @@
 
     <section class="section wrap" id="services" aria-labelledby="services-title">
       <header class="section-head">
-        <h2 id="services-title">そのほかのご相談</h2>
+        <h2 id="services-title">依頼・相談できること</h2>
       </header>
       <div class="service-grid">
+        <article class="service" id="service-events">
+          <h3>大会の企画・運営</h3>
+          <div class="service-copy">
+            <p>新しい大会の企画から、既存の公式戦・招待大会の運営まで。</p>
+            <a class="text-link" data-topic="大会・リーグ運営" href="#contact">大会運営について相談する</a>
+          </div>
+        </article>
         <article class="service" id="service-exchange">
           <h3>海外チーム・選手の受け入れ</h3>
           <div class="service-copy">

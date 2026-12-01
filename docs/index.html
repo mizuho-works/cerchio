@@ -441,6 +441,26 @@ a{color:inherit}
   #events .event.featured-event h3, #events .featured-event .fx-body h3 { font-size: 1.08rem; }
   #events .event-list { margin-top: .15rem; }
 }
+
+.service-entrances { --entrance-ink: #102838; --entrance-bg: #f5f9f9; --entrance-line: #c9dcdb; color: var(--entrance-ink); background: var(--entrance-bg); padding-block: 1.25rem; }
+.service-entrances ul { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); list-style: none; padding: 0; gap: .65rem; }
+.service-entrances a { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .3rem; min-height: 50px; padding: .65rem .85rem; background: #fff; border: 1px solid var(--entrance-line); color: inherit; text-decoration: none; font-size: .96rem; font-weight: 750; line-height: 1.4; }
+.service-entrances a::after { content: ""; width: .38rem; height: .38rem; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); }
+.service-entrances a:hover { text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 680px) {
+  .service-entrances { padding-block: .85rem; }
+  .service-entrances ul { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .45rem; }
+  .service-entrances a { padding-inline: .65rem; font-size: .9rem; min-height: 46px; }
+  #service-events, #service-exchange, #service-support, #service-apps { scroll-margin-top: 1rem; }
+}
+.service-entrances { --entrance-bg: var(--paper, #f5f9f9); }
+.hero { min-height: min(80svh, 48rem); padding-bottom: 3.5rem; }
+@media (max-width: 680px) {
+  .hero { min-height: 0; padding-block: 6rem 3.6rem; }
+  .hero .scroll-hint { display: none; }
+  .hero-sub { margin-top: 1rem; }
+  .hero-cta { margin-top: 1.25rem; }
+}
 </style>
 </head>
 <body>
@@ -495,15 +515,24 @@ a{color:inherit}
   </div>
   <div class="wrap">
     <p class="kicker">サッカーでつながる輪を、もっと大きく。</p>
-    <h1><span>サッカー大会の企画・運営を</span><span>お引き受けします。</span></h1>
-    <p class="hero-sub" id="support">新しい大会づくりから、既存の公式戦・招待大会の運営まで。</p>
+    <h1><span>大会をつくり、</span><span>チームと選手を支える。</span></h1>
+    <p class="hero-sub">サッカー大会・リーグの運営、海外チーム・選手の受け入れ、選手・指導者の支援、試合運営アプリ。</p>
     <div class="hero-cta">
-      <a href="#contact" class="btn btn-acc" data-contact-topic="大会運営のご依頼">大会運営について相談する<span class="arw"></span></a>
+      <a href="#contact" class="btn btn-acc">相談する<span class="arw"></span></a>
       <a href="#events" class="btn btn-line">関わってきた大会を見る<span class="arw"></span></a>
     </div>
   </div>
   <div class="scroll-hint">SCROLL</div>
 </section>
+
+<nav class="service-entrances" aria-label="依頼・相談できること">
+  <ul class="wrap">
+    <li><a href="#support">大会の企画・運営</a></li>
+    <li><a href="#international">海外チーム・選手の受け入れ</a></li>
+    <li><a href="#consult">選手・指導者のサポート</a></li>
+    <li><a href="#apps">試合・大会運営アプリ</a></li>
+  </ul>
+</nav>
 
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
@@ -591,12 +620,20 @@ a{color:inherit}
     <div class="sec-head rv">
       <div class="sec-no">02</div>
       <p class="sec-label">SERVICES</p>
-      <h2>そのほかのご相談</h2>
+      <h2>依頼・相談できること</h2>
     </div>
 
     <div class="svc-list">
-      <article class="svc svc-entry rv" id="international">
+      <article class="svc svc-entry rv" id="support">
         <span class="n" aria-hidden="true">01</span>
+        <h3><span class="tag">TOURNAMENTS</span>大会の企画・運営</h3>
+        <div class="svc-info">
+          <p>新しい大会の企画から、既存の公式戦・招待大会の運営まで。</p>
+          <a href="#contact" data-contact-topic="大会運営のご依頼">大会運営について相談する</a>
+        </div>
+      </article>
+      <article class="svc svc-entry rv" id="international">
+        <span class="n" aria-hidden="true">02</span>
         <h3><span class="tag">INTERNATIONAL</span>海外チーム・選手の受け入れ</h3>
         <div class="svc-info">
           <p>来日チームの対戦相手を調整し、海外選手には日本のチームでの練習参加をサポートします。</p>
@@ -604,7 +641,7 @@ a{color:inherit}
         </div>
       </article>
       <article class="svc svc-entry rv" id="consult">
-        <span class="n" aria-hidden="true">02</span>
+        <span class="n" aria-hidden="true">03</span>
         <h3><span class="tag">COACHING</span>選手・指導者のサポート</h3>
         <div class="svc-info">
           <p>進路相談、個人やチームのプレー分析、指導者へのアドバイス。</p>
@@ -612,7 +649,7 @@ a{color:inherit}
         </div>
       </article>
       <article class="svc svc-entry rv" id="apps">
-        <span class="n" aria-hidden="true">03</span>
+        <span class="n" aria-hidden="true">04</span>
         <h3><span class="tag">APPS</span>試合・大会運営アプリ</h3>
         <div class="svc-info">
           <p>スマホでの公式記録作成や、試合結果からの対戦表・順位表づくりに。</p>
