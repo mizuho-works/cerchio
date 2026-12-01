@@ -109,26 +109,21 @@
 
 
 .content-disclosure {
-  --disclosure-ink: #235b52;
-  --disclosure-bg: #edf5f2;
-  --disclosure-line: #caded8;
-  --disclosure-icon: #d8eae3;
+  --disclosure-ink: #172b3a;
+  --disclosure-accent: #c85b47;
 }
 .content-disclosure > summary.disclosure-control {
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: .65rem;
+  gap: .62rem;
   width: fit-content;
   max-width: 100%;
   min-height: 44px;
   margin: 0;
-  padding: 5px 7px 5px 13px;
-  border: 1px solid var(--disclosure-line);
-  border-radius: 7px;
-  background: var(--disclosure-bg);
+  padding: 0 .12rem;
+  position: relative;
   color: var(--disclosure-ink);
-  font-size: .875rem;
+  font-size: .925rem;
   font-weight: 650;
   line-height: 1.4;
   list-style: none;
@@ -136,14 +131,19 @@
 }
 .content-disclosure > summary.disclosure-control::-webkit-details-marker { display: none; }
 .content-disclosure > summary.disclosure-control::marker { content: ""; }
+.content-disclosure > summary.disclosure-control::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 .43rem;
+  border-bottom: 1px solid var(--disclosure-accent);
+  pointer-events: none;
+}
 .disclosure-chevron {
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
-  flex: 0 0 24px;
-  border-radius: 50%;
-  background: var(--disclosure-icon);
+  width: .85rem;
+  height: .85rem;
+  flex: 0 0 .85rem;
 }
 .disclosure-chevron::before {
   content: "";
@@ -168,22 +168,18 @@
 }
 .content-disclosure[open] > dl, .content-disclosure[open] > p:first-of-type { margin-top: .95rem; }
 @media (hover: hover) {
-  .content-disclosure > summary.disclosure-control:hover { background: var(--disclosure-icon); }
+  .content-disclosure > summary.disclosure-control:hover::after { border-bottom-width: 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .disclosure-chevron::before { transition: none; }
 }
 @media (max-width: 680px) {
-  #services .content-disclosure > summary.disclosure-control {
-    padding: 5px 7px 5px 13px;
-    margin: 0;
-  }
+  #services .content-disclosure > summary.disclosure-control { padding: 0 .12rem; }
   #about, #company .co { gap: 1.05rem; }
   #about .section-head, #about .section-head h2 { margin-bottom: 0; }
   #about .rep-name, #company .rep-name { color: var(--ink); }
   .flow-profile.content-disclosure { margin-top: .75rem; }
 }
-.content-disclosure { --disclosure-ink: #803b31; --disclosure-bg: #f9efea; --disclosure-line: #e9d2c9; --disclosure-icon: #f2dfd7; }
 </style>
 </head>
 <body>
