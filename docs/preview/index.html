@@ -84,6 +84,23 @@
   .service-entrances a { padding-inline: .65rem; font-size: .9rem; min-height: 46px; }
   #service-events, #service-exchange, #service-support, #service-apps { scroll-margin-top: 1rem; }
 }
+
+.service-entrances a { grid-template-columns: auto minmax(0, 1fr) auto; gap: .6rem; }
+.service-icon { flex: none; width: 24px; height: 24px; background: var(--service-icon-color, #086d66); -webkit-mask: url("../assets/service-icons.png") no-repeat var(--icon-position, 0px) 0 / 96px 24px; mask: url("../assets/service-icons.png") no-repeat var(--icon-position, 0px) 0 / 96px 24px; }
+.service-icon[data-icon="1"] { --icon-position: -24px; }
+.service-icon[data-icon="2"] { --icon-position: -48px; }
+.service-icon[data-icon="3"] { --icon-position: -72px; }
+
+.events-photo { grid-column: 1 / -1; position: relative; margin: clamp(1.35rem, 3.5vw, 2.75rem) 0 0; }
+.events-photo img { display: block; width: 100%; height: clamp(10.5rem, 26vw, 19rem); object-fit: cover; object-position: 50% 58%; }
+.events-photo figcaption { position: absolute; right: .65rem; bottom: .65rem; padding: .16rem .45rem; color: #fff; background: #132622e8; font-size: .75rem; line-height: 1.5; }
+.events-layout .events-photo { margin-top: 0; }
+@media (max-width: 680px) {
+  .service-entrances a { gap: .38rem; min-height: 54px; }
+  .service-icon { transform: scale(.83); }
+  .events-photo img { height: clamp(9rem, 39vw, 13rem); }
+}
+
 </style>
 </head>
 <body>
@@ -109,10 +126,10 @@
 
 <nav class="service-entrances" aria-label="依頼・相談できること">
   <ul class="wrap">
-    <li><a href="#service-events">大会の企画・運営</a></li>
-    <li><a href="#service-exchange">海外チーム・選手の受け入れ</a></li>
-    <li><a href="#service-support">選手・指導者のサポート</a></li>
-    <li><a href="#service-apps">試合・大会運営アプリ</a></li>
+    <li><a href="#service-events"><span class="service-icon" data-icon="0" aria-hidden="true"></span><span>大会の企画・運営</span></a></li>
+    <li><a href="#service-exchange"><span class="service-icon" data-icon="1" aria-hidden="true"></span><span>海外チーム・選手の受け入れ</span></a></li>
+    <li><a href="#service-support"><span class="service-icon" data-icon="2" aria-hidden="true"></span><span>選手・指導者のサポート</span></a></li>
+    <li><a href="#service-apps"><span class="service-icon" data-icon="3" aria-hidden="true"></span><span>試合・大会運営アプリ</span></a></li>
   </ul>
 </nav>
 
@@ -129,6 +146,10 @@
           <article class="event"><p class="event-period">4月</p><div><h3>能登復興支援女子サッカー（U-18）チャリティー大会</h3><p>能登の復興支援を目的とした、3日間のチャリティー大会です。</p></div></article>
           <article class="event"><p class="event-period">8月</p><div><h3>大阪女子ユースフェスティバル</h3><p>女子ユースチームが参加する3日間の大会です。</p></div></article>
         </div>
+        <figure class="events-photo">
+        <img src="../assets/football-ground.webp" alt="" width="1100" height="733" loading="lazy" decoding="async">
+        <figcaption>イメージ写真</figcaption>
+      </figure>
       </div>
     </section>
 
