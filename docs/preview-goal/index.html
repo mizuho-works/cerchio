@@ -42,8 +42,6 @@
   #services .service > p, #services .service-copy > p, #services .svc-info > p { margin-top: .35rem; line-height: 1.65; font-size: .94rem; }
   #services details { margin-top: .35rem; padding: 0; border: 0; }
   #services summary, #services .service a, #services .svc-info > a { display: inline-flex; align-items: center; min-height: 44px; padding: .24rem 0; margin: 0; font-size: .88rem; }
-  #services summary::before { content: "+"; margin-right: .4rem; font-size: 1.05em; }
-  #services details[open] summary::before { content: "−"; }
   #services .service .flow-detail-link, #services .svc-info .flow-detail-link { display: flex; }
   #events .event-list { margin-top: 0; }
   #events .event { grid-template-columns: 4rem minmax(0,1fr); gap: .65rem; padding-block: .85rem; }
@@ -109,6 +107,83 @@
   .events-photo img { height: clamp(9rem, 39vw, 13rem); }
 }
 
+
+.content-disclosure {
+  --disclosure-ink: #235b52;
+  --disclosure-bg: #edf5f2;
+  --disclosure-line: #caded8;
+  --disclosure-icon: #d8eae3;
+}
+.content-disclosure > summary.disclosure-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 5px 7px 5px 13px;
+  border: 1px solid var(--disclosure-line);
+  border-radius: 7px;
+  background: var(--disclosure-bg);
+  color: var(--disclosure-ink);
+  font-size: .875rem;
+  font-weight: 650;
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+}
+.content-disclosure > summary.disclosure-control::-webkit-details-marker { display: none; }
+.content-disclosure > summary.disclosure-control::marker { content: ""; }
+.disclosure-chevron {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  border-radius: 50%;
+  background: var(--disclosure-icon);
+}
+.disclosure-chevron::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-1px) rotate(45deg);
+  transition: transform .18s ease-out;
+}
+.content-disclosure[open] > summary .disclosure-chevron::before {
+  transform: translateY(1px) rotate(225deg);
+}
+.content-disclosure > summary.disclosure-control:focus-visible {
+  outline: 2px solid var(--disclosure-ink);
+  outline-offset: 3px;
+}
+#services .service details.content-disclosure {
+  margin-top: .75rem;
+  padding-top: 0;
+  border: 0;
+}
+.content-disclosure[open] > dl, .content-disclosure[open] > p:first-of-type { margin-top: .95rem; }
+@media (hover: hover) {
+  .content-disclosure > summary.disclosure-control:hover { background: var(--disclosure-icon); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .disclosure-chevron::before { transition: none; }
+}
+@media (max-width: 680px) {
+  #services .content-disclosure > summary.disclosure-control {
+    padding: 5px 7px 5px 13px;
+    margin: 0;
+  }
+  #about, #company .co { gap: 1.05rem; }
+  #about .section-head, #about .section-head h2 { margin-bottom: 0; }
+  #about .rep-name, #company .rep-name { color: var(--ink); }
+  .flow-profile.content-disclosure { margin-top: .75rem; }
+}
+.content-disclosure { --disclosure-ink: #803b31; --disclosure-bg: #f9efea; --disclosure-line: #e9d2c9; --disclosure-icon: #f2dfd7; }
 </style>
 </head>
 <body>
@@ -184,21 +259,21 @@
           <h3>海外チーム・選手の受け入れ</h3>
           <div class="service-copy">
             <p>来日チームの対戦相手を調整し、海外選手には日本のチームでの練習参加をサポートします。</p>
-            <details><summary>受け入れの対象</summary><p>チーム・選手ともに、性別や年代を問わずご相談いただけます。</p><div class="flow-detail-link"><a class="text-link" data-topic="海外チーム・選手の受け入れ" href="#contact">受け入れについて相談する</a></div></details>
+            <details class="content-disclosure"><summary class="disclosure-control"><span>受け入れの対象</span><span class="disclosure-chevron" aria-hidden="true"></span></summary><p>チーム・選手ともに、性別や年代を問わずご相談いただけます。</p><div class="flow-detail-link"><a class="text-link" data-topic="海外チーム・選手の受け入れ" href="#contact">受け入れについて相談する</a></div></details>
           </div>
         </article>
         <article class="service" id="service-support">
           <h3>選手・指導者のサポート</h3>
           <div class="service-copy">
             <p>進路相談、個人やチームのプレー分析、指導者へのアドバイス。</p>
-            <details><summary>サポート内容を見る</summary><dl><dt>サッカーの進路相談</dt><dd>性別を問わず、主に8歳から22歳までの選手の進路についてアドバイスします。</dd><dt>プレー分析・指導</dt><dd>選手個人やチームのプレーを分析し、その内容をもとにアドバイスや指導を行います。</dd><dt>指導者へのアドバイス</dt><dd>プロ・アマチュアを問わず、サッカー指導者の方が現場で抱えている課題について、解決に向けたアドバイスを行います。</dd></dl><div class="flow-detail-link"><a class="text-link" data-topic="進路・プレー・指導の相談" href="#contact">進路・プレー・指導について相談する</a></div></details>
+            <details class="content-disclosure"><summary class="disclosure-control"><span>サポート内容を見る</span><span class="disclosure-chevron" aria-hidden="true"></span></summary><dl><dt>サッカーの進路相談</dt><dd>性別を問わず、主に8歳から22歳までの選手の進路についてアドバイスします。</dd><dt>プレー分析・指導</dt><dd>選手個人やチームのプレーを分析し、その内容をもとにアドバイスや指導を行います。</dd><dt>指導者へのアドバイス</dt><dd>プロ・アマチュアを問わず、サッカー指導者の方が現場で抱えている課題について、解決に向けたアドバイスを行います。</dd></dl><div class="flow-detail-link"><a class="text-link" data-topic="進路・プレー・指導の相談" href="#contact">進路・プレー・指導について相談する</a></div></details>
           </div>
         </article>
         <article class="service" id="service-apps">
           <h3>試合・大会運営アプリ</h3>
           <div class="service-copy">
             <p>スマホでの公式記録作成や、試合結果からの対戦表・順位表づくりに。</p>
-            <details><summary>アプリの機能を見る</summary><dl><dt>サッカー公式記録作成アプリ</dt><dd>公式記録をスマートフォンで入力してPDFで出力できます。得点者、警告・退場の対象選手、チーム順位は自動で集計します。</dd><dt>大会トーナメント表・リーグ戦表作成アプリ</dt><dd>試合結果からトーナメント表やリーグ戦表を自動作成します。作成した表はPDFで出力でき、Webでの公開にも対応しています。</dd></dl><div class="flow-detail-link"><a class="text-link" data-topic="アプリ" href="#contact">アプリについて問い合わせる</a></div></details>
+            <details class="content-disclosure"><summary class="disclosure-control"><span>アプリの機能を見る</span><span class="disclosure-chevron" aria-hidden="true"></span></summary><dl><dt>サッカー公式記録作成アプリ</dt><dd>公式記録をスマートフォンで入力してPDFで出力できます。得点者、警告・退場の対象選手、チーム順位は自動で集計します。</dd><dt>大会トーナメント表・リーグ戦表作成アプリ</dt><dd>試合結果からトーナメント表やリーグ戦表を自動作成します。作成した表はPDFで出力でき、Webでの公開にも対応しています。</dd></dl><div class="flow-detail-link"><a class="text-link" data-topic="アプリ" href="#contact">アプリについて問い合わせる</a></div></details>
           </div>
         </article>
       </div>
@@ -211,8 +286,8 @@
       <div class="about-copy">
         <h3 class="rep-name">天野 泰男</h3>
         <p class="flow-role">育成年代を指導し、女子サッカーリーグの監督を経験。</p>
-        <details class="flow-profile">
-          <summary>経歴・指導理念を見る</summary>
+        <details class="flow-profile content-disclosure">
+          <summary class="disclosure-control"><span>経歴・指導理念を見る</span><span class="disclosure-chevron" aria-hidden="true"></span></summary>
           <p>大阪体育大学卒業後、神戸FCで主に小・中学生年代を指導し、神戸市少年選抜の監督を務めました。その後、日本女子サッカーリーグの田崎ペルーレでコーチ、監督を歴任。フレスカではイタリアの育成方法を研究し、チームの指導に取り入れました。ヴィッセル神戸を経て、2007年に大阪桐蔭高等学校に着任しました。</p>
         <h4>指導で大切にしてきたこと</h4>
         <p>「自分で考え、自分で判断し、自分で行動する人間に育てる」ことを指導理念としています。</p>
