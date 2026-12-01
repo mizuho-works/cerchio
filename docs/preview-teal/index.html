@@ -21,7 +21,45 @@
 .service details > p { color: var(--muted); }
 .hero-copy { max-width: 32rem; color: var(--muted); margin-top: .75rem; font-size: clamp(.9rem, 1.8vw, 1.05rem); line-height: 1.65; }
 @media (max-width: 680px) { .hero-copy { font-size: .88rem; } }
-  </style>
+  
+.flow-profile { margin-top: 1rem; }
+.flow-profile summary { cursor: pointer; font-weight: 700; padding-block: .65rem; }
+.flow-profile > p { line-height: 1.85; }
+.flow-profile p + h4 { margin-top: .8rem; }
+.flow-role { font-weight: 700; }
+.flow-detail-link { display: block; width: fit-content; max-width: 100%; margin: .65rem 0 .25rem; }
+@media (max-width: 680px) {
+  .hero-label { line-height: 1.45; }
+  .hero-copy, .hero-sub { max-width: 32ch; line-height: 1.7; font-size: .94rem; }
+  .secondary-action { display: inline-flex; align-items: center; min-height: 44px; }
+  .section, .sec { padding-block: 2.9rem; }
+  .section h2, .sec h2 { font-size: clamp(1.65rem, 6.2vw, 2.08rem); line-height: 1.26; }
+  .section-head p, .sec-lead { line-height: 1.65; }
+  .section-head .heading-label { font-size: .75rem; margin-bottom: .2rem; }
+  #services .section-head, #services .sec-head { margin-bottom: 1.35rem; }
+  #services .service-grid, #services .svc-list { display: block; border-top: 1px solid var(--line); margin-top: 0; }
+  #services .service, #services .svc-entry { display: block; min-height: 0; padding: 1.1rem 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; }
+  #services .service h3, #services .svc-entry h3 { padding: 0; border: 0; font-size: 1.15rem; line-height: 1.4; }
+  #services .svc-entry .n, #services .svc-entry .tag { display: none; }
+  #services .service > p, #services .service-copy > p, #services .svc-info > p { margin-top: .35rem; line-height: 1.65; font-size: .94rem; }
+  #services details { margin-top: .35rem; padding: 0; border: 0; }
+  #services summary, #services .service a, #services .svc-info > a { display: inline-flex; align-items: center; min-height: 44px; padding: .24rem 0; margin: 0; font-size: .88rem; }
+  #services summary::before { content: "+"; margin-right: .4rem; font-size: 1.05em; }
+  #services details[open] summary::before { content: "−"; }
+  #services .service .flow-detail-link, #services .svc-info .flow-detail-link { display: flex; }
+  #events .event-list { margin-top: 0; }
+  #events .event { grid-template-columns: 4rem minmax(0,1fr); gap: .65rem; padding-block: .85rem; }
+  #events .event-period { font-size: .84rem; line-height: 1.5; padding: .15rem 0; border: 0; }
+  #events .event h3, #events .fx h3 { font-size: 1rem; line-height: 1.45; }
+  #events .event div p, #events .fx p { margin-top: .28rem; font-size: .88rem; line-height: 1.55; }
+  #events .events-contact { margin-top: .75rem; }
+  .flow-profile { margin-top: .5rem; }
+  .flow-role { font-size: .97rem; line-height: 1.6; }
+}
+
+.events-action { grid-column: 2; margin-top: -1.7rem; }
+@media (max-width: 810px) { .events-action { grid-column: 1; margin-top: -.6rem; } }
+</style>
 </head>
 <body>
   <a class="skip" href="#main">本文へ移動</a>
@@ -49,8 +87,8 @@
       <div class="wrap hero-inner">
         <p class="hero-label">サッカー大会・リーグ運営</p>
         <h1 id="hero-title"><span>サッカーの大会をつくり、</span><span>チームと選手をつなぐ。</span></h1>
-        <p class="hero-copy">サッカー大会・リーグの企画と運営を中心に、海外チーム・選手の受け入れ、選手・指導者のサポート、大会運営アプリの開発・販売を行っています。</p>
-        <div class="actions"><a class="button primary" href="#services">ご相談いただけること</a><a class="secondary-action" href="#events">大会・リーグを見る</a></div>
+        <p class="hero-copy">サッカー大会の企画・運営を中心に、海外交流、選手・指導者の支援、試合運営アプリを提供しています。</p>
+        <div class="actions"><a class="button primary" href="#services">依頼・相談できること</a><a class="secondary-action" href="#events">大会・リーグを見る</a></div>
       </div>
       <small class="image-credit">イメージ画像</small>
     </section>
@@ -58,38 +96,35 @@
     <section class="section wrap" id="services" aria-labelledby="services-title">
       <header class="section-head">
         <p class="heading-label" aria-hidden="true">Services</p>
-        <h2 id="services-title">ご相談いただけること</h2>
+        <h2 id="services-title">依頼・相談できること</h2>
       </header>
       <div class="service-grid">
         <article class="service" id="service-events">
-          <h3>大会を開きたい・運営を任せたい</h3>
+          <h3>大会の企画・運営</h3>
           <div class="service-copy">
-            <p>サッカー大会や交流試合の企画・運営を行います。すでに開催されている公式戦や招待大会の運営もお引き受けします。</p>
+            <p>新しい大会の企画から、既存の公式戦・招待大会の運営まで。</p>
             <a class="text-link" data-topic="大会・リーグ運営" href="#contact">大会運営について相談する</a>
           </div>
         </article>
         <article class="service" id="service-exchange">
-          <h3>海外チーム・選手の受け入れを相談したい</h3>
+          <h3>海外チーム・選手の受け入れ</h3>
           <div class="service-copy">
-            <p>来日する海外チームの対戦相手を調整します。日本でプレーしたい海外選手には、チームを紹介し、練習参加をサポートします。</p>
-            <details><summary>受け入れの対象</summary><p>チーム・選手ともに、性別や年代を問わずご相談いただけます。</p></details>
-            <a class="text-link" data-topic="海外チーム・選手の受け入れ" href="#contact">受け入れについて相談する</a>
+            <p>来日チームの対戦相手を調整し、海外選手には日本のチームでの練習参加をサポートします。</p>
+            <details><summary>受け入れの対象</summary><p>チーム・選手ともに、性別や年代を問わずご相談いただけます。</p><div class="flow-detail-link"><a class="text-link" data-topic="海外チーム・選手の受け入れ" href="#contact">受け入れについて相談する</a></div></details>
           </div>
         </article>
         <article class="service" id="service-support">
-          <h3>進路・プレー・指導について相談したい</h3>
+          <h3>選手・指導者のサポート</h3>
           <div class="service-copy">
-            <p>選手の進路相談、個人やチームのプレー分析・指導、指導者へのアドバイスを行います。</p>
-            <details><summary>サポート内容を見る</summary><dl><dt>サッカーの進路相談</dt><dd>性別を問わず、主に8歳から22歳までの選手の進路についてアドバイスします。</dd><dt>プレー分析・指導</dt><dd>選手個人やチームのプレーを分析し、その内容をもとにアドバイスや指導を行います。</dd><dt>指導者へのアドバイス</dt><dd>プロ・アマチュアを問わず、サッカー指導者の方が現場で抱えている課題について、解決に向けたアドバイスを行います。</dd></dl></details>
-            <a class="text-link" data-topic="進路・プレー・指導の相談" href="#contact">進路・プレー・指導について相談する</a>
+            <p>進路相談、個人やチームのプレー分析、指導者へのアドバイス。</p>
+            <details><summary>サポート内容を見る</summary><dl><dt>サッカーの進路相談</dt><dd>性別を問わず、主に8歳から22歳までの選手の進路についてアドバイスします。</dd><dt>プレー分析・指導</dt><dd>選手個人やチームのプレーを分析し、その内容をもとにアドバイスや指導を行います。</dd><dt>指導者へのアドバイス</dt><dd>プロ・アマチュアを問わず、サッカー指導者の方が現場で抱えている課題について、解決に向けたアドバイスを行います。</dd></dl><div class="flow-detail-link"><a class="text-link" data-topic="進路・プレー・指導の相談" href="#contact">進路・プレー・指導について相談する</a></div></details>
           </div>
         </article>
         <article class="service" id="service-apps">
-          <h3>試合の記録や結果集計を効率化したい</h3>
+          <h3>試合・大会運営アプリ</h3>
           <div class="service-copy">
-            <p>スマートフォンで公式記録を作るアプリと、試合結果からトーナメント表やリーグ戦表を作るアプリを開発・販売しています。</p>
-            <details><summary>アプリの機能を見る</summary><dl><dt>サッカー公式記録作成アプリ</dt><dd>公式記録をスマートフォンで入力してPDFで出力できます。得点者、警告・退場の対象選手、チーム順位は自動で集計します。</dd><dt>大会トーナメント表・リーグ戦表作成アプリ</dt><dd>試合結果からトーナメント表やリーグ戦表を自動作成します。作成した表はPDFで出力でき、Webでの公開にも対応しています。</dd></dl></details>
-            <a class="text-link" data-topic="アプリ" href="#contact">アプリについて問い合わせる</a>
+            <p>スマホでの公式記録作成や、試合結果からの対戦表・順位表づくりに。</p>
+            <details><summary>アプリの機能を見る</summary><dl><dt>サッカー公式記録作成アプリ</dt><dd>公式記録をスマートフォンで入力してPDFで出力できます。得点者、警告・退場の対象選手、チーム順位は自動で集計します。</dd><dt>大会トーナメント表・リーグ戦表作成アプリ</dt><dd>試合結果からトーナメント表やリーグ戦表を自動作成します。作成した表はPDFで出力でき、Webでの公開にも対応しています。</dd></dl><div class="flow-detail-link"><a class="text-link" data-topic="アプリ" href="#contact">アプリについて問い合わせる</a></div></details>
           </div>
         </article>
       </div>
@@ -99,9 +134,8 @@
       <div class="wrap events-layout">
         <header class="section-head">
           <p class="heading-label" aria-hidden="true">Tournaments</p>
-          <h2 id="events-title">関わってきた大会・リーグ</h2>
-          <p>女子ユースの交流試合やリーグ戦、復興支援のチャリティー大会など、関わってきた大会・リーグをご紹介します。</p>
-          <a class="button primary events-contact" data-topic="大会・リーグ運営" href="#contact">大会運営について相談する</a>
+          <h2 id="events-title">大会・リーグ実績</h2>
+          <p>女子ユースの交流試合・リーグ戦など、関わってきた大会をご紹介します。</p>
         </header>
         <div class="event-list">
           <article class="event"><p class="event-period">12月</p><div><h3>なでしこU-15／U-18／U-20交流試合 in 関西</h3><p>U-15・U-18・U-20のチームが集う交流試合です。</p></div></article>
@@ -109,6 +143,7 @@
           <article class="event"><p class="event-period">4月</p><div><h3>能登復興支援女子サッカー（U-18）チャリティー大会</h3><p>能登の復興支援を目的とした、3日間のチャリティー大会です。</p></div></article>
           <article class="event"><p class="event-period">8月</p><div><h3>大阪女子ユースフェスティバル</h3><p>女子ユースチームが参加する3日間の大会です。</p></div></article>
         </div>
+        <div class="events-action">          <a class="button primary events-contact" data-topic="大会・リーグ運営" href="#contact">大会運営について相談する</a></div>
       </div>
     </section>
 
@@ -118,10 +153,14 @@
       </header>
       <div class="about-copy">
         <h3 class="rep-name">天野 泰男</h3>
-        <p>大阪体育大学卒業後、神戸FCで主に小・中学生年代を指導し、神戸市少年選抜の監督を務めました。その後、日本女子サッカーリーグの田崎ペルーレでコーチ、監督を歴任。フレスカではイタリアの育成方法を研究し、チームの指導に取り入れました。ヴィッセル神戸を経て、2007年に大阪桐蔭高等学校に着任しました。</p>
+        <p class="flow-role">育成年代を指導し、女子サッカーリーグの監督を経験。</p>
+        <details class="flow-profile">
+          <summary>経歴・指導理念を見る</summary>
+          <p>大阪体育大学卒業後、神戸FCで主に小・中学生年代を指導し、神戸市少年選抜の監督を務めました。その後、日本女子サッカーリーグの田崎ペルーレでコーチ、監督を歴任。フレスカではイタリアの育成方法を研究し、チームの指導に取り入れました。ヴィッセル神戸を経て、2007年に大阪桐蔭高等学校に着任しました。</p>
         <h4>指導で大切にしてきたこと</h4>
         <p>「自分で考え、自分で判断し、自分で行動する人間に育てる」ことを指導理念としています。</p>
         <p class="organization-name">Cerchio（チェルキオ）は、イタリア語で「円」や「輪」を意味します。</p>
+        </details>
       </div>
     </section>
 
