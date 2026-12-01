@@ -57,6 +57,24 @@
 
 .events-action { grid-column: 2; margin-top: -1.7rem; }
 @media (max-width: 810px) { .events-action { grid-column: 1; margin-top: -.6rem; } }
+
+.hero h1 span { display: block; white-space: normal; }
+.hero h1 { font-size: clamp(2.1rem, 4.25vw, 3.6rem); line-height: 1.3; }
+.hero .hero-copy, .hero .hero-sub { max-width: 37ch; }
+.hero .actions .primary { text-align: center; }
+#events .event.featured-event { padding: 1.15rem 1rem; background: rgba(255,255,255,.07); }
+#events .event.featured-event h3, #events .featured-event .fx-body h3 { font-size: clamp(1.12rem, 2.2vw, 1.48rem); font-weight: 800; }
+#events .fx.featured-event { border-inline-start: 4px solid var(--accent); }
+#events .event.featured-event:first-child { border-top: 3px solid var(--event-highlight, #b5e8df); }
+#services .service:first-child { border-top-width: 1px; }
+.hero #support, .hero #service-events { scroll-margin-top: 5rem; }
+@media (max-width: 680px) {
+  .hero h1 { font-size: clamp(1.6rem, 6.1vw, 2.45rem); }
+  #events .event.featured-event { padding: 1rem .7rem; }
+  #events .event.featured-event h3, #events .featured-event .fx-body h3 { font-size: 1.08rem; }
+  #events .event-list { margin-top: .15rem; }
+}
+#events { --event-highlight: var(--coral); }
 </style>
 </head>
 <body>
@@ -79,26 +97,35 @@
     <section class="hero" aria-labelledby="hero-title">
       <img class="hero-image" src="goal.webp" alt="" width="1440" height="960" fetchpriority="high">
       <div class="wrap hero-inner">
-        <p class="hero-label">サッカー大会・リーグ運営</p>
-        <h1 id="hero-title">ピッチから、<br>次の舞台へ。</h1>
-        <p class="hero-copy">サッカー大会の企画・運営を中心に、海外交流、選手・指導者の支援、試合運営アプリを提供しています。</p>
-        <div class="actions"><a class="button primary" href="#services">依頼・相談できること</a><a class="secondary-action" href="#events">大会・リーグを見る</a></div>
+        <p class="hero-label">ピッチから、次の舞台へ。</p>
+        <h1 id="hero-title"><span>サッカー大会の企画・運営を</span><span>お引き受けします。</span></h1>
+        <p class="hero-copy" id="service-events">新しい大会づくりから、既存の公式戦・招待大会の運営まで。</p>
+        <div class="actions"><a class="button primary" data-topic="大会・リーグ運営" href="#contact">大会運営について相談する</a><a class="secondary-action" href="#events">関わってきた大会を見る</a></div>
       </div>
       <small class="image-credit">イメージ画像</small>
     </section>
 
+    <section class="section events" id="events" aria-labelledby="events-title">
+      <div class="wrap events-layout">
+        <header class="section-head">
+          <h2 id="events-title">大会・リーグ実績</h2>
+          <p>女子ユースの交流試合・リーグ戦など、関わってきた大会をご紹介します。</p>
+        </header>
+        <div class="event-list">
+          <article class="event featured-event"><p class="event-period">12月</p><div><h3>なでしこU-15／U-18／U-20交流試合 in 関西</h3><p>U-15・U-18・U-20のチームが集う交流試合です。</p></div></article>
+          <article class="event featured-event"><p class="event-period">4月〜12月</p><div><h3>U-18女子サッカーリーグ関西</h3><p>一般社団法人関西サッカー協会が主催するU-18女子のリーグ戦です。</p></div></article>
+          <article class="event"><p class="event-period">4月</p><div><h3>能登復興支援女子サッカー（U-18）チャリティー大会</h3><p>能登の復興支援を目的とした、3日間のチャリティー大会です。</p></div></article>
+          <article class="event"><p class="event-period">8月</p><div><h3>大阪女子ユースフェスティバル</h3><p>女子ユースチームが参加する3日間の大会です。</p></div></article>
+        </div>
+        <div class="events-action">          <a class="button primary events-contact" data-topic="大会・リーグ運営" href="#contact">大会運営について相談する</a></div>
+      </div>
+    </section>
+
     <section class="section wrap" id="services" aria-labelledby="services-title">
       <header class="section-head">
-        <h2 id="services-title">依頼・相談できること</h2>
+        <h2 id="services-title">そのほかのご相談</h2>
       </header>
       <div class="service-grid">
-        <article class="service" id="service-events">
-          <h3>大会の企画・運営</h3>
-          <div class="service-copy">
-            <p>新しい大会の企画から、既存の公式戦・招待大会の運営まで。</p>
-            <a class="text-link" data-topic="大会・リーグ運営" href="#contact">大会運営について相談する</a>
-          </div>
-        </article>
         <article class="service" id="service-exchange">
           <h3>海外チーム・選手の受け入れ</h3>
           <div class="service-copy">
@@ -120,22 +147,6 @@
             <details><summary>アプリの機能を見る</summary><dl><dt>サッカー公式記録作成アプリ</dt><dd>公式記録をスマートフォンで入力してPDFで出力できます。得点者、警告・退場の対象選手、チーム順位は自動で集計します。</dd><dt>大会トーナメント表・リーグ戦表作成アプリ</dt><dd>試合結果からトーナメント表やリーグ戦表を自動作成します。作成した表はPDFで出力でき、Webでの公開にも対応しています。</dd></dl><div class="flow-detail-link"><a class="text-link" data-topic="アプリ" href="#contact">アプリについて問い合わせる</a></div></details>
           </div>
         </article>
-      </div>
-    </section>
-
-    <section class="section events" id="events" aria-labelledby="events-title">
-      <div class="wrap events-layout">
-        <header class="section-head">
-          <h2 id="events-title">大会・リーグ実績</h2>
-          <p>女子ユースの交流試合・リーグ戦など、関わってきた大会をご紹介します。</p>
-        </header>
-        <div class="event-list">
-          <article class="event"><p class="event-period">12月</p><div><h3>なでしこU-15／U-18／U-20交流試合 in 関西</h3><p>U-15・U-18・U-20のチームが集う交流試合です。</p></div></article>
-          <article class="event"><p class="event-period">4月〜12月</p><div><h3>U-18女子サッカーリーグ関西</h3><p>一般社団法人関西サッカー協会が主催するU-18女子のリーグ戦です。</p></div></article>
-          <article class="event"><p class="event-period">4月</p><div><h3>能登復興支援女子サッカー（U-18）チャリティー大会</h3><p>能登の復興支援を目的とした、3日間のチャリティー大会です。</p></div></article>
-          <article class="event"><p class="event-period">8月</p><div><h3>大阪女子ユースフェスティバル</h3><p>女子ユースチームが参加する3日間の大会です。</p></div></article>
-        </div>
-        <div class="events-action">          <a class="button primary events-contact" data-topic="大会・リーグ運営" href="#contact">大会運営について相談する</a></div>
       </div>
     </section>
 
