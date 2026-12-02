@@ -464,7 +464,6 @@ body #services .service-grid > article.service:nth-child(even) {
 }
 body #services .service-grid > article.service .svc-photo {
   grid-area: photo;
-  grid-column: auto;
   margin: 0;
   aspect-ratio: auto;
   min-height: 240px;
@@ -476,7 +475,6 @@ body #services .service-grid > article.service > h3 {
 }
 body #services .service-grid > article.service .service-copy {
   grid-area: copy;
-  grid-column: auto;
   margin-top: .5rem;
   padding: 0 clamp(1.4rem, 3.5vw, 2.4rem) clamp(1.4rem, 3.5vw, 2.4rem) 0;
 }
