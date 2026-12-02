@@ -1,52 +1,52 @@
 {
-  const switcher = document.querySelector(".design-switch");
-  const buttons = [...switcher.querySelectorAll("button[data-design]")];
-  const image = document.querySelector(".hero-image");
-  const themeColor = document.querySelector('meta[name="theme-color"]');
-  const designs = {
-    goal: { src: "goal.webp", width: 1440, height: 960, color: "#181d20" },
-    pitch: { src: "../pitch/pitch-daylight.png", width: 1536, height: 1024, color: "#eaf6f8" },
-  };
-  const storageKey = "cerchio-comparison-design";
-  const pageUrl = new URL(location.href);
-  const requestedDesign = pageUrl.searchParams.get("design");
-  let savedDesign;
+  const photo = document.currentScript.dataset.family === "photo";
+  const variants = photo ? ["goal", "pitch"] : ["wave", "mint"];
+  const address = new URL(location.href);
+  const requested = address.searchParams.get("preview");
+  const initial = variants.includes(requested) ? requested : variants[0];
 
-  try {
-    savedDesign = localStorage.getItem(storageKey);
-  } catch {
-    // The switch still works when the browser blocks local storage.
-  }
+  if (window.self === window.top && !variants.includes(requested)) {
+    const comparison = new URL("../", address);
+    comparison.searchParams.set("design", photo && address.searchParams.get("design") === "pitch" ? "pitch" : initial);
+    comparison.hash = address.hash;
+    location.replace(comparison);
+  } else {
+    const topLink = document.querySelector(".back-to-top");
 
-  function applyDesign(name) {
-    const design = designs[name];
-    document.body.classList.toggle("design-goal", name === "goal");
-    document.body.classList.toggle("design-teal", name === "pitch");
-    image.width = design.width;
-    image.height = design.height;
-    image.src = design.src;
-    themeColor.content = design.color;
-
-    for (const button of buttons) {
-      button.setAttribute("aria-pressed", String(button.dataset.design === name));
+    function applyDesign(name) {
+      if (photo) {
+        const pitch = name === "pitch";
+        document.body.classList.toggle("design-goal", !pitch);
+        document.body.classList.toggle("design-teal", pitch);
+        const image = document.querySelector(".hero-image");
+        image.width = pitch ? 1536 : 1440;
+        image.height = pitch ? 1024 : 960;
+        image.src = pitch ? "../pitch/pitch-daylight.png" : "goal.webp";
+        document.querySelector('meta[name="theme-color"]').content = pitch ? "#eaf6f8" : "#181d20";
+      } else {
+        document.body.classList.toggle("navy-mint", name === "mint");
+      }
     }
 
-    try {
-      localStorage.setItem(storageKey, name);
-    } catch {
-      // A storage failure should not prevent an in-page change.
-    }
-  }
+    applyDesign(initial);
+    window.addEventListener("cerchio-preview-change", event => {
+      if (!variants.includes(event.detail)) return;
+      applyDesign(event.detail);
+      const current = new URL(location.href);
+      current.searchParams.set("preview", event.detail);
+      current.hash = "";
+      history.replaceState(history.state, "", current);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    });
 
-  const initialDesign = [requestedDesign, savedDesign].find(name => Object.hasOwn(designs, name)) || "goal";
-  applyDesign(initialDesign);
-  if (Object.hasOwn(designs, requestedDesign)) {
-    pageUrl.searchParams.delete("design");
-    history.replaceState(history.state, "", pageUrl);
+    const updateTopLink = () => { topLink.hidden = window.scrollY < 320; };
+    window.addEventListener("scroll", updateTopLink, { passive: true });
+    updateTopLink();
+    topLink.addEventListener("click", event => {
+      event.preventDefault();
+      location.hash = "top";
+      window.scrollTo({ top: 0 });
+      document.querySelector("#top a").focus({ preventScroll: true });
+    });
   }
-
-  for (const button of buttons) {
-    button.addEventListener("click", () => applyDesign(button.dataset.design));
-  }
-  switcher.hidden = false;
 }

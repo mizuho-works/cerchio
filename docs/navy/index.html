@@ -264,8 +264,6 @@ mark{background:linear-gradient(transparent 58%,rgba(20,168,116,.32) 58%);color:
   .concept h1 { font-size: clamp(2.05rem, 12.2cqi, 3.8rem); }
 }
 
-.design-switch { --ink: var(--navy); }
-
 .concept .mint-logo,
 .concept .ring-dots { display: none; }
 
@@ -275,8 +273,7 @@ mark{background:linear-gradient(transparent 58%,rgba(20,168,116,.32) 58%);color:
   --mint-hero-teal: #18b8a6;
 }
 
-.navy-mint .hd,
-.navy-mint .design-switch { background: var(--mint-hero-bg); }
+.navy-mint .hd { background: var(--mint-hero-bg); }
 
 .navy-mint .concept {
   isolation: isolate;
@@ -564,7 +561,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
   <link rel="stylesheet" href="../assets/service-cards.css?v=alternating-mobile">
   <link rel="stylesheet" href="../assets/service-entrances.css?v=two-by-two">
   <link rel="stylesheet" href="../assets/hero-cta.css?v=1">
-  <link rel="stylesheet" href="../assets/design-switch.css?v=1">
+  <link rel="stylesheet" href="../assets/design-switch.css?v=comparison">
+  <link rel="canonical" href="../">
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -583,16 +581,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
     </div>
   </div>
 </header>
-
-<div class="design-switch" hidden>
-  <div class="wrap design-switch-inner">
-    <span id="hero-design-label">ヒーロー切り替え</span>
-    <div class="design-switch-options" role="group" aria-labelledby="hero-design-label">
-      <button type="button" data-hero-design="wave" aria-pressed="true">白×波ライン</button>
-      <button type="button" data-hero-design="mint" aria-pressed="false">ミント×リング</button>
-    </div>
-  </div>
-</div>
 
 <main id="main">
 
@@ -723,7 +711,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
     </div>
     <div class="service-cards">
       <article class="service-card" id="service-events">
-        <figure class="service-card-photo"><img src="../assets/photos/service-events.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"><figcaption>イメージ写真</figcaption></figure>
+        <figure class="service-card-photo"><img src="../assets/photos/service-events.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"></figure>
         <div class="service-card-body">
           <div class="service-card-intro">
             <h3>大会の企画・運営</h3>
@@ -733,7 +721,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
         </div>
       </article>
       <article class="service-card" id="service-exchange">
-        <figure class="service-card-photo"><img src="../assets/photos/service-exchange.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"><figcaption>イメージ写真</figcaption></figure>
+        <figure class="service-card-photo"><img src="../assets/photos/service-exchange.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"></figure>
         <div class="service-card-body">
           <div class="service-card-intro">
             <h3>海外チーム・選手の受け入れ</h3>
@@ -744,7 +732,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
         </div>
       </article>
       <article class="service-card" id="service-support">
-        <figure class="service-card-photo"><img src="../assets/photos/service-support.webp?v=2" alt="" width="1200" height="675" loading="lazy" decoding="async"><figcaption>イメージ写真</figcaption></figure>
+        <figure class="service-card-photo"><img src="../assets/photos/service-support.webp?v=2" alt="" width="1200" height="675" loading="lazy" decoding="async"></figure>
         <div class="service-card-body">
           <div class="service-card-intro">
             <h3>選手・指導者のサポート</h3>
@@ -759,7 +747,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
         </div>
       </article>
       <article class="service-card" id="service-apps">
-        <figure class="service-card-photo"><img src="../assets/photos/service-apps.webp?v=2" alt="" width="1200" height="675" loading="lazy" decoding="async"><figcaption>イメージ写真</figcaption></figure>
+        <figure class="service-card-photo"><img src="../assets/photos/service-apps.webp?v=2" alt="" width="1200" height="675" loading="lazy" decoding="async"></figure>
         <div class="service-card-body">
           <div class="service-card-intro">
             <h3>試合・大会運営アプリ</h3>
@@ -800,7 +788,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
         <li><b>2005年　ヴィッセル神戸</b><span>入社</span></li>
         <li><b>2007年　大阪桐蔭高等学校</b><span>着任</span></li>
       </ol>
-      <p><small><a href="https://toin.sakura.ne.jp/up/?page_id=118">出典：大阪桐蔭女子サッカー部 スタッフ紹介</a></small></p>
     </div>
   </div>
 </section>
@@ -923,38 +910,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
   new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; sync(); }).observe(document.querySelector('.hero'));
   new IntersectionObserver(([e]) => { atContact = e.isIntersecting; sync(); }).observe(document.getElementById('contact'));
 </script>
-<script>
-{
-  const panel = document.querySelector(".design-switch");
-  const buttons = panel.querySelectorAll("[data-hero-design]");
-  const storageKey = "cerchio-navy-hero-design";
-
-  function selectHero(name) {
-    document.body.classList.toggle("navy-mint", name === "mint");
-    for (const button of buttons) {
-      button.setAttribute("aria-pressed", String(button.dataset.heroDesign === name));
-    }
-  }
-
-  try {
-    selectHero(localStorage.getItem(storageKey) === "mint" ? "mint" : "wave");
-  } catch {
-    selectHero("wave");
-  }
-
-  for (const button of buttons) {
-    button.addEventListener("click", () => {
-      const name = button.dataset.heroDesign;
-      selectHero(name);
-      try {
-        localStorage.setItem(storageKey, name);
-      } catch {
-        // The switch also works without storage.
-      }
-    });
-  }
-  panel.hidden = false;
-}
-</script>
+<a class="back-to-top" href="#top" hidden><span aria-hidden="true">↑</span>ページ上部へ</a>
+  <script src="../assets/design-switch.js?v=comparison" data-family="circle" defer></script>
 </body>
 </html>
