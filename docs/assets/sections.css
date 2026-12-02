@@ -417,3 +417,13 @@ body {
 .career li:last-child { padding-bottom: 0; }
 .career b { display: block; color: var(--ink); }
 .career span { display: block; color: var(--muted); font-size: .94rem; }
+
+/* ---------- Service cards: icon and title on one line ---------- */
+body #services article.service {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: .85rem;
+  align-items: center;
+}
+body #services article.service .service-emblem { margin-bottom: 0; }
+body #services article.service .service-copy { grid-column: 1 / -1; margin-top: .55rem; }
