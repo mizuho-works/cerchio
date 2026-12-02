@@ -476,7 +476,52 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
 .float:hover{background:var(--green)}
 
 /* ---------- Responsive ---------- */
+.navy-menu { display: none; }
+.navy-menu summary {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  list-style: none;
+}
+.navy-menu summary::-webkit-details-marker { display: none; }
+.navy-menu summary span {
+  width: 18px;
+  height: 12px;
+  border-block: 2px solid currentColor;
+  position: relative;
+}
+.navy-menu summary span::after {
+  content: "";
+  position: absolute;
+  inset: 3px 0 auto;
+  border-top: 2px solid currentColor;
+}
+.navy-menu nav {
+  position: absolute;
+  inset: 100% 0 auto;
+  display: grid;
+  padding: .45rem max(1rem, calc((100vw - var(--max)) / 2));
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+  box-shadow: 0 6px 15px #111a2e1f;
+}
+.navy-menu nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 750;
+  text-decoration: none;
+}
+.navy-menu nav a + a { border-top: 1px solid var(--line); }
+.navy-mint .navy-menu nav { background: var(--mint-hero-bg); }
+
 @media (max-width:1000px){
+  .navy-menu { display: block; }
+  .hd-cta .btn-navy { min-height: 44px; white-space: nowrap; }
   .gnav{display:none}
   .logo{margin-right:auto}
   .hd-cta .btn-line{display:none}
@@ -488,7 +533,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
 }
 @media (max-width:640px){
   .wrap{width:calc(100% - 32px)}
-  .hd-in{height:64px;gap:12px}
+  .hd-in{height:64px;gap:8px}
   .logo img{width:124px}
   .hd-cta .btn{padding:6px 14px;font-size:13px}
   .number .big{font-size:22px}
@@ -592,6 +637,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
       <a class="btn btn-line" href="#events">大会実績を見る</a>
       <a class="btn btn-navy" href="#contact">お問い合わせ</a>
     </div>
+    <details class="navy-menu">
+      <summary aria-label="メニュー"><span aria-hidden="true"></span></summary>
+      <nav aria-label="メインナビゲーション">
+        <a href="#events">大会・リーグ実績</a>
+        <a href="#services">サービス</a>
+        <a href="#about">代表紹介</a>
+      </nav>
+    </details>
   </div>
 </header>
 
@@ -919,6 +972,17 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
     preview.textContent = [`お名前　${f.get('name')}`, `チーム名・団体名　${f.get('organization') || '（入力なし）'}`, `メールアドレス　${f.get('email')}`, `お問い合わせ種別　${f.get('topic')}`, '', f.get('message')].join('\n');
     preview.hidden = false; status.textContent = '入力内容を表示しました。';
   });
+  const menu = document.querySelector('.navy-menu');
+  for (const link of menu.querySelectorAll('a')) {
+    link.addEventListener('click', () => { menu.open = false; });
+  }
+  menu.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+
   // floating CTA: show after the hero, hide while the contact section is on screen
   const fl = document.querySelector('.float');
   let pastHero = false, atContact = false;
