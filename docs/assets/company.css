@@ -5,7 +5,7 @@
 }
 
 .design-goal .company-overview {
-  --company-accent: #a43d30;
+  --company-accent: #1a7f0e;
   --company-ink: var(--ink);
   background: var(--paper);
 }
@@ -13,7 +13,7 @@
 .design-teal .company-overview {
   --company-accent: var(--teal-text);
   --company-ink: var(--ink);
-  background: #f4faf9;
+  background: #f4f7fe;
 }
 
 .company-overview .wrap { max-width: 48rem; }

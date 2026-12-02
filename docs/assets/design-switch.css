@@ -1,28 +1,31 @@
 body.design-teal {
-  --ink: #102838;
-  --muted: #354d55;
+  --ink: #0f1b45;
+  --muted: #46527a;
   --paper: #fff;
-  --line: #bfd4d8;
-  --dark-line: #5b8385;
-  --coral: #007d78;
-  --coral-text: #b5e8df;
+  --line: #cbd5f0;
+  --dark-line: #4d66c4;
+  --accent: #1c41c5;
+  --accent-text: #7de06b;
   background: var(--paper);
   color: var(--ink);
 }
 
-.design-teal .hero, .design-teal .events { background: #123a40; }
-.design-teal .hero::after { background: linear-gradient(90deg, #103438f2 0%, #123a40e0 29%, #123a4072 53%, transparent 78%); }
-.design-teal .image-credit { background: #123a40d9; }
+.design-teal .hero, .design-teal .events { background: #14308c; }
+.design-teal .hero::after { background: linear-gradient(90deg, #0f2570f2 0%, #14308ce0 29%, #14308c72 53%, transparent 78%); }
+.design-teal .image-credit { background: #14308cd9; }
 .design-teal .primary { color: #fff; }
-.design-teal .primary:hover { background: #005f5b; }
-.design-teal .content-disclosure { --disclosure-accent: #18786d; }
-.design-teal #events .rs-bubble { background: #e6fff8; }
-.design-teal #events .rs-bubble::after { border-top-color: #e6fff8; }
+.design-teal .primary:hover { background: #15329f; }
+.design-teal .hero-label::before { background: #32c31c; }
+.design-teal .hero .primary { background: #32c31c; color: #0f1b45; }
+.design-teal .hero .primary:hover { background: #52d13f; }
+.design-teal .content-disclosure { --disclosure-accent: #1c41c5; }
+.design-teal #events .rs-bubble { background: #e3f8de; }
+.design-teal #events .rs-bubble::after { border-top-color: #e3f8de; }
 .design-teal #events .rs-big b, .design-teal #events .rs-note { color: #fff; }
 
 @media (max-width: 680px) {
   .design-switch-inner { justify-content: space-between; }
-  .design-teal .hero::after { background: linear-gradient(180deg, #123a4000 23%, #123a4055 43%, #123a40ea 67%, #123a40 77%); }
+  .design-teal .hero::after { background: linear-gradient(180deg, #14308c00 23%, #14308c55 43%, #14308cea 67%, #14308c 77%); }
 }
 
 .back-to-top[hidden] { display: none; }
@@ -40,14 +43,14 @@ body.design-teal {
   border-radius: 999px;
   background: #fff;
   color: var(--ink, var(--navy));
-  box-shadow: 0 3px 12px #111a2e20;
+  box-shadow: 0 3px 12px #0f1b4520;
   font-size: 1.2rem;
   font-weight: 750;
   line-height: 1;
   text-decoration: none;
 }
 
-.back-to-top:hover { border-color: var(--event-accent, #18786d); }
+.back-to-top:hover { border-color: var(--event-accent, #1c41c5); }
 .float.show ~ .back-to-top { bottom: max(4.5rem, calc(env(safe-area-inset-bottom) + 3.75rem)); }
 
 html.photo-preview { scroll-padding-top: 4.25rem; }
@@ -67,7 +70,7 @@ html.photo-preview { scroll-padding-top: 4.25rem; }
 }
 
 @media (min-width: 681px) {
-  html.photo-preview { scroll-padding-top: 5.25rem; }
+  html.photo-preview { scroll-padding-top: 6.25rem; }
 }
 
 @media (max-width: 680px) {
@@ -81,15 +84,15 @@ html.photo-preview { scroll-padding-top: 4.25rem; }
 }
 
 .navy-mint {
-  --ring-section-accent: #087b71;
-  --ring-section-bg: #edf8f4;
+  --ring-section-accent: #1c41c5;
+  --ring-section-bg: #eef2fd;
 }
 
 .navy-mint #events,
 .navy-mint #services { background: var(--ring-section-bg); }
 
 .navy-mint #services .service-cards { --service-accent: var(--ring-section-accent); }
-.navy-mint #services .more-svc { border-color: #bcdcd4; }
+.navy-mint #services .more-svc { border-color: #cbd5f0; }
 .navy-mint #services .more-svc svg { color: var(--ring-section-accent); }
 
 .navy-mint :is(#events, #services, #about, #company) h2::after {
@@ -99,15 +102,15 @@ html.photo-preview { scroll-padding-top: 4.25rem; }
   height: 3px;
   margin: .55rem auto 0;
   border-radius: 999px;
-  background: linear-gradient(90deg, #168c80 0 72%, var(--mint-hero-lime) 72% 100%);
+  background: linear-gradient(90deg, #1c41c5 0 72%, var(--mint-hero-lime) 72% 100%);
 }
 
-.navy-mint #contact .contact-band { background: linear-gradient(112deg, var(--navy), #12434a); }
+.navy-mint #contact .contact-band { background: linear-gradient(112deg, var(--navy), #1c41c5); }
 .navy-mint .ft { border-top: 3px solid var(--ring-section-accent); }
 
 .navy-mint {
-  --section-ring-teal: radial-gradient(circle closest-side, transparent 76%, #18b8a65c 78% 97%, transparent 99%);
-  --section-ring-lime: radial-gradient(circle closest-side, transparent 76%, #bded4580 78% 97%, transparent 99%);
+  --section-ring-teal: radial-gradient(circle closest-side, transparent 76%, #1c41c55c 78% 97%, transparent 99%);
+  --section-ring-lime: radial-gradient(circle closest-side, transparent 76%, #32c31c80 78% 97%, transparent 99%);
 }
 
 .navy-mint :is(#events, #services, #company, #contact) { background-repeat: no-repeat; }

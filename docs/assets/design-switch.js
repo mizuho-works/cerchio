@@ -24,7 +24,7 @@
         image.width = pitch ? 1536 : 1440;
         image.height = pitch ? 1024 : 960;
         image.src = pitch ? "../pitch/pitch-daylight.png" : "goal.webp";
-        document.querySelector('meta[name="theme-color"]').content = pitch ? "#181d20" : "#eaf6f8";
+        document.querySelector('meta[name="theme-color"]').content = pitch ? "#0f1b45" : "#eef2fd";
       } else {
         document.body.classList.toggle("navy-mint", name === "mint");
       }
