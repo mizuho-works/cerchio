@@ -526,7 +526,7 @@ body #services .service-grid > article.service:nth-child(even) .service-copy {
 }
 
 /* ---------- CTA band (from consult) ---------- */
-.design-goal { --cta-bg: #ff6a55; --cta-title: #171b20; --cta-btn: #ff6a55; --cta-btn-ink: #171b20; }
+.design-goal { --cta-bg: #f8ebe5; --cta-title: #181d20; --cta-btn: #ff6a55; --cta-btn-ink: #171b20; }
 .design-teal { --cta-bg: #007d78; --cta-title: #fff; --cta-btn: #007d78; --cta-btn-ink: #fff; }
 .cta-band { background: var(--cta-bg, #0e8a5f); padding: clamp(2.5rem, 6vw, 3.5rem) 0 clamp(2.75rem, 6vw, 3.75rem); }
 .cta-band h2 { margin: 0; text-align: center; color: var(--cta-title, #fff); font-size: clamp(1.35rem, 3vw, 1.7rem); font-weight: 900; line-height: 1.4; }
