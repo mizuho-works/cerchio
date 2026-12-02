@@ -557,3 +557,74 @@ body #services .service-grid > article.service:nth-child(even) .service-copy {
   #services .more-svc a:nth-child(4) { border-left: 0; }
   #services .more-svc a:nth-child(n+4) { border-top: 2px dashed rgba(17,26,46,.12); }
 }
+
+/* ---------- Service cards v2: inset photo, accent title bar, underline link ---------- */
+.design-goal #services { --svc-accent: #ff806d; }
+.design-teal #services { --svc-accent: #4fa9a3; }
+body #services .service-grid > article.service,
+body #services .service-grid > article.service:nth-child(even) {
+  column-gap: clamp(1.25rem, 3vw, 2.25rem);
+  align-items: start;
+  padding: clamp(1.1rem, 2.6vw, 1.75rem);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(17, 26, 46, .07);
+  overflow: visible;
+}
+body #services .service-grid > article.service .svc-photo {
+  min-height: 0;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  align-self: start;
+}
+body #services .service-grid > article.service > h3,
+body #services .service-grid > article.service:nth-child(even) > h3 {
+  padding: 0 0 0 .75rem;
+  margin-top: .35rem;
+  border-left: 5px solid var(--svc-accent);
+  font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+  line-height: 1.35;
+}
+body #services .service-grid > article.service .service-copy,
+body #services .service-grid > article.service:nth-child(even) .service-copy {
+  padding: 0;
+  margin-top: .85rem;
+}
+body #services .service-copy .flow-detail-link { margin: 1rem 0 0; display: block; width: auto; }
+body #services .service-copy a.text-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 1rem;
+  padding: .5rem 2rem .5rem .25rem;
+  border-bottom: 2px solid var(--svc-accent);
+  color: #111a2e;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+body #services .service-copy .flow-detail-link a.text-link { margin-top: 0; }
+body #services .service-copy a.text-link::after {
+  content: ""; position: absolute; right: .5rem; top: 50%;
+  width: .55rem; height: .55rem;
+  border-top: 2.5px solid var(--svc-accent); border-right: 2.5px solid var(--svc-accent);
+  transform: translateY(-50%) rotate(45deg);
+}
+body #services .service-copy a.text-link:hover { background: rgba(17, 26, 46, .03); }
+@media (max-width: 680px) {
+  body #services .service-grid > article.service,
+  body #services .service-grid > article.service:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "photo" "title" "copy";
+    padding: 1rem 1rem 1.25rem;
+    border-radius: 18px;
+  }
+  body #services .service-grid > article.service .svc-photo { aspect-ratio: 16 / 9; border-radius: 12px; margin-bottom: 1rem; }
+  body #services .service-grid > article.service > h3,
+  body #services .service-grid > article.service:nth-child(even) > h3 { padding: 0 0 0 .7rem; font-size: 1.2rem; margin-top: 0; }
+  body #services .service-grid > article.service .service-copy,
+  body #services .service-grid > article.service:nth-child(even) .service-copy { padding: 0; margin-top: .7rem; }
+}

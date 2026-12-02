@@ -267,25 +267,23 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-/* services: alternating photo / text rows */
+/* services: card with inset photo, accent title bar, underline link */
 .svc-grid{grid-template-columns:minmax(0,1fr)!important}
-.svc{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);padding:0;align-items:stretch}
-.svc:nth-child(even){grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+.svc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;padding:26px;border-radius:22px;align-items:start;overflow:visible}
+.svc:nth-child(even){grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
 .svc:nth-child(even) .svc-photo{order:2}
-.svc .svc-photo{margin:0;aspect-ratio:auto;min-height:240px}
-.svc-body{padding:28px 32px 30px;align-self:center}
+.svc .svc-photo{margin:0;aspect-ratio:4/3;border-radius:16px}
+.svc-body{padding:0}
+.svc-top{display:block}
+.svc h3{border-left:5px solid var(--dot);padding-left:12px;font-size:clamp(20px,2.4vw,24px);line-height:1.35;margin-top:4px}
+.svc > .svc-body > p{margin-top:12px}
+.svc .link{position:relative;display:flex;align-items:center;width:100%;min-height:48px;margin-top:16px;padding:8px 32px 8px 4px;border-bottom:2px solid var(--dot);color:var(--navy);text-decoration:none;font-size:16px}
+.svc .link::after{content:"";position:absolute;right:8px;top:50%;width:9px;height:9px;border-top:2.5px solid var(--dot);border-right:2.5px solid var(--dot);transform:translateY(-50%) rotate(45deg);font-size:0}
+.svc .link:hover{background:var(--paper)}
 @media (max-width:640px){
-  .svc,.svc:nth-child(even){grid-template-columns:40% minmax(0,1fr);align-items:center}
-  .svc:nth-child(even){grid-template-columns:minmax(0,1fr) 40%}
-  .svc-body{display:contents}
-  .svc .svc-photo{grid-row:1;grid-column:1;order:0;min-height:0;aspect-ratio:4/3}
-  .svc:nth-child(even) .svc-photo{grid-column:2}
-  .svc-top{grid-row:1;grid-column:2;padding:0 16px}
-  .svc:nth-child(even) .svc-top{grid-column:1}
-  .svc-top h3{font-size:17px}
-  .svc-body > :not(.svc-top){grid-column:1/-1;margin-left:18px;margin-right:18px}
-  .svc-body > :nth-child(2){margin-top:14px}
-  .svc-body > :last-child{margin-bottom:20px}
+  .svc,.svc:nth-child(even){grid-template-columns:1fr;gap:0;padding:16px 16px 20px;border-radius:18px}
+  .svc .svc-photo,.svc:nth-child(even) .svc-photo{order:0;aspect-ratio:16/9;border-radius:12px;margin-bottom:16px}
+  .svc h3{font-size:19px;padding-left:11px}
 }
 
 /* CTA band (same as consult) */
