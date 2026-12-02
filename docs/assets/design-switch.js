@@ -41,27 +41,86 @@
     function revealOnScroll() {
       if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-      const targets = document.querySelectorAll([
-        "main .service-entrances h2",
-        "main .service-entrances li",
-        "main section:not(.hero) :is(.section-head, .head)",
-        "#events :is(.rs-big, .rs-list > li, .stat)",
-        ".cta-band :is(h2, .cta-card)",
-        ".service-cards > .service-card",
-        "#services :is(.more-svc-title, .more-svc)",
-        "#about :is(.rep-name, .flow-role, .prof-top, .career-ttl, .career-title, .career > li)",
-        "#company .company-details > div",
-        "#contact :is(.contact-band, form)",
-      ].join(", "));
-      const observer = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          observer.unobserve(entry.target);
-          entry.target.classList.add("scroll-revealed");
+      const blocks = new Map();
+      const addBlock = (items, stagger = false) => {
+        const anchor = items[0];
+        // Keep anything already on screen readable when the page opens.
+        if (anchor && anchor.getBoundingClientRect().top > innerHeight + 16) {
+          blocks.set(anchor, { items, stagger });
         }
-      }, { rootMargin: "0px 0px -12px" });
+      };
 
-      for (const target of targets) observer.observe(target);
+      // These already contain a heading and its copy, or one complete card.
+      const units = document.querySelectorAll([
+        ".service-entrances h2",
+        "main section:not(.hero) :is(.section-head, .head)",
+        ".cta-band > .wrap",
+        ".service-cards > .service-card",
+        "#about :is(.prof-top, .flow-profile)",
+        "#company .company-details",
+        "#contact .contact-band",
+      ].join(", "));
+      for (const unit of units) addBlock([unit]);
+
+      // Keep related copy together without animating each line or table row.
+      for (const selector of [
+        "#events :is(.rs-bubble, .rs-big, .rs-note)",
+        "#services :is(.more-svc-title, .more-svc)",
+        "#about :is(.rep-name, .flow-role)",
+        "#about .prof :is(.career-title, .career)",
+      ]) {
+        addBlock([...document.querySelectorAll(selector)]);
+      }
+
+      const compactCards = document.querySelectorAll(".service-entrances li, #events :is(.rs-list > li, .stat)");
+      for (const card of compactCards) addBlock([card], true);
+
+      function showBlock(anchor, delay = 0) {
+        const block = blocks.get(anchor);
+        observer.unobserve(anchor);
+        blocks.delete(anchor);
+        for (const item of block.items) {
+          if (delay) item.style.setProperty("--reveal-delay", `${delay}ms`);
+          item.dataset.scrollReveal = "visible";
+        }
+      }
+
+      const observer = new IntersectionObserver(entries => {
+        const entering = entries.filter(entry => entry.isIntersecting && blocks.has(entry.target));
+        entering.sort((a, b) =>
+          a.boundingClientRect.top - b.boundingClientRect.top ||
+          a.boundingClientRect.left - b.boundingClientRect.left);
+
+        const rows = new Map();
+        for (const entry of entering) {
+          const anchor = entry.target;
+          let delay = 0;
+          if (blocks.get(anchor).stagger) {
+            const grid = anchor.parentElement;
+            const top = entry.boundingClientRect.top;
+            const previous = rows.get(grid);
+            const index = previous && Math.abs(top - previous.top) < 4 ? previous.index + 1 : 0;
+            rows.set(grid, { top, index });
+            delay = Math.min(index, 2) * 45;
+          }
+          showBlock(anchor, delay);
+        }
+      }, { rootMargin: "0px 0px -10px" });
+
+      for (const [anchor, block] of blocks) {
+        for (const item of block.items) item.dataset.scrollReveal = "pending";
+        observer.observe(anchor);
+      }
+
+      document.addEventListener("focusin", event => {
+        const item = event.target.closest('[data-scroll-reveal="pending"]');
+        if (!item) return;
+        for (const [anchor, block] of blocks) {
+          if (!block.items.includes(item)) continue;
+          showBlock(anchor);
+          break;
+        }
+      });
     }
 
     applyDesign(initial);
