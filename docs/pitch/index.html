@@ -165,8 +165,16 @@
   <link rel="stylesheet" href="../assets/sections.css?v=career-timeline">
   <link rel="stylesheet" href="../assets/company.css?v=1">
   <link rel="stylesheet" href="../assets/service-cards.css?v=alternating-mobile">
-  <link rel="stylesheet" href="../assets/service-entrances.css?v=illustrated">
+  <link rel="stylesheet" href="../assets/service-entrances.css?v=two-by-two">
   <link rel="stylesheet" href="../assets/hero-cta.css?v=1">
+  <link rel="canonical" href="../goal/">
+  <script>
+    const comparison = new URL("../goal/", location.href);
+    comparison.search = location.search;
+    comparison.searchParams.set("design", "pitch");
+    comparison.hash = location.hash;
+    location.replace(comparison);
+  </script>
 </head>
 <body class="design-teal">
   <a class="skip" href="#main">本文へ移動</a>

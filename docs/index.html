@@ -17,6 +17,8 @@ h1{margin:0;font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.3}
 .card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(24,29,32,.12)}
 .thumb{aspect-ratio:16/10;background:#12202e center/cover no-repeat;position:relative}
+.thumb.comparison::before,.thumb.comparison::after{content:"";position:absolute;inset:0 50% 0 0;background:url('goal/goal.webp') center/cover}
+.thumb.comparison::after{inset:0 0 0 50%;background-image:url('pitch/pitch-daylight.png')}
 .thumb.dark{background:radial-gradient(circle at 70% 45%,#f5f7fa 0 38%,transparent 38.5%),#fff}
 .thumb.dark::after{content:"";position:absolute;right:14%;top:50%;width:46%;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;border:2px solid #111a2e;box-shadow:inset 0 0 0 10px #fff,inset 0 0 0 200px #dfe8e3}
 .thumb.consult{background:linear-gradient(90deg,#f3f4f6 0 64%,#fff 64%);}
@@ -34,12 +36,8 @@ h1{margin:0;font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.3}
   <p class="lead">比較用のページです。見たいデザインを選んでください。</p>
   <div class="grid">
     <a class="card" href="goal/">
-      <div class="thumb" style="background-image:url('goal/goal.webp')"></div>
-      <div class="body"><h2>ゴールネット</h2><p>ゴールに吸い込まれるボールの写真と、コーラルの差し色。</p><span class="url">/goal/</span></div>
-    </a>
-    <a class="card" href="pitch/">
-      <div class="thumb" style="background-image:url('pitch/pitch-daylight.png')"></div>
-      <div class="body"><h2>青空のピッチ</h2><p>山と青空の下の明るいグラウンドの写真と、ティールの差し色。</p><span class="url">/pitch/</span></div>
+      <div class="thumb comparison"></div>
+      <div class="body"><h2>ゴールネット／青空のピッチ</h2><p>同じページで、ゴールネットと青空のピッチの写真・配色を切り替えられます。</p><span class="url">2つのデザインを比べる</span></div>
     </a>
     <a class="card" href="navy/">
       <div class="thumb dark"></div>
