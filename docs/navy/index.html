@@ -81,29 +81,14 @@ mark{background:linear-gradient(transparent 58%,rgba(22, 144, 75,.32) 58%);color
   color: var(--navy);
 }
 
-.concept::before,
-.concept::after {
+body:not(.navy-mint) .concept::after {
   content: "";
   position: absolute;
   inset: auto 0 0;
-  height: clamp(1.65rem, 7vw, 6rem);
+  height: clamp(2rem, 6vw, 5.25rem);
+  background: url("../assets/illustrations/about-ribbon-right.webp?v=brand-detail") center / 100% 100% no-repeat;
+  mix-blend-mode: multiply;
   pointer-events: none;
-}
-.concept::before {
-  background: linear-gradient(100deg, #3a5fa3, #2a4c88);
-  clip-path: polygon(0 9%, 8% 24%, 16% 43%, 24% 64%, 32% 81%, 41% 93%, 51% 100%, 0 100%);
-}
-.concept::after {
-  background: linear-gradient(100deg, #5fbf88 40%, #16904b);
-  clip-path: polygon(42% 100%, 56% 94%, 68% 80%, 79% 58%, 90% 31%, 100% 1%, 100% 50%, 91% 66%, 80% 83%, 69% 95%, 59% 100%);
-}
-@supports (clip-path: shape(from 0 0, line to 100% 100%, close)) {
-  .concept::before {
-    clip-path: shape(from 0 9%, curve to 51% 100% with 15% 36% / 19% 80%, line to 0 100%, close);
-  }
-  .concept::after {
-    clip-path: shape(from 42% 100%, curve to 100% 1% with 68% 94% / 85% 48%, line to 100% 50%, curve to 59% 100% with 87% 68% / 73% 99%, close);
-  }
 }
 
 .concept .concept-layout {
@@ -203,8 +188,6 @@ mark{background:linear-gradient(transparent 58%,rgba(22, 144, 75,.32) 58%);color
 
 .diagram-art { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .diagram-art img { position: absolute; height: auto; mix-blend-mode: multiply; }
-.diagram-art .ribbon-left { width: 45%; inset: 6% auto auto -11%; }
-.diagram-art .ribbon-right { width: 57%; inset: auto -11% 4% auto; }
 .diagram-art .goal { width: 29%; inset: auto auto 5% -1%; }
 .diagram-art .lights { width: 17%; inset: 0 -2% auto auto; }
 .diagram-art .cloud { width: 12%; inset: 10% 17% auto auto; }
@@ -661,8 +644,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);border-co
     </div>
     <div class="diagram">
       <div class="diagram-art" aria-hidden="true">
-        <img class="ribbon-left" src="../assets/illustrations/about-ribbon-left.webp?v=brand-detail" width="339" height="88" alt="" loading="lazy">
-        <img class="ribbon-right" src="../assets/illustrations/about-ribbon-right.webp?v=brand-detail" width="378" height="115" alt="" loading="lazy">
         <img class="goal" src="../assets/illustrations/about-goal.webp?v=brand-detail" width="372" height="178" alt="" loading="lazy">
         <img class="lights" src="../assets/illustrations/about-lights.webp?v=brand-detail" width="260" height="253" alt="" loading="lazy">
         <img class="cloud" src="../assets/illustrations/about-cloud.webp?v=brand-detail" width="260" height="106" alt="" loading="lazy">

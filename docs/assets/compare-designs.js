@@ -25,7 +25,7 @@
     const route = variants[name];
     const url = new URL(route, document.baseURI);
     url.searchParams.set("preview", name);
-    url.searchParams.set("v", "green-cta");
+    url.searchParams.set("v", "hand-drawn-wave");
     url.hash = hash;
     const selected = choices.find(choice => choice.value === name);
     selected.checked = true;
