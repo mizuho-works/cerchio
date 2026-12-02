@@ -1,53 +1,117 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="format-detection" content="telephone=no, address=no, email=no, date=no">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Cerchio デザイン案</title>
-<style>
-:root{--ink:#181d20;--muted:#5a6064;--paper:#faf9f5;--line:#dcdcd6;--coral:#ff6a55}
-*{box-sizing:border-box}
-body{margin:0;font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;color:var(--ink);background:var(--paper);line-height:1.7}
-.wrap{width:min(100% - 32px,1080px);margin:0 auto;padding:56px 0 72px}
-h1{margin:0;font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.3}
-.lead{margin:10px 0 36px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
-.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(24,29,32,.12)}
-.thumb{aspect-ratio:16/10;background:#12202e center/cover no-repeat;position:relative}
-.thumb.comparison::before,.thumb.comparison::after{content:"";position:absolute;inset:0 50% 0 0;background:url('goal/goal.webp') center/cover}
-.thumb.comparison::after{inset:0 0 0 50%;background-image:url('pitch/pitch-daylight.png')}
-.thumb.dark{background:radial-gradient(circle at 70% 45%,#f5f7fa 0 38%,transparent 38.5%),#fff}
-.thumb.dark::after{content:"";position:absolute;right:14%;top:50%;width:46%;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;border:2px solid #111a2e;box-shadow:inset 0 0 0 10px #fff,inset 0 0 0 200px #dfe8e3}
-.thumb.consult{background:linear-gradient(90deg,#f3f4f6 0 64%,#fff 64%);}
-.thumb.consult::after{content:"";position:absolute;right:8%;top:14%;bottom:14%;width:26%;border-radius:8px;background:#fff;box-shadow:0 6px 16px rgba(17,26,46,.15);border-top:14px solid #111a2e}
-.body{padding:18px 20px 22px}
-.body h2{margin:0;font-size:1.15rem}
-.body p{margin:6px 0 14px;color:var(--muted);font-size:.92rem}
-.url{font-size:.85rem;font-weight:700;color:var(--ink);border-bottom:1px solid var(--coral)}
-@media (max-width:760px){.grid{grid-template-columns:1fr}.wrap{padding-top:36px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Cerchio デザイン比較</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      height: 100vh;
+      height: 100dvh;
+      margin: 0;
+      overflow: hidden;
+      background: #fff;
+      color: #122134;
+      font: 1rem/1.45 "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+    }
+    .comparison {
+      z-index: 1;
+      background: #f2f6f5;
+      border-bottom: 1px solid #d3dfdc;
+    }
+    .comparison-inner {
+      display: grid;
+      grid-template-columns: auto repeat(2, minmax(0, 1fr));
+      align-items: center;
+      gap: .55rem 1.2rem;
+      width: min(100% - 2rem, 1120px);
+      padding-block: .5rem;
+      margin-inline: auto;
+    }
+    .comparison-title {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+    .comparison-title small {
+      display: block;
+      margin-top: .15rem;
+      color: #405f59;
+      font-size: .78rem;
+    }
+    .comparison fieldset {
+      min-width: 0;
+      margin: 0;
+      padding: .2rem 0 0;
+      border: 0;
+    }
+    .comparison legend {
+      padding: 0;
+      color: #304952;
+      font-size: .8rem;
+      font-weight: 750;
+    }
+    .comparison-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .25rem;
+    }
+    .comparison label { position: relative; display: block; }
+    .comparison input { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; }
+    .comparison label span {
+      display: grid;
+      align-content: center;
+      height: 100%;
+      min-height: 44px;
+      padding: .2rem .35rem;
+      border: 1px solid #b5c7c3;
+      border-radius: .5rem;
+      background: white;
+      text-align: center;
+      font-size: .85rem;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .comparison input:checked + span { background: #173944; border-color: #173944; color: #fff; }
+    .comparison input:focus-visible + span { outline: 2px solid #147f74; outline-offset: 2px; }
+    iframe { display: block; width: 100%; height: 100%; min-height: 0; border: 0; }
+    noscript { position: absolute; top: 7rem; inset-inline: 1rem; }
+
+    @media (max-width: 760px) {
+      .comparison-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem .55rem; width: calc(100% - 1rem); }
+      .comparison-title { grid-column: 1 / -1; font-size: .87rem; }
+      .comparison-title small { display: inline; margin-left: .45rem; }
+      .comparison legend { font-size: .72rem; }
+      .comparison label span { padding-inline: .2rem; font-size: clamp(.61rem, 2.8vw, .75rem); line-height: 1.25; white-space: nowrap; }
+    }
+  </style>
+  <script src="assets/compare-designs.js?v=2" defer></script>
 </head>
 <body>
-<main class="wrap">
-  <h1>Cerchio ホームページ デザイン案</h1>
-  <p class="lead">比較用のページです。見たいデザインを選んでください。</p>
-  <div class="grid">
-    <a class="card" href="goal/">
-      <div class="thumb comparison"></div>
-      <div class="body"><h2>ゴールネット／青空のピッチ</h2><p>同じページで、ゴールネットと青空のピッチの写真・配色を切り替えられます。</p><span class="url">2つのデザインを比べる</span></div>
-    </a>
-    <a class="card" href="navy/">
-      <div class="thumb dark"></div>
-      <div class="body"><h2>ロゴトーン</h2><p>ロゴに合わせた白×ネイビー、緑の差し色。写真のヒーローと相談メニューのあるサービスサイト風。</p><span class="url">/navy/</span></div>
-    </a>
-    <a class="card" href="consult/">
-      <div class="thumb consult"></div>
-      <div class="body"><h2>相談フォーム型</h2><p>トップに相談フォームを置いた、問い合わせしやすい構成。白×ネイビー、緑の差し色。</p><span class="url">/consult/</span></div>
-    </a>
-  </div>
-</main>
+  <header class="comparison">
+    <div class="comparison-inner">
+      <h1 class="comparison-title">Cerchio デザイン比較 <small>2タイプ・全4案</small></h1>
+      <fieldset>
+        <legend>写真のヒーロー</legend>
+        <div class="comparison-options">
+          <label><input type="radio" name="design" value="goal" checked><span>ゴールネット</span></label>
+          <label><input type="radio" name="design" value="pitch"><span>青空のピッチ</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>輪で繋ぐヒーロー</legend>
+        <div class="comparison-options">
+          <label><input type="radio" name="design" value="wave"><span>白×波ライン</span></label>
+          <label><input type="radio" name="design" value="mint"><span>ミント×リング</span></label>
+        </div>
+      </fieldset>
+    </div>
+  </header>
+  <noscript><p>切り替えにはJavaScriptが必要です。<a href="goal/?preview=goal">ゴールネット案を開く</a></p></noscript>
+  <iframe id="design-preview" title="Cerchio デザインプレビュー"></iframe>
 </body>
 </html>
