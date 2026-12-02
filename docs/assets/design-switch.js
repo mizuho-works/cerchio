@@ -18,13 +18,13 @@
       activeDesign = name;
       if (photo) {
         const pitch = name === "pitch";
-        document.body.classList.toggle("design-goal", !pitch);
-        document.body.classList.toggle("design-teal", pitch);
+        document.body.classList.toggle("design-goal", pitch);
+        document.body.classList.toggle("design-teal", !pitch);
         const image = document.querySelector(".hero-image");
         image.width = pitch ? 1536 : 1440;
         image.height = pitch ? 1024 : 960;
         image.src = pitch ? "../pitch/pitch-daylight.png" : "goal.webp";
-        document.querySelector('meta[name="theme-color"]').content = pitch ? "#eaf6f8" : "#181d20";
+        document.querySelector('meta[name="theme-color"]').content = pitch ? "#181d20" : "#eaf6f8";
       } else {
         document.body.classList.toggle("navy-mint", name === "mint");
       }
