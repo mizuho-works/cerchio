@@ -276,6 +276,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
 </style>
   <link rel="stylesheet" href="../assets/company.css?v=1">
   <link rel="stylesheet" href="../assets/service-cards.css?v=1">
+  <link rel="stylesheet" href="../assets/service-entrances.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -329,6 +330,18 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
   </div>
 </section>
 
+<nav class="service-entrances" aria-labelledby="service-entrances-title">
+  <div class="wrap">
+    <h2 id="service-entrances-title">Cerchioに<b>お任せください</b></h2>
+    <ul>
+      <li><a href="#service-events"><span class="service-icon" data-icon="0" aria-hidden="true"></span><span>大会の企画・運営</span></a></li>
+      <li><a href="#service-exchange"><span class="service-icon" data-icon="1" aria-hidden="true"></span><span>海外チーム・選手の受け入れ</span></a></li>
+      <li><a href="#d-career"><span class="service-icon" data-icon="2" aria-hidden="true"></span><span>選手・指導者のサポート</span></a></li>
+      <li><a href="#d-record"><span class="service-icon" data-icon="3" aria-hidden="true"></span><span>試合・大会運営アプリ</span></a></li>
+    </ul>
+  </div>
+</nav>
+
 <!-- ===== About ===== -->
 <section class="sec sec-gray" id="about" aria-labelledby="about-title">
   <div class="wrap">
@@ -368,7 +381,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
   <div class="wrap">
     <h2 class="ttl" id="services-title">サービス</h2>
     <div class="service-cards">
-      <article class="service-card">
+      <article class="service-card" id="service-events">
         <figure class="service-card-photo"><img src="../assets/photos/service-events.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"><figcaption>イメージ写真</figcaption></figure>
         <div class="service-card-body">
           <h3>大会の企画・運営</h3>
@@ -376,7 +389,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
           <a class="service-card-link" href="#contact" data-topic="大会・リーグ運営">大会運営について相談する</a>
         </div>
       </article>
-      <article class="service-card">
+      <article class="service-card" id="service-exchange">
         <figure class="service-card-photo"><img src="../assets/photos/service-exchange.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"><figcaption>イメージ写真</figcaption></figure>
         <div class="service-card-body">
           <h3>海外チーム・選手の受け入れ</h3>

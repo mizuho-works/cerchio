@@ -77,33 +77,11 @@
   .hero::after { background: linear-gradient(90deg, #102033f2 0%, #14283cd1 29%, #14283c72 53%, transparent 78%); }
 }
 
-.service-entrances { --entrance-ink: #102838; --entrance-bg: #f5f9f9; --entrance-line: #c9dcdb; color: var(--entrance-ink); background: var(--entrance-bg); padding-block: 1.25rem; }
-.service-entrances ul { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); list-style: none; padding: 0; gap: .65rem; }
-.service-entrances a { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .3rem; min-height: 50px; padding: .65rem .85rem; background: #fff; border: 1px solid var(--entrance-line); color: inherit; text-decoration: none; font-size: .96rem; font-weight: 750; line-height: 1.4; }
-.service-entrances a::after { content: ""; width: .38rem; height: .38rem; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); }
-.service-entrances a:hover { text-decoration: underline; text-underline-offset: .2em; }
-@media (max-width: 680px) {
-  .service-entrances { padding-block: .85rem; }
-  .service-entrances ul { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .45rem; }
-  .service-entrances a { padding-inline: .65rem; font-size: .9rem; min-height: 46px; }
-  #service-events, #service-exchange, #service-support, #service-apps { scroll-margin-top: 1rem; }
-}
-.service-entrances { --entrance-bg: #faf9f5; --entrance-line: #d9dbd8; }
-
-.service-entrances a { grid-template-columns: auto minmax(0, 1fr) auto; gap: .6rem; }
-.service-icon { flex: none; width: 24px; height: 24px; background: var(--service-icon-color, #086d66); -webkit-mask: no-repeat center / contain; mask: no-repeat center / contain; }
-.service-icon[data-icon="0"] { -webkit-mask-image: url("../assets/icons/calendar-check.svg"); mask-image: url("../assets/icons/calendar-check.svg"); }
-.service-icon[data-icon="1"] { -webkit-mask-image: url("../assets/icons/globe.svg"); mask-image: url("../assets/icons/globe.svg"); }
-.service-icon[data-icon="2"] { -webkit-mask-image: url("../assets/icons/users.svg"); mask-image: url("../assets/icons/users.svg"); }
-.service-icon[data-icon="3"] { -webkit-mask-image: url("../assets/icons/smartphone.svg"); mask-image: url("../assets/icons/smartphone.svg"); }
-.service-entrances { --service-icon-color: #a43d30; }
 .events-photo { grid-column: 1 / -1; position: relative; margin: clamp(1.35rem, 3.5vw, 2.75rem) 0 0; }
 .events-photo img { display: block; width: 100%; height: clamp(10.5rem, 26vw, 19rem); object-fit: cover; object-position: 50% 58%; }
 .events-photo figcaption { position: absolute; right: .65rem; bottom: .65rem; padding: .16rem .45rem; color: #fff; background: #132622e8; font-size: .75rem; line-height: 1.5; }
 .events-layout .events-photo { margin-top: 0; }
 @media (max-width: 680px) {
-  .service-entrances a { gap: .38rem; min-height: 54px; }
-  .service-icon { transform: scale(.83); }
   .events-photo img { height: clamp(9rem, 39vw, 13rem); }
 }
 
@@ -184,6 +162,7 @@
   <link rel="stylesheet" href="../assets/sections.css?v=career-timeline">
   <link rel="stylesheet" href="../assets/company.css?v=1">
   <link rel="stylesheet" href="../assets/service-cards.css?v=1">
+  <link rel="stylesheet" href="../assets/service-entrances.css?v=1">
 </head>
 <body class="design-goal">
   <a class="skip" href="#main">本文へ移動</a>
@@ -213,13 +192,16 @@
       <small class="image-credit">イメージ画像</small>
     </section>
 
-<nav class="service-entrances" aria-label="サービス">
-  <ul class="wrap">
-    <li><a href="#service-events"><span class="service-icon" data-icon="0" aria-hidden="true"></span><span>大会の企画・運営</span></a></li>
-    <li><a href="#service-exchange"><span class="service-icon" data-icon="1" aria-hidden="true"></span><span>海外チーム・選手の受け入れ</span></a></li>
-    <li><a href="#service-support"><span class="service-icon" data-icon="2" aria-hidden="true"></span><span>選手・指導者のサポート</span></a></li>
-    <li><a href="#service-apps"><span class="service-icon" data-icon="3" aria-hidden="true"></span><span>試合・大会運営アプリ</span></a></li>
-  </ul>
+<nav class="service-entrances" aria-labelledby="service-entrances-title">
+  <div class="wrap">
+    <h2 id="service-entrances-title">Cerchioに<b>お任せください</b></h2>
+    <ul>
+      <li><a href="#service-events"><span class="service-icon" data-icon="0" aria-hidden="true"></span><span>大会の企画・運営</span></a></li>
+      <li><a href="#service-exchange"><span class="service-icon" data-icon="1" aria-hidden="true"></span><span>海外チーム・選手の受け入れ</span></a></li>
+      <li><a href="#service-support"><span class="service-icon" data-icon="2" aria-hidden="true"></span><span>選手・指導者のサポート</span></a></li>
+      <li><a href="#service-apps"><span class="service-icon" data-icon="3" aria-hidden="true"></span><span>試合・大会運営アプリ</span></a></li>
+    </ul>
+  </div>
 </nav>
 
     <section class="section events" id="events" aria-labelledby="events-title">

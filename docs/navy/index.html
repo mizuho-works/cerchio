@@ -81,21 +81,12 @@ mark{background:linear-gradient(transparent 58%,rgba(20,168,116,.32) 58%);color:
   .hero .actions { margin-top: 1.15rem; }
 }
 
-/* ---------- Quick panel (under hero) ---------- */
-.quick{background:#fff;border-bottom:1px solid var(--line);padding:28px 0}
-.quick-grid{display:block}
 .feature{display:block;text-decoration:none;border:2px solid var(--dot);border-radius:var(--radius);padding:16px 18px;background:#fff;box-shadow:var(--shadow);transition:transform .2s}
 .feature:hover{transform:translateY(-2px)}
 .feature .tag{display:inline-block;background:var(--dot);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 12px}
 .feature h2{margin-top:8px;font-size:16px;line-height:1.5}
 .feature .nums{display:flex;gap:14px;margin-top:6px;font-size:12px;font-weight:700;color:var(--muted)}
 .feature .nums b{font-family:var(--en);font-size:22px;color:var(--green);margin-right:2px}
-.q-title{font-size:15px;font-weight:700;margin-bottom:12px}
-.q-title b{color:var(--green)}
-.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.chips a{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;background:#fff;transition:border-color .2s,background .2s}
-.chips a::after{content:"→";font-family:var(--en);color:var(--green)}
-.chips a:hover{border-color:var(--dot);background:var(--mint)}
 
 /* ---------- Section commons ---------- */
 .sec{padding:clamp(72px,9vw,120px) 0}
@@ -239,8 +230,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
   .gnav{display:none}
   .logo{margin-right:auto}
   .hd-cta .btn-line{display:none}
-  .quick-grid{grid-template-columns:1fr}
-  .chips{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:860px){
@@ -252,8 +241,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
   .hd-in{height:64px;gap:12px}
   .logo img{width:124px}
   .hd-cta .btn{padding:6px 14px;font-size:13px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chips a{flex:0 0 auto;font-size:13px;padding:6px 14px;min-height:40px;white-space:nowrap}
   .number .big{font-size:22px}
   .stats{grid-template-columns:1fr;gap:10px}
   .stat{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:14px 16px}
@@ -335,6 +322,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
 </style>
   <link rel="stylesheet" href="../assets/company.css?v=1">
   <link rel="stylesheet" href="../assets/service-cards.css?v=1">
+  <link rel="stylesheet" href="../assets/service-entrances.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -369,23 +357,17 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
 </section>
 
 <!-- ===== Quick panel ===== -->
-<section class="quick" aria-label="サービス一覧">
-  <div class="wrap quick-grid">
-    <div>
-      <h2 class="q-title">Cerchioに<b>お任せください</b></h2>
-      <div class="chips">
-        <a href="#service-events">大会の企画・運営</a>
-        <a href="#service-events">公式戦・招待大会の運営</a>
-        <a href="#service-exchange">海外チームの受け入れ</a>
-        <a href="#service-exchange">海外選手の受け入れ</a>
-        <a href="#service-support">サッカーの進路相談</a>
-        <a href="#service-support">プレー分析・指導</a>
-        <a href="#service-support">指導者へのアドバイス</a>
-        <a href="#service-apps">試合・大会運営アプリ</a>
-      </div>
-    </div>
+<nav class="service-entrances" aria-labelledby="service-entrances-title">
+  <div class="wrap">
+    <h2 id="service-entrances-title">Cerchioに<b>お任せください</b></h2>
+    <ul>
+      <li><a href="#service-events"><span class="service-icon" data-icon="0" aria-hidden="true"></span><span>大会の企画・運営</span></a></li>
+      <li><a href="#service-exchange"><span class="service-icon" data-icon="1" aria-hidden="true"></span><span>海外チーム・選手の受け入れ</span></a></li>
+      <li><a href="#service-support"><span class="service-icon" data-icon="2" aria-hidden="true"></span><span>選手・指導者のサポート</span></a></li>
+      <li><a href="#service-apps"><span class="service-icon" data-icon="3" aria-hidden="true"></span><span>試合・大会運営アプリ</span></a></li>
+    </ul>
   </div>
-</section>
+</nav>
 
 <!-- ===== Concept ===== -->
 <section class="sec concept" aria-labelledby="concept-title">
