@@ -162,8 +162,10 @@
   <link rel="stylesheet" href="../assets/sections.css?v=career-timeline">
   <link rel="stylesheet" href="../assets/company.css?v=1">
   <link rel="stylesheet" href="../assets/service-cards.css?v=alternating-mobile">
-  <link rel="stylesheet" href="../assets/service-entrances.css?v=illustrated">
+  <link rel="stylesheet" href="../assets/service-entrances.css?v=two-by-two">
   <link rel="stylesheet" href="../assets/hero-cta.css?v=1">
+  <link rel="stylesheet" href="../assets/design-switch.css?v=1">
+  <script src="../assets/design-switch.js?v=1" defer></script>
 </head>
 <body class="design-goal">
   <a class="skip" href="#main">本文へ移動</a>
@@ -181,6 +183,15 @@
       </details>
     </div>
   </header>
+  <div class="design-switch" hidden>
+    <div class="wrap design-switch-inner">
+      <span id="design-switch-label">デザイン切り替え</span>
+      <div class="design-switch-options" role="group" aria-labelledby="design-switch-label">
+        <button type="button" data-design="goal" aria-pressed="true">ゴールネット</button>
+        <button type="button" data-design="pitch" aria-pressed="false">青空のピッチ</button>
+      </div>
+    </div>
+  </div>
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <img class="hero-image" src="goal.webp" alt="" width="1440" height="960" fetchpriority="high">

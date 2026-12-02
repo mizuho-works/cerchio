@@ -1,0 +1,72 @@
+.design-switch[hidden] { display: none; }
+
+.design-switch {
+  position: relative;
+  z-index: 1;
+  background: var(--paper);
+  border-block: 1px solid var(--line);
+}
+
+.design-switch-inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: .35rem .75rem;
+  padding-block: .4rem;
+}
+
+.design-switch-inner > span { color: var(--muted); font-size: .82rem; font-weight: 700; }
+
+.design-switch-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem;
+  padding: .15rem;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  background: #fff;
+}
+
+.design-switch button {
+  min-height: 2.5rem;
+  padding: .3rem .7rem;
+  border: 1px solid transparent;
+  border-radius: .4rem;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.design-switch button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.design-switch button[aria-pressed="false"]:hover { border-color: var(--line); }
+
+body.design-teal {
+  --ink: #102838;
+  --muted: #354d55;
+  --paper: #fff;
+  --line: #bfd4d8;
+  --dark-line: #5b8385;
+  --coral: #007d78;
+  --coral-text: #b5e8df;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.design-teal .hero, .design-teal .events { background: #123a40; }
+.design-teal .hero::after { background: linear-gradient(90deg, #103438f2 0%, #123a40e0 29%, #123a4072 53%, transparent 78%); }
+.design-teal .image-credit { background: #123a40d9; }
+.design-teal .primary { color: #fff; }
+.design-teal .primary:hover { background: #005f5b; }
+.design-teal .content-disclosure { --disclosure-accent: #18786d; }
+.design-teal #events .rs-bubble { background: #e6fff8; }
+.design-teal #events .rs-bubble::after { border-top-color: #e6fff8; }
+.design-teal #events .rs-big b, .design-teal #events .rs-note { color: #fff; }
+
+@media (max-width: 680px) {
+  .design-switch-inner { justify-content: space-between; }
+  .design-teal .hero::after { background: linear-gradient(180deg, #123a4000 23%, #123a4055 43%, #123a40ea 67%, #123a40 77%); }
+}
