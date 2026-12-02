@@ -264,6 +264,96 @@ mark{background:linear-gradient(transparent 58%,rgba(20,168,116,.32) 58%);color:
   .concept h1 { font-size: clamp(2.05rem, 12.2cqi, 3.8rem); }
 }
 
+.design-switch { --ink: var(--navy); }
+
+.concept .mint-logo,
+.concept .ring-dots { display: none; }
+
+.navy-mint {
+  --mint-hero-bg: #e6f8f2;
+  --mint-hero-lime: #bded45;
+  --mint-hero-teal: #18b8a6;
+}
+
+.navy-mint .hd,
+.navy-mint .design-switch { background: var(--mint-hero-bg); }
+
+.navy-mint .concept {
+  isolation: isolate;
+  background: radial-gradient(ellipse at 57% 40%, #daf5eb 0%, #e8f9f4 57%, #f0fcf7 100%);
+}
+.navy-mint .concept.sec { padding-block: clamp(2.5rem, 6vw, 5.25rem); }
+
+.navy-mint .concept::before,
+.navy-mint .concept::after,
+.navy-mint .concept-layout::before,
+.navy-mint .concept-layout::after {
+  content: "";
+  position: absolute;
+  width: clamp(7rem, 22vw, 23rem);
+  height: auto;
+  aspect-ratio: 1;
+  z-index: -1;
+  border: clamp(.9rem, 3vw, 2.9rem) solid var(--mint-hero-teal);
+  border-radius: 50%;
+  background: none;
+  clip-path: none;
+  pointer-events: none;
+}
+.navy-mint .concept::before { inset: auto auto -31% -7%; }
+.navy-mint .concept::after { inset: -14% -13% auto auto; border-color: var(--mint-hero-lime); }
+.navy-mint .concept-layout::before { inset: auto -11% -32% auto; border-color: var(--navy); }
+.navy-mint .concept-layout::after {
+  inset: auto auto -22% 15%;
+  width: clamp(4.5rem, 14vw, 13rem);
+  border-width: clamp(.5rem, 1.4vw, 1.1rem);
+  border-color: var(--mint-hero-lime);
+}
+
+.navy-mint .concept-label,
+.navy-mint .concept-title-rays,
+.navy-mint .concept-title-bracket,
+.navy-mint .diagram-art,
+.navy-mint .wave-logo { display: none; }
+
+.navy-mint .concept-title-ring::after {
+  inset: auto -.06em .09em -.07em;
+  height: .19em;
+  background: var(--mint-hero-lime);
+  transform: rotate(-6deg);
+  mix-blend-mode: normal;
+}
+
+.navy-mint .d-ring { border: clamp(3px, .55vw, 8px) solid var(--navy); }
+.navy-mint .ring-dots { position: absolute; inset: 0; display: block; }
+.navy-mint .ring-dots i {
+  position: absolute;
+  width: 6%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: clamp(1px, .27vw, 4px) solid var(--mint-hero-bg);
+  border-radius: 50%;
+  background: var(--mint-hero-teal);
+}
+.navy-mint .ring-dots i:nth-child(1) { left: 14.6%; top: 14.6%; }
+.navy-mint .ring-dots i:nth-child(2) { left: 85.4%; top: 14.6%; background: var(--mint-hero-lime); }
+.navy-mint .ring-dots i:nth-child(3) { left: 85.4%; top: 85.4%; }
+.navy-mint .ring-dots i:nth-child(4) { left: 14.6%; top: 85.4%; background: var(--mint-hero-lime); }
+
+.navy-mint .d-core { background: #fff; }
+.navy-mint .d-core .mint-logo { display: block; }
+.navy-mint .node { border-color: transparent; background: #fff; }
+.navy-mint .node:hover,
+.navy-mint .node:focus-visible { background: #f5ffd8; border-color: var(--green); }
+.navy-mint .service-entrances { --entrance-bg: #ecf7f3; }
+
+@media (max-width: 880px) {
+  .navy-mint .concept::before { bottom: -8%; left: -12%; }
+  .navy-mint .concept::after { top: -7%; right: -10%; }
+  .navy-mint .concept-layout::before { bottom: -8%; }
+  .navy-mint .concept-layout::after { bottom: -6%; }
+}
+
 /* ---------- Big number ---------- */
 .num-ttl{font-size:clamp(22px,2.6vw,28px)!important;margin-bottom:20px}
 .stat .ev small{display:block;margin-top:6px;font-size:11px;font-weight:500;color:var(--muted);line-height:1.6}
@@ -474,6 +564,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
   <link rel="stylesheet" href="../assets/service-cards.css?v=alternating-mobile">
   <link rel="stylesheet" href="../assets/service-entrances.css?v=two-by-two">
   <link rel="stylesheet" href="../assets/hero-cta.css?v=1">
+  <link rel="stylesheet" href="../assets/design-switch.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -493,6 +584,16 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
   </div>
 </header>
 
+<div class="design-switch" hidden>
+  <div class="wrap design-switch-inner">
+    <span id="hero-design-label">ヒーロー切り替え</span>
+    <div class="design-switch-options" role="group" aria-labelledby="hero-design-label">
+      <button type="button" data-hero-design="wave" aria-pressed="true">白×波ライン</button>
+      <button type="button" data-hero-design="mint" aria-pressed="false">ミント×リング</button>
+    </div>
+  </div>
+</div>
+
 <main id="main">
 
 <!-- ===== Hero ===== -->
@@ -501,7 +602,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
     <div class="head concept-intro">
       <p class="concept-label" aria-hidden="true">ABOUT</p>
       <p class="concept-kicker">サッカーに関わる人を、</p>
-      <h1 id="concept-title"><span class="concept-title-lockup">「<span class="concept-title-ring">輪</span>で繋ぐ」<span class="concept-title-rays" aria-hidden="true"><i></i><i></i><i></i></span></span></h1>
+      <h1 id="concept-title"><span class="concept-title-lockup"><span class="concept-title-bracket" aria-hidden="true">「</span><span class="concept-title-ring">輪</span>で繋ぐ<span class="concept-title-bracket" aria-hidden="true">」</span><span class="concept-title-rays" aria-hidden="true"><i></i><i></i><i></i></span></span></h1>
       <p class="concept-lead">Cerchio（チェルキオ）は、<br>大会・リーグの運営から、チーム・選手の受け入れ、指導者のサポート、運営アプリまで。<br>ピッチの外から、サッカーのつながりを支えます。</p>
       <a class="hero-cta" href="#contact">相談する<span aria-hidden="true">→</span></a>
     </div>
@@ -513,8 +614,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
         <img class="lights" src="../assets/illustrations/about-lights.webp" width="260" height="253" alt="" loading="lazy">
         <img class="cloud" src="../assets/illustrations/about-cloud.webp" width="260" height="106" alt="" loading="lazy">
       </div>
-      <div class="d-ring" aria-hidden="true"></div>
-      <div class="d-core"><img src="../assets/cerchio-logo-white.png?v=2" width="554" height="180" alt="Cerchio" loading="lazy"></div>
+      <div class="d-ring" aria-hidden="true"><span class="ring-dots"><i></i><i></i><i></i><i></i></span></div>
+      <div class="d-core">
+        <img class="wave-logo" src="../assets/cerchio-logo-white.png?v=2" width="554" height="180" alt="Cerchio">
+        <img class="mint-logo" src="../assets/cerchio-logo.png?v=2" width="554" height="180" alt="Cerchio">
+      </div>
       <a class="node n1" href="#service-events">
         <img src="../assets/illustrations/about-trophy.webp" width="259" height="224" alt="" loading="lazy">
         <span>大会の<br>企画・運営</span>
@@ -818,6 +922,39 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
   const sync = () => fl.classList.toggle('show', pastHero && !atContact);
   new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; sync(); }).observe(document.querySelector('.hero'));
   new IntersectionObserver(([e]) => { atContact = e.isIntersecting; sync(); }).observe(document.getElementById('contact'));
+</script>
+<script>
+{
+  const panel = document.querySelector(".design-switch");
+  const buttons = panel.querySelectorAll("[data-hero-design]");
+  const storageKey = "cerchio-navy-hero-design";
+
+  function selectHero(name) {
+    document.body.classList.toggle("navy-mint", name === "mint");
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button.dataset.heroDesign === name));
+    }
+  }
+
+  try {
+    selectHero(localStorage.getItem(storageKey) === "mint" ? "mint" : "wave");
+  } catch {
+    selectHero("wave");
+  }
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const name = button.dataset.heroDesign;
+      selectHero(name);
+      try {
+        localStorage.setItem(storageKey, name);
+      } catch {
+        // The switch also works without storage.
+      }
+    });
+  }
+  panel.hidden = false;
+}
 </script>
 </body>
 </html>
