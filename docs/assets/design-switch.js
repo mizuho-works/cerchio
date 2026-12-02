@@ -38,7 +38,34 @@
       }, location.origin);
     }
 
+    function revealOnScroll() {
+      if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const targets = document.querySelectorAll([
+        "main .service-entrances h2",
+        "main .service-entrances li",
+        "main section:not(.hero) :is(.section-head, .head)",
+        "#events :is(.rs-big, .rs-list > li, .stat)",
+        ".cta-band :is(h2, .cta-card)",
+        ".service-cards > .service-card",
+        "#services :is(.more-svc-title, .more-svc)",
+        "#about :is(.rep-name, .flow-role, .prof-top, .career-ttl, .career-title, .career > li)",
+        "#company .company-details > div",
+        "#contact :is(.contact-band, form)",
+      ].join(", "));
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          observer.unobserve(entry.target);
+          entry.target.classList.add("scroll-revealed");
+        }
+      }, { rootMargin: "0px 0px -12px" });
+
+      for (const target of targets) observer.observe(target);
+    }
+
     applyDesign(initial);
+    revealOnScroll();
     window.addEventListener("hashchange", reportHash);
     reportHash();
     window.addEventListener("cerchio-preview-change", event => {
@@ -56,8 +83,11 @@
     updateTopLink();
     topLink.addEventListener("click", event => {
       event.preventDefault();
-      location.hash = "top";
-      window.scrollTo({ top: 0 });
+      const current = new URL(location.href);
+      current.hash = "";
+      history.replaceState(history.state, "", current);
+      reportHash();
+      window.scrollTo({ top: 0, behavior: "instant" });
       document.querySelector("#top a").focus({ preventScroll: true });
     });
   }
