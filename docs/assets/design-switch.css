@@ -1,31 +1,31 @@
 body.design-teal {
-  --ink: #0f1b45;
+  --ink: #12203f;
   --muted: #46527a;
   --paper: #fff;
   --line: #cbd5f0;
-  --dark-line: #4d66c4;
-  --accent: #1c41c5;
-  --accent-text: #7de06b;
+  --dark-line: #4a6aa8;
+  --accent: #2a4c88;
+  --accent-text: #6fd59a;
   background: var(--paper);
   color: var(--ink);
 }
 
-.design-teal .hero, .design-teal .events { background: #14308c; }
-.design-teal .hero::after { background: linear-gradient(90deg, #0f2570f2 0%, #14308ce0 29%, #14308c72 53%, transparent 78%); }
-.design-teal .image-credit { background: #14308cd9; }
+.design-teal .hero, .design-teal .events { background: #1b3465; }
+.design-teal .hero::after { background: linear-gradient(90deg, #1b3465f2 0%, #1b3465e0 29%, #1b346572 53%, transparent 78%); }
+.design-teal .image-credit { background: #1b3465d9; }
 .design-teal .primary { color: #fff; }
-.design-teal .primary:hover { background: #15329f; }
-.design-teal .hero-label::before { background: #32c31c; }
-.design-teal .hero .primary { background: #32c31c; color: #0f1b45; }
-.design-teal .hero .primary:hover { background: #52d13f; }
-.design-teal .content-disclosure { --disclosure-accent: #1c41c5; }
-.design-teal #events .rs-bubble { background: #e3f8de; }
-.design-teal #events .rs-bubble::after { border-top-color: #e3f8de; }
+.design-teal .primary:hover { background: #223f73; }
+.design-teal .hero-label::before { background: #16904b; }
+.design-teal .hero .primary { background: #137a40; color: #fff; }
+.design-teal .hero .primary:hover { background: #0f6634; }
+.design-teal .content-disclosure { --disclosure-accent: #2a4c88; }
+.design-teal #events .rs-bubble { background: #dff2e6; }
+.design-teal #events .rs-bubble::after { border-top-color: #dff2e6; }
 .design-teal #events .rs-big b, .design-teal #events .rs-note { color: #fff; }
 
 @media (max-width: 680px) {
   .design-switch-inner { justify-content: space-between; }
-  .design-teal .hero::after { background: linear-gradient(180deg, #14308c00 23%, #14308c55 43%, #14308cea 67%, #14308c 77%); }
+  .design-teal .hero::after { background: linear-gradient(180deg, #1b346500 23%, #1b346555 43%, #1b3465ea 67%, #1b3465 77%); }
 }
 
 .back-to-top[hidden] { display: none; }
@@ -43,14 +43,14 @@ body.design-teal {
   border-radius: 999px;
   background: #fff;
   color: var(--ink, var(--navy));
-  box-shadow: 0 3px 12px #0f1b4520;
+  box-shadow: 0 3px 12px #12203f20;
   font-size: 1.2rem;
   font-weight: 750;
   line-height: 1;
   text-decoration: none;
 }
 
-.back-to-top:hover { border-color: var(--event-accent, #1c41c5); }
+.back-to-top:hover { border-color: var(--event-accent, #2a4c88); }
 .float.show ~ .back-to-top { bottom: max(4.5rem, calc(env(safe-area-inset-bottom) + 3.75rem)); }
 
 html.photo-preview { scroll-padding-top: 4.25rem; }
@@ -84,7 +84,7 @@ html.photo-preview { scroll-padding-top: 4.25rem; }
 }
 
 .navy-mint {
-  --ring-section-accent: #1c41c5;
+  --ring-section-accent: #2a4c88;
   --ring-section-bg: #eef2fd;
 }
 
@@ -102,15 +102,15 @@ html.photo-preview { scroll-padding-top: 4.25rem; }
   height: 3px;
   margin: .55rem auto 0;
   border-radius: 999px;
-  background: linear-gradient(90deg, #1c41c5 0 72%, var(--mint-hero-lime) 72% 100%);
+  background: linear-gradient(90deg, #2a4c88 0 72%, var(--mint-hero-lime) 72% 100%);
 }
 
-.navy-mint #contact .contact-band { background: linear-gradient(112deg, var(--navy), #1c41c5); }
+.navy-mint #contact .contact-band { background: linear-gradient(112deg, var(--navy), #2a4c88); }
 .navy-mint .ft { border-top: 3px solid var(--ring-section-accent); }
 
 .navy-mint {
-  --section-ring-teal: radial-gradient(circle closest-side, transparent 76%, #1c41c55c 78% 97%, transparent 99%);
-  --section-ring-lime: radial-gradient(circle closest-side, transparent 76%, #32c31c80 78% 97%, transparent 99%);
+  --section-ring-teal: radial-gradient(circle closest-side, transparent 76%, #2a4c885c 78% 97%, transparent 99%);
+  --section-ring-lime: radial-gradient(circle closest-side, transparent 76%, #16904b80 78% 97%, transparent 99%);
 }
 
 .navy-mint :is(#events, #services, #company, #contact) { background-repeat: no-repeat; }
