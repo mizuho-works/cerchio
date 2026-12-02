@@ -75,9 +75,35 @@ mark{background:linear-gradient(transparent 58%,rgba(20,168,116,.32) 58%);color:
 
 /* ---------- Concept ---------- */
 .concept {
+  position: relative;
   overflow: hidden;
   background: linear-gradient(180deg, #fff 15%, #fbfdfc 75%, #fff);
   color: var(--navy);
+}
+
+.concept::before,
+.concept::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(1.65rem, 7vw, 6rem);
+  pointer-events: none;
+}
+.concept::before {
+  background: linear-gradient(100deg, #109c93, #087f79);
+  clip-path: polygon(0 9%, 8% 24%, 16% 43%, 24% 64%, 32% 81%, 41% 93%, 51% 100%, 0 100%);
+}
+.concept::after {
+  background: linear-gradient(100deg, #d7ee7c 40%, #b4de38);
+  clip-path: polygon(42% 100%, 56% 94%, 68% 80%, 79% 58%, 90% 31%, 100% 1%, 100% 50%, 91% 66%, 80% 83%, 69% 95%, 59% 100%);
+}
+@supports (clip-path: shape(from 0 0, line to 100% 100%, close)) {
+  .concept::before {
+    clip-path: shape(from 0 9%, curve to 51% 100% with 15% 36% / 19% 80%, line to 0 100%, close);
+  }
+  .concept::after {
+    clip-path: shape(from 42% 100%, curve to 100% 1% with 68% 94% / 85% 48%, line to 100% 50%, curve to 59% 100% with 87% 68% / 73% 99%, close);
+  }
 }
 
 .concept .concept-layout {
