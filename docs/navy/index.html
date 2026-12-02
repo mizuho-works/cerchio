@@ -287,6 +287,18 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
   .svc-body > :nth-child(2){margin-top:14px}
   .svc-body > :last-child{margin-bottom:20px}
 }
+
+/* CTA band (same as consult) */
+.cta-band{background:var(--green);padding:44px 0 52px}
+.cta-band h2{margin:0;text-align:center;color:#fff;font-size:clamp(22px,3vw,27px);font-weight:900;line-height:1.4}
+.cta-band-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;margin-top:34px}
+.cta-card{position:relative;background:#fff;border-radius:12px;padding:32px 20px 20px;text-align:center;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px var(--mint)}
+.cta-tab{position:absolute;left:50%;top:-14px;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:13px;font-weight:700;padding:3px 16px;border-radius:6px;white-space:nowrap}
+.cta-card p{font-weight:700;font-size:16px;line-height:1.6}
+.cta-btn{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:14px;padding:10px 44px;border-radius:999px;background:var(--green);color:#fff;font-weight:700;text-decoration:none;transition:background .2s}
+.cta-btn::after{content:"";position:absolute;right:20px;top:50%;width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:translateY(-50%) rotate(45deg)}
+.cta-btn:hover{background:var(--navy)}
+@media (max-width:640px){.cta-band-grid{grid-template-columns:1fr}.cta-card p{font-size:15px}}
 </style>
 </head>
 <body>
@@ -384,6 +396,25 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
       <div class="stat"><p class="ev">大阪女子ユース<br>フェスティバル</p><p class="v"><b>約8</b>チーム ・ <b>3</b>日間</p></div>
     </div>
     <div class="more"><a class="btn btn-navy arrow" href="#contact" data-topic="大会・リーグ運営">大会運営について相談する</a></div>
+  </div>
+</section>
+
+<!-- ===== CTA band ===== -->
+<section class="cta-band" aria-labelledby="cta-band-title">
+  <div class="wrap">
+    <h2 id="cta-band-title">お気軽にご相談ください</h2>
+    <div class="cta-band-grid">
+      <div class="cta-card">
+        <span class="cta-tab">大会の運営を任せたい</span>
+        <p>新しい大会の企画から、既存の大会の運営まで</p>
+        <a class="cta-btn" href="#contact" data-topic="大会・リーグ運営">大会運営について相談する</a>
+      </div>
+      <div class="cta-card">
+        <span class="cta-tab">選手・指導者の相談をしたい</span>
+        <p>進路相談、プレー分析、指導の悩みに</p>
+        <a class="cta-btn" href="#contact" data-topic="進路・プレー・指導の相談">進路・プレー・指導を相談する</a>
+      </div>
+    </div>
   </div>
 </section>
 
