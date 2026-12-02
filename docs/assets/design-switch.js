@@ -12,8 +12,10 @@
     location.replace(comparison);
   } else {
     const topLink = document.querySelector(".back-to-top");
+    let activeDesign = initial;
 
     function applyDesign(name) {
+      activeDesign = name;
       if (photo) {
         const pitch = name === "pitch";
         document.body.classList.toggle("design-goal", !pitch);
@@ -28,7 +30,17 @@
       }
     }
 
+    function reportHash() {
+      window.parent.postMessage({
+        type: "cerchio-preview-hash",
+        design: activeDesign,
+        hash: location.hash,
+      }, location.origin);
+    }
+
     applyDesign(initial);
+    window.addEventListener("hashchange", reportHash);
+    reportHash();
     window.addEventListener("cerchio-preview-change", event => {
       if (!variants.includes(event.detail)) return;
       applyDesign(event.detail);

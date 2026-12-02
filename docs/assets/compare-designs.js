@@ -6,6 +6,7 @@
   const address = new URL(location.href);
   let saved;
   let loadedRoute;
+  let selectedName;
 
   try {
     saved = localStorage.getItem(storageKey);
@@ -20,6 +21,7 @@
   }
 
   function select(name, hash = "") {
+    selectedName = name;
     const route = variants[name];
     const url = new URL(route, document.baseURI);
     url.searchParams.set("preview", name);
@@ -43,12 +45,13 @@
     }
   }
 
-  frame.addEventListener("load", () => {
-    const child = frame.contentWindow;
-    const url = new URL(child.location.href);
-    if (!url.searchParams.has("preview")) return;
-    loadedRoute = url.pathname;
-    child.addEventListener("hashchange", () => syncHash(child.location.hash));
+  window.addEventListener("message", event => {
+    const message = event.data;
+    if (event.source !== frame.contentWindow || event.origin !== location.origin ||
+        message?.type !== "cerchio-preview-hash" || message.design !== selectedName) return;
+
+    loadedRoute = new URL(variants[selectedName], document.baseURI).pathname;
+    syncHash(message.hash);
   });
 
   for (const choice of choices) {
