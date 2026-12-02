@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cerchio（チェルキオ）｜サッカー大会の企画・運営、海外チーム・選手受け入れ、進路相談</title>
+<meta name="description" content="Cerchio（チェルキオ）は、女子ユースサッカーの大会を中心に、大会の企画・運営、海外チーム・選手の受け入れ、進路相談やプレー分析、大会運営アプリの開発まで、サッカーに関わる人たちを支えています。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a0f0d;
+  --ink-2:#121a17;
+  --ink-3:#1b2622;
+  --paper:#f3f4f1;
+  --white:#ffffff;
+  --green:#0f5132;
+  --green-deep:#0a3a24;
+  --accent:#1fd1a8;
+  --accent-ink:#06261c;
+  --gold:#c9a24a;
+  --text:#121816;
+  --muted:#5f6b66;
+  --muted-d:rgba(255,255,255,.62);
+  --line:rgba(10,15,13,.12);
+  --line-d:rgba(255,255,255,.12);
+  --max:1200px;
+  --ja:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  --en:"Barlow Condensed","Noto Sans JP",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;font-family:var(--ja);color:var(--text);background:var(--paper);line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4,p{margin:0}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+.en{font-family:var(--en);letter-spacing:.04em}
+.tbd{display:inline-block;background:#fff3cf;color:#7a5a0c;border:1px dashed #d4ad55;border-radius:4px;padding:0 8px;font-size:.82em;line-height:1.7}
+
+/* ===== Header ===== */
+.hd{position:fixed;inset:0 0 auto 0;z-index:60;height:68px;background:rgba(10,15,13,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-d);color:#fff}
+.hd .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;max-width:none;padding:0 28px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:32px;height:32px}
+.logo b{font-family:var(--en);font-weight:800;font-size:26px;letter-spacing:.06em;line-height:1}
+.logo small{display:block;font-size:10px;letter-spacing:.2em;color:var(--muted-d);line-height:1;margin-top:4px}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;align-items:center}
+.nav li+li:not(.cta){border-left:1px solid var(--line-d)}
+.nav a{display:block;padding:0 18px;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.04em;color:rgba(255,255,255,.86);transition:color .2s}
+.nav a:hover{color:var(--accent)}
+.nav .cta a{margin-left:14px;background:var(--accent);color:var(--accent-ink);padding:10px 22px;border-radius:2px}
+.nav .cta a:hover{background:#fff;color:var(--ink)}
+.burger{display:none;background:none;border:0;padding:10px;cursor:pointer}
+.burger span{display:block;width:24px;height:2px;background:#fff;margin:5px 0;transition:.25s}
+
+/* ===== Hero ===== */
+.hero{position:relative;background:var(--ink);color:#fff;min-height:100vh;min-height:100svh;padding:140px 0 0;overflow:hidden;display:flex;flex-direction:column;clip-path:polygon(0 0,100% 0,100% calc(100% - 56px),0 100%)}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg .glow{position:absolute;right:-10%;top:10%;width:70vw;height:70vw;max-width:900px;max-height:900px;border-radius:50%;background:radial-gradient(circle,rgba(31,209,168,.18),rgba(15,81,50,.12) 40%,transparent 68%)}
+.hero-pitch{position:absolute;right:-8vw;top:50%;transform:translateY(-50%);width:min(78vw,980px);height:auto;opacity:.9}
+.hero-word{position:absolute;left:-1vw;bottom:70px;font-family:var(--en);font-weight:800;font-size:clamp(120px,22vw,340px);line-height:.8;letter-spacing:-.01em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.09);white-space:nowrap;user-select:none}
+.hero .wrap{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;width:100%}
+.kicker{display:flex;align-items:center;gap:14px;font-family:var(--en);font-weight:600;font-size:15px;letter-spacing:.32em;color:var(--accent);margin-bottom:28px}
+.kicker::before{content:"";width:40px;height:2px;background:var(--accent)}
+.hero h1{font-weight:900;font-size:clamp(38px,6.4vw,92px);line-height:1.18;letter-spacing:.01em}
+.hero h1 .nw{display:inline-block}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-sub{margin-top:30px;max-width:540px;color:var(--muted-d);font-size:15px;line-height:2}
+.hero-sub strong{color:#fff;font-weight:700}
+.hero-cta{margin-top:44px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:16px 30px;font-weight:700;font-size:14px;letter-spacing:.06em;text-decoration:none;border-radius:2px;transition:background .2s,color .2s,transform .2s;border:0;cursor:pointer;font-family:inherit}
+.btn .arw{width:18px;height:2px;background:currentColor;position:relative;transition:width .2s}
+.btn .arw::after{content:"";position:absolute;right:0;top:-4px;width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg)}
+.btn:hover .arw{width:26px}
+.btn-acc{background:var(--accent);color:var(--accent-ink)}
+.btn-acc:hover{background:#fff}
+.btn-line{border:1px solid rgba(255,255,255,.4);color:#fff}
+.btn-line:hover{background:#fff;color:var(--ink)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:var(--green)}
+.scroll-hint{position:absolute;right:32px;bottom:96px;font-family:var(--en);font-size:12px;letter-spacing:.3em;color:var(--muted-d);writing-mode:vertical-rl;display:flex;align-items:center;gap:12px}
+.scroll-hint::after{content:"";width:1px;height:60px;background:linear-gradient(var(--accent),transparent)}
+
+/* ===== Ticker ===== */
+.ticker{background:var(--accent);color:var(--accent-ink);overflow:hidden;white-space:nowrap;margin-top:-56px;position:relative;z-index:3;transform:skewY(-1.6deg);transform-origin:left}
+.ticker-track{display:inline-flex;animation:tick 38s linear infinite;padding:14px 0}
+.ticker span{font-family:var(--en);font-weight:800;font-size:22px;letter-spacing:.12em;padding:0 26px;display:inline-flex;align-items:center;gap:52px}
+.ticker span::after{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--accent-ink)}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+
+/* ===== Section heads ===== */
+.sec{padding:140px 0}
+.sec-head{display:grid;grid-template-columns:auto 1fr;gap:12px 48px;align-items:end;margin-bottom:72px}
+.sec-no{grid-row:span 2;font-family:var(--en);font-weight:800;font-size:clamp(64px,9vw,120px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--green)}
+.sec-label{font-family:var(--en);font-weight:700;font-size:14px;letter-spacing:.3em;color:var(--green)}
+.sec-head h2{font-size:clamp(28px,3.6vw,44px);font-weight:900;line-height:1.35;letter-spacing:.01em}
+.sec-lead{margin-top:-36px;margin-bottom:64px;max-width:640px;color:var(--muted);padding-left:calc(clamp(64px,9vw,120px)*0 + 0px)}
+.dark{background:var(--ink);color:#fff}
+.dark .sec-no{-webkit-text-stroke-color:var(--accent)}
+.dark .sec-label{color:var(--accent)}
+.dark .sec-lead{color:var(--muted-d)}
+
+/* ===== Scoreboard ===== */
+.score{background:var(--paper);padding:110px 0 0}
+.score-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:16px}
+.score-top h2{font-size:clamp(20px,2.2vw,26px);font-weight:900}
+.score-top small{color:var(--muted);font-size:13px}
+.score-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.score-cell{padding:36px 28px 34px 0}
+.score-cell+.score-cell{padding-left:28px;border-left:1px solid var(--line)}
+.score-cell .ev{font-size:13px;font-weight:700;line-height:1.6;min-height:3.2em}
+.score-cell .num{margin-top:18px;font-family:var(--en);font-weight:800;font-size:clamp(52px,5.6vw,80px);line-height:.9;color:var(--ink);display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.score-cell .num small{font-family:var(--ja);font-size:14px;font-weight:700;color:var(--muted)}
+.score-cell .num .pre{font-family:var(--ja);font-size:16px;font-weight:700;color:var(--green)}
+.score-cell .sub2{margin-top:10px;font-family:var(--en);font-weight:700;font-size:26px;color:var(--green);line-height:1}
+.score-cell .sub2 small{font-family:var(--ja);font-size:13px;color:var(--muted);margin-left:4px}
+
+/* ===== Services (numbered rows) ===== */
+.svc-list{border-top:1px solid var(--line)}
+.svc{display:grid;grid-template-columns:90px 1.1fr 1.4fr 48px;gap:32px;align-items:center;padding:34px 0;border-bottom:1px solid var(--line);text-decoration:none;position:relative;transition:padding .3s}
+.svc::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--green);transition:width .45s ease}
+.svc:hover::before{width:100%}
+.svc:hover{padding-left:12px}
+.svc .n{font-family:var(--en);font-weight:800;font-size:40px;color:var(--green);line-height:1}
+.svc h3{font-size:21px;font-weight:900;line-height:1.5}
+.svc h3 .tag{display:block;font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.24em;color:var(--muted);margin-bottom:4px}
+.svc p{color:var(--muted);font-size:15px}
+.svc .go{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .25s,border-color .25s}
+.svc .go i{width:14px;height:2px;background:var(--ink);position:relative}
+.svc .go i::after{content:"";position:absolute;right:0;top:-4px;width:8px;height:8px;border-top:2px solid var(--ink);border-right:2px solid var(--ink);transform:rotate(45deg)}
+.svc:hover .go{background:var(--accent);border-color:var(--accent)}
+
+/* ===== Season timeline ===== */
+.season{margin-bottom:56px}
+.season-label{font-family:var(--en);font-weight:700;font-size:13px;letter-spacing:.3em;color:var(--accent);margin-bottom:16px}
+.months{display:grid;grid-template-columns:repeat(9,1fr);border-top:1px solid var(--line-d);border-left:1px solid var(--line-d)}
+.months div{border-right:1px solid var(--line-d);border-bottom:1px solid var(--line-d);padding:10px 0;text-align:center;font-family:var(--en);font-weight:700;font-size:20px;color:rgba(255,255,255,.5)}
+.months div small{font-family:var(--ja);font-size:11px}
+.bars{display:grid;grid-template-columns:repeat(9,1fr);row-gap:6px;margin-top:10px}
+.bar{height:30px;border-radius:2px;display:flex;align-items:center;padding:0 10px;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar.lg{background:rgba(31,209,168,.18);color:var(--accent);border-left:3px solid var(--accent)}
+.bar.pt{background:var(--accent);color:var(--accent-ink)}
+.bar.gd{background:var(--gold);color:#2a1f05}
+.bar.wh{background:#fff;color:var(--ink)}
+.pt-row{display:grid;grid-template-columns:1fr 3fr;align-items:center}
+.pt-row.rt{grid-template-columns:3fr 1fr}
+.pt-row .bar{justify-content:center;padding:0}
+.pt-lbl{font-size:12px;font-weight:700;color:rgba(255,255,255,.85);padding:0 12px;white-space:nowrap}
+.pt-row.rt .pt-lbl{text-align:right}
+
+/* ===== Fixtures (events) ===== */
+.fixtures{display:grid;gap:2px;background:var(--line-d);border:1px solid var(--line-d)}
+.fx{display:grid;grid-template-columns:180px 1fr 340px;background:var(--ink-2);transition:background .25s}
+.fx:hover{background:var(--ink-3)}
+.fx-date{padding:34px 28px;border-right:1px solid var(--line-d);display:flex;flex-direction:column;justify-content:center}
+.fx-date .lbl{font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--muted-d)}
+.fx-date .m{font-family:var(--en);font-weight:800;font-size:56px;line-height:1;color:#fff;white-space:nowrap}
+.fx-date .m small{font-family:var(--ja);font-size:16px;margin-left:4px}
+.fx-date .m.range{font-size:42px}
+.fx-body{padding:34px 36px}
+.fx-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{font-size:11px;font-weight:700;letter-spacing:.08em;padding:3px 10px;border-radius:2px;border:1px solid var(--line-d);color:var(--muted-d)}
+.chip.acc{border-color:var(--accent);color:var(--accent)}
+.chip.gd{border-color:var(--gold);color:var(--gold)}
+.fx h3{font-size:22px;font-weight:900;line-height:1.5}
+.fx p{margin-top:10px;color:var(--muted-d);font-size:14px}
+.fx-role{margin-top:14px;font-size:13px;color:#fff;background:rgba(31,209,168,.1);border-left:2px solid var(--accent);padding:10px 14px}
+.fx-role b{color:var(--accent);margin-right:8px}
+.fx-stats{display:grid;grid-template-columns:1fr 1fr;border-left:1px solid var(--line-d)}
+.fx-stats div{padding:26px 22px;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--line-d)}
+.fx-stats div:nth-child(odd){border-right:1px solid var(--line-d)}
+.fx-stats div:nth-last-child(-n+2){border-bottom:0}
+.fx-stats .k{font-size:11px;color:var(--muted-d);font-weight:700;letter-spacing:.1em}
+.fx-stats .v{font-family:var(--en);font-weight:800;font-size:30px;line-height:1.05;white-space:nowrap}
+.fx-stats .v.t{white-space:normal}
+.fx-stats .v small{font-family:var(--ja);font-size:12px;font-weight:700;margin-left:3px;color:var(--muted-d)}
+.fx-stats .v.t{font-family:var(--ja);font-size:13px;font-weight:700;line-height:1.6}
+.more-note{margin-top:48px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:32px 36px;border:1px solid var(--line-d)}
+.more-note h3{font-size:18px;font-weight:900}
+.more-note p{color:var(--muted-d);font-size:14px;margin-top:4px}
+
+/* ===== Statement (support) ===== */
+.stmt{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:start}
+.stmt-big{font-size:clamp(30px,3.8vw,52px);font-weight:900;line-height:1.4;letter-spacing:.01em}
+.stmt-big em{font-style:normal;background:linear-gradient(transparent 62%,rgba(31,209,168,.55) 62%)}
+.stmt-body p{color:var(--muted)}
+.stmt-body p+p{margin-top:16px}
+.checks{list-style:none;padding:0;margin:36px 0 40px;border-top:1px solid var(--line)}
+.checks li{display:flex;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);font-weight:700}
+.checks li::before{content:"";flex:0 0 22px;height:22px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%231fd1a8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.checks-cap{font-family:var(--en);font-weight:700;font-size:13px;letter-spacing:.3em;color:var(--green);margin-top:40px}
+
+/* ===== International ===== */
+.intl{background:var(--green-deep);color:#fff;position:relative;overflow:hidden}
+.intl .sec-no{-webkit-text-stroke-color:var(--accent)}
+.intl .sec-label{color:var(--accent)}
+.intl .sec-lead{color:var(--muted-d)}
+.intl-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14)}
+.intl-card{background:var(--green-deep);padding:56px 48px;position:relative;overflow:hidden;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end}
+.intl-card .big{position:absolute;top:18px;right:-6px;font-family:var(--en);font-weight:800;font-size:clamp(80px,10vw,150px);line-height:.85;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.16)}
+.intl-card h3{font-size:26px;font-weight:900;position:relative}
+.intl-card p{margin-top:12px;color:var(--muted-d);position:relative;max-width:420px}
+.intl-card .chip{position:relative;align-self:flex-start;margin-top:22px;border-color:var(--accent);color:var(--accent)}
+.intl-bar{margin-top:2px;background:var(--accent);color:var(--accent-ink);padding:34px 48px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.intl-bar h3{font-size:19px;font-weight:900}
+.intl-bar p{font-size:14px;margin-top:4px}
+.intl-bar .btn-ink:hover{background:#fff;color:var(--ink)}
+
+/* ===== Consult ===== */
+.cs-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.cs{padding:40px 36px 44px 0}
+.cs+.cs{padding-left:36px;border-left:1px solid var(--line)}
+.cs .for{font-family:var(--en);font-weight:700;font-size:13px;letter-spacing:.26em;color:var(--green)}
+.cs .for span{font-family:var(--ja);letter-spacing:.06em;color:var(--muted);font-size:12px;margin-left:8px}
+.cs h3{font-size:23px;font-weight:900;margin:12px 0 16px;line-height:1.45}
+.cs p{color:var(--muted);font-size:15px}
+.cs p+p{margin-top:12px}
+.cs .age{margin-top:28px;font-family:var(--en);font-weight:800;font-size:60px;line-height:1;color:var(--ink)}
+.cs .age small{font-family:var(--ja);font-size:14px;color:var(--muted);margin:0 4px}
+.cs .split2{margin-top:6px}
+.cs .split2 div{padding:16px 0;border-bottom:1px solid var(--line)}
+.cs .split2 div:first-child{border-top:1px solid var(--line)}
+.cs .split2 h4{font-size:15px;font-weight:900;margin-bottom:2px}
+.cs-cta{margin-top:56px;text-align:center}
+
+/* ===== Apps ===== */
+.apps{background:#e9ebe6}
+.app-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.app{background:#fff;display:grid;grid-template-rows:auto 1fr}
+.app-vis{background:var(--ink);height:220px;position:relative;overflow:hidden;display:grid;place-items:center}
+.app-vis svg{width:100%;height:100%}
+.app-body{padding:36px 36px 40px}
+.app-body .k{font-family:var(--en);font-weight:700;font-size:13px;letter-spacing:.26em;color:var(--green)}
+.app-body h3{font-size:22px;font-weight:900;margin:6px 0 10px}
+.app-body > p{color:var(--muted);font-size:15px}
+.feat{list-style:none;padding:0;margin:24px 0 0;counter-reset:f}
+.feat li{counter-increment:f;display:grid;grid-template-columns:40px 1fr;padding:14px 0;border-top:1px solid var(--line);font-size:15px;font-weight:500}
+.feat li::before{content:counter(f,decimal-leading-zero);font-family:var(--en);font-weight:800;color:var(--green);font-size:18px;line-height:1.5}
+.app-note{margin-top:40px;display:flex;justify-content:center;align-items:center;gap:28px;flex-wrap:wrap;text-align:center;color:var(--muted)}
+
+/* ===== Company ===== */
+.co{display:grid;grid-template-columns:1fr 2fr;gap:64px}
+.co-tbl{border-top:2px solid var(--ink)}
+.co-row{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line);font-size:15px}
+.co-row dt{font-weight:900}
+.co-row dd{margin:0}
+.co-row ul{margin:0;padding:0;list-style:none}
+.co-row li{position:relative;padding-left:18px}
+.co-row li::before{content:"";position:absolute;left:0;top:.8em;width:8px;height:2px;background:var(--green)}
+
+/* ===== Contact ===== */
+.ct{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.ct-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:72px;align-items:start}
+.ct-big{font-size:clamp(30px,3.6vw,48px);font-weight:900;line-height:1.4}
+.ct-lead{margin-top:24px;color:var(--muted-d)}
+.ct-types{margin-top:36px;display:flex;flex-wrap:wrap;gap:8px}
+.ct-types span{font-size:12px;font-weight:700;padding:6px 12px;border:1px solid var(--line-d);color:rgba(255,255,255,.8)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:26px 24px}
+.f{display:flex;flex-direction:column;gap:8px}
+.f.full{grid-column:1/-1}
+.f label{font-size:13px;font-weight:700;letter-spacing:.04em;color:rgba(255,255,255,.86)}
+.req{font-family:var(--en);font-size:11px;letter-spacing:.14em;color:var(--accent);margin-left:8px}
+.f input,.f select,.f textarea{font:inherit;font-size:15px;color:#fff;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.3);border-radius:0;padding:10px 2px;transition:border-color .2s}
+.f select{appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ffffff' stroke-width='1.6'/%3E%3C/svg%3E") right 4px center/12px no-repeat}
+.f select option{color:#111}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-bottom-color:var(--accent)}
+.f textarea{min-height:140px;resize:vertical;border:1px solid rgba(255,255,255,.3);padding:12px}
+.f textarea:focus{border-color:var(--accent)}
+.form-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:8px}
+.form-foot p{font-size:12px;color:var(--muted-d)}
+
+/* ===== Footer ===== */
+.ft{background:#050807;color:rgba(255,255,255,.7);padding:80px 0 30px;overflow:hidden}
+.ft-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.ft-copy{font-size:14px;margin-top:12px}
+.ft nav ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,auto);gap:10px 48px;font-size:14px}
+.ft a{text-decoration:none}
+.ft a:hover{color:var(--accent)}
+.ft-word{font-family:var(--en);font-weight:800;font-size:clamp(90px,20vw,300px);line-height:.8;letter-spacing:-.01em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.12);margin:70px 0 30px;white-space:nowrap}
+.ft-bottom{display:flex;justify-content:space-between;font-size:12px;border-top:1px solid var(--line-d);padding-top:22px;gap:12px;flex-wrap:wrap}
+
+/* ===== Reveal ===== */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* ===== Responsive ===== */
+@media (max-width:1080px){
+  .fx{grid-template-columns:140px 1fr}
+  .fx-stats{grid-column:1/-1;grid-template-columns:repeat(4,1fr);border-left:0;border-top:1px solid var(--line-d)}
+  .fx-stats div{border-bottom:0;border-right:1px solid var(--line-d)}
+  .fx-stats div:last-child{border-right:0}
+  .stmt,.ct-grid,.co{grid-template-columns:1fr;gap:48px}
+}
+@media (max-width:960px){
+  .burger{display:block}
+  .nav{position:fixed;inset:68px 0 auto 0;background:var(--ink);max-height:0;overflow:hidden;transition:max-height .35s ease;border-bottom:1px solid var(--line-d)}
+  .nav.open{max-height:560px}
+  .nav ul{flex-direction:column;align-items:stretch;padding:8px 24px 28px}
+  .nav li+li:not(.cta){border-left:0}
+  .nav li a{padding:16px 0;border-bottom:1px solid var(--line-d);font-size:15px}
+  .nav .cta a{margin:20px 0 0;text-align:center;border-bottom:0}
+  .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .score-grid{grid-template-columns:1fr 1fr}
+  .score-cell:nth-child(3){padding-left:0;border-left:0}
+  .score-cell:nth-child(n+3){border-top:1px solid var(--line)}
+  .svc{grid-template-columns:64px 1fr 40px;gap:8px 20px}
+  .svc p{grid-column:2/3}
+  .svc .go{grid-row:1/3;grid-column:3;width:40px;height:40px}
+  .cs-grid{grid-template-columns:1fr}
+  .cs,.cs+.cs{padding:36px 0;border-left:0}
+  .cs+.cs{border-top:1px solid var(--line)}
+  .intl-grid,.app-grid{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  body{font-size:15px}
+  .wrap{padding:0 16px}
+  .hd .wrap{padding:0 16px}
+  .sec{padding:96px 0}
+  .sec-head{grid-template-columns:1fr;gap:6px;margin-bottom:48px}
+  .sec-no{grid-row:auto;font-size:64px}
+  .sec-lead{margin-top:-24px;margin-bottom:44px}
+  .hero{padding-top:120px;clip-path:polygon(0 0,100% 0,100% calc(100% - 32px),0 100%)}
+  .hero-pitch{width:150vw;right:-75vw;opacity:.55}
+  .hero-word{bottom:56px}
+  .scroll-hint{display:none}
+  .ticker{margin-top:-32px}
+  .ticker span{font-size:18px;gap:36px;padding:0 18px}
+  .score{padding-top:80px}
+  .score-cell,.score-cell+.score-cell{padding:26px 14px 26px 0}
+  .score-cell:nth-child(even){padding-left:14px}
+  .score-cell .num{font-size:44px}
+  .score-cell .sub2{font-size:20px}
+  .svc{padding:26px 0}
+  .svc .n{font-size:30px}
+  .svc h3{font-size:18px}
+  .season{overflow-x:auto;padding-bottom:6px}
+  .season-in{min-width:640px}
+  .fx{grid-template-columns:1fr}
+  .fx-date{border-right:0;border-bottom:1px solid var(--line-d);flex-direction:row;align-items:baseline;gap:14px;padding:20px 22px}
+  .fx-date .m{font-size:40px}.fx-date .m.range{font-size:34px}
+  .fx-body{padding:24px 22px}
+  .fx h3{font-size:19px}
+  .fx-stats{grid-template-columns:1fr 1fr}
+  .fx-stats div{padding:18px 22px;border-bottom:1px solid var(--line-d)}
+  .fx-stats div:nth-child(even){border-right:0}
+  .fx-stats div:nth-last-child(-n+2){border-bottom:0}
+  .fx-stats .v{font-size:28px}
+  .more-note,.intl-bar{padding:26px 22px}
+  .intl-card{padding:40px 22px;min-height:280px}
+  .app-body{padding:28px 22px 32px}
+  .co-row{grid-template-columns:90px 1fr;gap:12px;font-size:14px}
+  .form{grid-template-columns:1fr}
+  .ft nav ul{grid-template-columns:1fr 1fr;gap:10px 24px}
+}
+</style>
+<style>
+.about-copy .rep-name, .rep-profile .rep-name { color: inherit; font-size: clamp(1.35rem, 3.15vw, 2rem); margin: 0 0 .55rem; line-height: 1.35; }
+.about-copy h4, .rep-profile h4 { color: inherit; margin: 1.15rem 0 0; font-size: 1rem; }
+.about-copy .organization-name, .rep-profile .organization-name { color: inherit; border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1.2rem; }
+.service details > p { margin: .55rem 0 .85rem; }
+.hero-copy { text-wrap: pretty; }
+.svc-entry { grid-template-columns: minmax(2.7rem, .25fr) minmax(0, 1.1fr) minmax(0, 1.55fr); align-items:start; scroll-margin-top: 6rem; }
+.svc-entry:hover { padding-left: 0; }
+.svc-entry .svc-info p { font-size: 1rem; line-height: 1.8; }
+.svc-info details { margin: .75rem 0; }
+.svc-info summary { cursor: pointer; font-weight: 750; }
+.svc-info dl { margin: .45rem 0; }
+.svc-info dt { font-weight: 750; }
+.svc-info dd { margin: 0 0 .7rem; }
+.svc-info a { display: inline-block; margin-top: .55rem; text-underline-offset: .25em; }
+.fx { grid-template-columns: minmax(8rem, 180px) minmax(0, 1fr); }
+.rep-profile { line-height: 1.9; }
+@media (max-width: 850px) { .svc-entry { grid-template-columns: 2.5rem minmax(0,1fr); } .svc-info { grid-column: 2; } }
+@media (max-width: 650px) { .fx { grid-template-columns: 1fr; } }
+
+  
+.flow-profile { margin-top: 1rem; }
+.flow-profile summary { cursor: pointer; font-weight: 700; padding-block: .65rem; }
+.flow-profile > p { line-height: 1.85; }
+.flow-profile p + h4 { margin-top: .8rem; }
+.flow-role { font-weight: 700; }
+.flow-detail-link { display: block; width: fit-content; max-width: 100%; margin: .65rem 0 .25rem; }
+@media (max-width: 680px) {
+  .hero-label { line-height: 1.45; }
+  .hero-copy, .hero-sub { max-width: 32ch; line-height: 1.7; font-size: .94rem; }
+  .secondary-action { display: inline-flex; align-items: center; min-height: 44px; }
+  .section, .sec { padding-block: 2.9rem; }
+  .section h2, .sec h2 { font-size: clamp(1.65rem, 6.2vw, 2.08rem); line-height: 1.26; }
+  .section-head p, .sec-lead { line-height: 1.65; }
+  .section-head .heading-label { font-size: .75rem; margin-bottom: .2rem; }
+  #services .section-head, #services .sec-head { margin-bottom: 1.35rem; }
+  #services .service-grid, #services .svc-list { display: block; border-top: 1px solid var(--line); margin-top: 0; }
+  #services .service, #services .svc-entry { display: block; min-height: 0; padding: 1.1rem 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; }
+  #services .service h3, #services .svc-entry h3 { padding: 0; border: 0; font-size: 1.15rem; line-height: 1.4; }
+  #services .svc-entry .n, #services .svc-entry .tag { display: none; }
+  #services .service > p, #services .service-copy > p, #services .svc-info > p { margin-top: .35rem; line-height: 1.65; font-size: .94rem; }
+  #services details { margin-top: .35rem; padding: 0; border: 0; }
+  #services summary, #services .service a, #services .svc-info > a { display: inline-flex; align-items: center; min-height: 44px; padding: .24rem 0; margin: 0; font-size: .88rem; }
+  #services .service .flow-detail-link, #services .svc-info .flow-detail-link { display: flex; }
+  #events .event-list { margin-top: 0; }
+  #events .event { grid-template-columns: 4rem minmax(0,1fr); gap: .65rem; padding-block: .85rem; }
+  #events .event-period { font-size: .84rem; line-height: 1.5; padding: .15rem 0; border: 0; }
+  #events .event h3, #events .fx h3 { font-size: 1rem; line-height: 1.45; }
+  #events .event div p, #events .fx p { margin-top: .28rem; font-size: .88rem; line-height: 1.55; }
+  #events .events-contact { margin-top: .75rem; }
+  .flow-profile { margin-top: .5rem; }
+  .flow-role { font-size: .97rem; line-height: 1.6; }
+}
+
+@media (max-width: 680px) {
+  .ticker, .season { display: none; }
+  #events .fx { display: grid; grid-template-columns: 4rem minmax(0,1fr); gap: .65rem; padding: .95rem 1rem; }
+  #events .fx-date { display: block; border: 0; padding: 0; }
+  #events .fx-date .lbl, #events .fx-tags { display: none; }
+  #events .fx-date .m, #events .fx-date .m.range { font-family: inherit; font-size: .94rem; line-height: 1.5; }
+  #events .fx-date .m small { margin-left: .1em; font-size: .85rem; }
+  #events .fx-body { padding: 0; min-width: 0; }
+  #events .sec-lead { margin-bottom: 1.3rem; }
+}
+
+.hero h1 span { display: block; white-space: normal; }
+.hero h1 { font-size: clamp(2.1rem, 4.25vw, 3.6rem); line-height: 1.3; }
+.hero .hero-copy, .hero .hero-sub { max-width: 37ch; }
+.hero .actions .primary { text-align: center; }
+#events .event.featured-event { padding: 1.15rem 1rem; background: rgba(255,255,255,.07); }
+#events .event.featured-event h3, #events .featured-event .fx-body h3 { font-size: clamp(1.12rem, 2.2vw, 1.48rem); font-weight: 800; }
+#events .fx.featured-event { border-inline-start: 4px solid var(--accent); }
+#events .event.featured-event:first-child { border-top: 3px solid var(--event-highlight, #b5e8df); }
+#services .service:first-child { border-top-width: 1px; }
+.hero #support, .hero #service-events { scroll-margin-top: 5rem; }
+@media (max-width: 680px) {
+  .hero h1 { font-size: clamp(1.6rem, 6.1vw, 2.45rem); }
+  #events .event.featured-event { padding: 1rem .7rem; }
+  #events .event.featured-event h3, #events .featured-event .fx-body h3 { font-size: 1.08rem; }
+  #events .event-list { margin-top: .15rem; }
+}
+
+.service-entrances { --entrance-ink: #102838; --entrance-bg: #f5f9f9; --entrance-line: #c9dcdb; color: var(--entrance-ink); background: var(--entrance-bg); padding-block: 1.25rem; }
+.service-entrances ul { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); list-style: none; padding: 0; gap: .65rem; }
+.service-entrances a { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .3rem; min-height: 50px; padding: .65rem .85rem; background: #fff; border: 1px solid var(--entrance-line); color: inherit; text-decoration: none; font-size: .96rem; font-weight: 750; line-height: 1.4; }
+.service-entrances a::after { content: ""; width: .38rem; height: .38rem; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); }
+.service-entrances a:hover { text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 680px) {
+  .service-entrances { padding-block: .85rem; }
+  .service-entrances ul { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .45rem; }
+  .service-entrances a { padding-inline: .65rem; font-size: .9rem; min-height: 46px; }
+  #service-events, #service-exchange, #service-support, #service-apps { scroll-margin-top: 1rem; }
+}
+.service-entrances { --entrance-bg: var(--paper, #f5f9f9); }
+.hero { min-height: min(80svh, 48rem); padding-bottom: 3.5rem; }
+@media (max-width: 680px) {
+  .hero { min-height: 0; padding-block: 6rem 3.6rem; }
+  .hero .scroll-hint { display: none; }
+  .hero-sub { margin-top: 1rem; }
+  .hero-cta { margin-top: 1.25rem; }
+}
+
+.service-entrances a { grid-template-columns: auto minmax(0, 1fr) auto; gap: .6rem; }
+.service-icon { flex: none; width: 24px; height: 24px; background: var(--service-icon-color, #086d66); -webkit-mask: url("../assets/service-icons.png") no-repeat var(--icon-position, 0px) 0 / 96px 24px; mask: url("../assets/service-icons.png") no-repeat var(--icon-position, 0px) 0 / 96px 24px; }
+.service-icon[data-icon="1"] { --icon-position: -24px; }
+.service-icon[data-icon="2"] { --icon-position: -48px; }
+.service-icon[data-icon="3"] { --icon-position: -72px; }
+
+.events-photo { grid-column: 1 / -1; position: relative; margin: clamp(1.35rem, 3.5vw, 2.75rem) 0 0; }
+.events-photo img { display: block; width: 100%; height: clamp(10.5rem, 26vw, 19rem); object-fit: cover; object-position: 50% 58%; }
+.events-photo figcaption { position: absolute; right: .65rem; bottom: .65rem; padding: .16rem .45rem; color: #fff; background: #132622e8; font-size: .75rem; line-height: 1.5; }
+.events-layout .events-photo { margin-top: 0; }
+@media (max-width: 680px) {
+  .service-entrances a { gap: .38rem; min-height: 54px; }
+  .service-icon { transform: scale(.83); }
+  .events-photo img { height: clamp(9rem, 39vw, 13rem); }
+}
+
+
+.content-disclosure {
+  --disclosure-ink: #172b3a;
+  --disclosure-accent: #18786d;
+}
+.content-disclosure > summary.disclosure-control {
+  display: inline-flex;
+  align-items: center;
+  gap: .62rem;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 .12rem;
+  position: relative;
+  color: var(--disclosure-ink);
+  font-size: .925rem;
+  font-weight: 650;
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+}
+.content-disclosure > summary.disclosure-control::-webkit-details-marker { display: none; }
+.content-disclosure > summary.disclosure-control::marker { content: ""; }
+.content-disclosure > summary.disclosure-control::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 .43rem;
+  border-bottom: 1px solid var(--disclosure-accent);
+  pointer-events: none;
+}
+.disclosure-chevron {
+  display: grid;
+  place-items: center;
+  width: .85rem;
+  height: .85rem;
+  flex: 0 0 .85rem;
+}
+.disclosure-chevron::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-1px) rotate(45deg);
+  transition: transform .18s ease-out;
+}
+.content-disclosure[open] > summary .disclosure-chevron::before {
+  transform: translateY(1px) rotate(225deg);
+}
+.content-disclosure > summary.disclosure-control:focus-visible {
+  outline: 2px solid var(--disclosure-ink);
+  outline-offset: 3px;
+}
+#services .service details.content-disclosure {
+  margin-top: .75rem;
+  padding-top: 0;
+  border: 0;
+}
+.content-disclosure[open] > dl, .content-disclosure[open] > p:first-of-type { margin-top: .95rem; }
+@media (hover: hover) {
+  .content-disclosure > summary.disclosure-control:hover::after { border-bottom-width: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .disclosure-chevron::before { transition: none; }
+}
+@media (max-width: 680px) {
+  #services .content-disclosure > summary.disclosure-control { padding: 0 .12rem; }
+  #about, #company .co { gap: 1.05rem; }
+  #about .section-head, #about .section-head h2 { margin-bottom: 0; }
+  #about .rep-name, #company .rep-name { color: var(--ink); }
+  .flow-profile.content-disclosure { margin-top: .75rem; }
+}
+</style>
+  <link rel="stylesheet" href="../assets/sections.css">
+</head>
+<body class="design-original">
+
+<!-- ================= HEADER ================= -->
+<header class="hd">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Cerchio ホーム">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="17.5" fill="none" stroke="#fff" stroke-width="2.5"/>
+        <line x1="20" y1="2.5" x2="20" y2="37.5" stroke="#fff" stroke-width="1.6"/>
+        <circle cx="20" cy="20" r="4.2" fill="#1fd1a8"/>
+      </svg>
+      <span><b>CERCHIO</b><small>チェルキオ</small></span>
+    </a>
+    <button class="burger" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav">
+      <ul>
+        <li><a href="#events">大会・イベント</a></li>
+        <li><a href="#support">運営サポート</a></li>
+        <li><a href="#international">海外受け入れ</a></li>
+        <li><a href="#consult">相談・指導</a></li>
+        <li><a href="#apps">アプリ</a></li>
+        <li><a href="#company">代表紹介</a></li>
+        <li class="cta"><a href="#contact">お問い合わせ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="glow"></div>
+    <svg class="hero-pitch" viewBox="0 0 1000 1000" aria-hidden="true">
+      <g fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.5">
+        <circle cx="500" cy="500" r="480"/>
+        <circle cx="500" cy="500" r="360"/>
+        <line x1="500" y1="0" x2="500" y2="1000"/>
+      </g>
+      <circle cx="500" cy="500" r="220" fill="none" stroke="#1fd1a8" stroke-width="2.5" stroke-dasharray="2 12" stroke-linecap="round"/>
+      <circle cx="500" cy="500" r="220" fill="none" stroke="rgba(31,209,168,.5)" stroke-width="1.5"/>
+      <circle cx="500" cy="500" r="7" fill="#1fd1a8"/>
+      <circle cx="500" cy="140" r="6" fill="#c9a24a"/>
+      <circle cx="812" cy="680" r="6" fill="#fff"/>
+      <circle cx="188" cy="680" r="6" fill="rgba(255,255,255,.5)"/>
+      <circle cx="720" cy="500" r="5" fill="#1fd1a8"/>
+    </svg>
+    <div class="hero-word" aria-hidden="true">CERCHIO</div>
+  </div>
+  <div class="wrap">
+    <p class="kicker">サッカーでつながる輪を、もっと大きく。</p>
+    <h1><span>大会をつくり、</span><span>チームと選手を支える。</span></h1>
+    <p class="hero-sub">サッカー大会・リーグの運営、海外チーム・選手の受け入れ、選手・指導者の支援、試合運営アプリ。</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-acc">相談する<span class="arw"></span></a>
+      <a href="#events" class="btn btn-line">関わってきた大会を見る<span class="arw"></span></a>
+    </div>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</section>
+
+<nav class="service-entrances" aria-label="依頼・相談できること">
+  <ul class="wrap">
+    <li><a href="#support"><span class="service-icon" data-icon="0" aria-hidden="true"></span><span>大会の企画・運営</span></a></li>
+    <li><a href="#international"><span class="service-icon" data-icon="1" aria-hidden="true"></span><span>海外チーム・選手の受け入れ</span></a></li>
+    <li><a href="#consult"><span class="service-icon" data-icon="2" aria-hidden="true"></span><span>選手・指導者のサポート</span></a></li>
+    <li><a href="#apps"><span class="service-icon" data-icon="3" aria-hidden="true"></span><span>試合・大会運営アプリ</span></a></li>
+  </ul>
+</nav>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>TOURNAMENTS</span><span>LEAGUE OPERATIONS</span><span>INTERNATIONAL</span><span>CAREER SUPPORT</span><span>ANALYSIS</span><span>COACHING</span><span>APPS</span>
+    <span>TOURNAMENTS</span><span>LEAGUE OPERATIONS</span><span>INTERNATIONAL</span><span>CAREER SUPPORT</span><span>ANALYSIS</span><span>COACHING</span><span>APPS</span>
+  </div>
+</div>
+
+<!-- ================= EVENTS ================= -->
+<section class="sec dark" id="events">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-no">01</div>
+      <p class="sec-label">EVENTS</p>
+      <h2>大会・リーグ実績</h2>
+    </div>
+    <p class="sec-lead rv">女子ユースの交流試合・リーグ戦など、関わってきた大会をご紹介します。</p>
+
+    <div class="season rv">
+      <p class="season-label">SEASON CALENDAR</p>
+      <div class="season-in">
+        <div class="months">
+          <div>4<small>月</small></div><div>5<small>月</small></div><div>6<small>月</small></div><div>7<small>月</small></div><div>8<small>月</small></div><div>9<small>月</small></div><div>10<small>月</small></div><div>11<small>月</small></div><div>12<small>月</small></div>
+        </div>
+        <div class="bars">
+          <div class="bar lg" style="grid-column:1/10">U-18女子サッカーリーグ関西（4月〜12月）</div>
+          <div class="pt-row" style="grid-column:1/5"><span class="bar gd">4月</span><span class="pt-lbl">能登復興支援チャリティー大会</span></div>
+          <div class="pt-row" style="grid-column:5/9"><span class="bar wh">8月</span><span class="pt-lbl">大阪女子ユースフェスティバル</span></div>
+          <div class="pt-row rt" style="grid-column:6/10"><span class="pt-lbl">なでしこ交流試合 in 関西</span><span class="bar pt">12月</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fixtures">
+      <article class="fx rv featured-event lead-event">
+        <figure class="events-photo">
+          <img src="../assets/football-ground.webp" alt="" width="1100" height="733" loading="lazy" decoding="async">
+          <figcaption>イメージ写真</figcaption>
+        </figure>
+        <div class="fx-body">
+          <p class="event-period">12月</p>
+          <h3>なでしこ U-15 / U-18 / U-20 交流試合 in 関西</h3>
+          <p>U-15・U-18・U-20のチームが集う交流試合です。</p>
+          <ul class="event-stats">
+            <li><strong>約60</strong>チーム参加</li>
+            <li><strong>260</strong>試合</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="fx rv featured-event">
+        <div class="fx-date"><span class="lbl">APRIL — DECEMBER</span><span class="m range">4–12<small>月</small></span></div>
+        <div class="fx-body">
+          <div class="fx-tags"><span class="chip">LEAGUE</span><span class="chip">U-18</span></div>
+          <h3>U-18女子サッカーリーグ関西</h3>
+          <p>関西のU-18女子チームによるリーグ戦です。4月から12月まで、シーズンを通して試合を重ねます。主催は一般社団法人関西サッカー協会です。</p>
+        </div>
+      </article>
+
+      <article class="fx rv">
+        <div class="fx-date"><span class="lbl">APRIL</span><span class="m">4<small>月</small></span></div>
+        <div class="fx-body">
+          <div class="fx-tags"><span class="chip gd">CHARITY</span><span class="chip">U-18</span></div>
+          <h3>能登復興支援 女子サッカー（U-18）チャリティー大会</h3>
+          <p>能登の復興を支援するために開催する、U-18女子チームによるチャリティー大会です。</p>
+        </div>
+      </article>
+
+      <article class="fx rv">
+        <div class="fx-date"><span class="lbl">AUGUST</span><span class="m">8<small>月</small></span></div>
+        <div class="fx-body">
+          <div class="fx-tags"><span class="chip">FESTIVAL</span><span class="chip">OSAKA</span></div>
+          <h3>大阪女子ユースフェスティバル</h3>
+          <p>夏に大阪で開催する、女子ユースチームのフェスティバルです。</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="more-note rv">
+      <div>
+        <h3>そのほかの大会の企画・運営</h3>
+        <p>上記のほかにも、大会の企画・運営を行っています。「こんな大会を開きたい」というご相談も、お気軽にお問い合わせください。</p>
+      </div>
+      <a href="#contact" class="btn btn-acc">大会について相談する<span class="arw"></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-no">02</div>
+      <p class="sec-label">SERVICES</p>
+      <h2>依頼・相談できること</h2>
+    </div>
+
+    <div class="svc-list">
+      <article class="svc svc-entry rv" id="support">
+        <div class="service-emblem" aria-hidden="true"><span class="service-icon" data-icon="0"></span></div>
+        <h3>大会の企画・運営</h3>
+        <div class="svc-info">
+          <p>新しい大会の企画から、既存の公式戦・招待大会の運営まで。</p>
+          <a href="#contact" data-contact-topic="大会運営のご依頼">大会運営について相談する</a>
+        </div>
+      </article>
+      <article class="svc svc-entry rv" id="international">
+        <div class="service-emblem" aria-hidden="true"><span class="service-icon" data-icon="1"></span></div>
+        <h3>海外チーム・選手の受け入れ</h3>
+        <div class="svc-info">
+          <p>来日チームの対戦相手を調整し、海外選手には日本のチームでの練習参加をサポートします。</p>
+          <details class="content-disclosure"><summary class="disclosure-control"><span>受け入れの対象</span><span class="disclosure-chevron" aria-hidden="true"></span></summary><p>チーム・選手ともに、性別や年代を問わずご相談いただけます。</p><div class="flow-detail-link"><a href="#contact" data-contact-topic="海外チーム・選手の受け入れ">受け入れについて相談する</a></div></details>
+        </div>
+      </article>
+      <article class="svc svc-entry rv" id="consult">
+        <div class="service-emblem" aria-hidden="true"><span class="service-icon" data-icon="2"></span></div>
+        <h3>選手・指導者のサポート</h3>
+        <div class="svc-info">
+          <p>進路相談、個人やチームのプレー分析、指導者へのアドバイス。</p>
+          <details class="content-disclosure"><summary class="disclosure-control"><span>サポート内容を見る</span><span class="disclosure-chevron" aria-hidden="true"></span></summary><dl><dt>サッカーの進路相談</dt><dd>性別を問わず、主に8歳から22歳までの選手の進路についてアドバイスします。</dd><dt>プレー分析・指導</dt><dd>選手個人やチームのプレーを分析し、その内容をもとにアドバイスや指導を行います。</dd><dt>指導者へのアドバイス</dt><dd>プロ・アマチュアを問わず、サッカー指導者の方が現場で抱えている課題について、解決に向けたアドバイスを行います。</dd></dl><div class="flow-detail-link"><a href="#contact">進路・プレー・指導について相談する</a></div></details>
+        </div>
+      </article>
+      <article class="svc svc-entry rv" id="apps">
+        <div class="service-emblem" aria-hidden="true"><span class="service-icon" data-icon="3"></span></div>
+        <h3>試合・大会運営アプリ</h3>
+        <div class="svc-info">
+          <p>スマホでの公式記録作成や、試合結果からの対戦表・順位表づくりに。</p>
+          <details class="content-disclosure"><summary class="disclosure-control"><span>アプリの機能を見る</span><span class="disclosure-chevron" aria-hidden="true"></span></summary><dl><dt>サッカー公式記録作成アプリ</dt><dd>公式記録をスマートフォンで入力してPDFで出力できます。得点者、警告・退場の対象選手、チーム順位は自動で集計します。</dd><dt>大会トーナメント表・リーグ戦表作成アプリ</dt><dd>試合結果からトーナメント表やリーグ戦表を自動作成します。作成した表はPDFで出力でき、Webでの公開にも対応しています。</dd></dl><div class="flow-detail-link"><a href="#contact" data-contact-topic="アプリについて">アプリについて問い合わせる</a></div></details>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REPRESENTATIVE ================= -->
+<section class="sec" id="company" aria-labelledby="rep-title">
+  <div class="wrap co">
+    <div class="sec-head rv" style="grid-template-columns:1fr;margin:0;align-self:start">
+      <div class="sec-no" style="grid-row:auto">03</div>
+      <p class="sec-label">PROFILE</p>
+      <h2 id="rep-title">代表紹介</h2>
+    </div>
+    <div class="rep-profile rv">
+      <h3 class="rep-name">天野 泰男</h3>
+        <p class="flow-role">育成年代を指導し、女子サッカーリーグの監督を経験。</p>
+        <details class="flow-profile content-disclosure">
+          <summary class="disclosure-control"><span>経歴・指導理念を見る</span><span class="disclosure-chevron" aria-hidden="true"></span></summary>
+          <p>大阪体育大学卒業後、神戸FCで主に小・中学生年代を指導し、神戸市少年選抜の監督を務めました。その後、日本女子サッカーリーグの田崎ペルーレでコーチ、監督を歴任。フレスカではイタリアの育成方法を研究し、チームの指導に取り入れました。ヴィッセル神戸を経て、2007年に大阪桐蔭高等学校に着任しました。</p>
+        <h4>指導で大切にしてきたこと</h4>
+        <p>「自分で考え、自分で判断し、自分で行動する人間に育てる」ことを指導理念としています。</p>
+      <p class="organization-name">Cerchio（チェルキオ）は、イタリア語で「円」や「輪」を意味します。</p>
+        </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="sec ct" id="contact">
+  <div class="wrap ct-grid">
+    <div class="rv">
+      <div class="sec-head">
+        <div class="sec-no" style="grid-row:auto">04</div>
+        <p class="sec-label">CONTACT</p>
+      </div>
+      <p class="ct-big">まずはお気軽に<br>ご相談ください</p>
+      <p class="ct-lead">大会運営のご依頼、海外チーム・選手の受け入れ、進路のご相談、アプリについてなど、どんなことでもお問い合わせください。大会の開催時期や参加チーム数、相談したい内容など、分かる範囲でお聞かせください。</p>
+    </div>
+    <form class="form rv" onsubmit="event.preventDefault(); alert('これはデザイン確認用のサンプルです。送信機能はまだありません。');">
+      <div class="f"><label for="f1">お名前<span class="req">REQUIRED</span></label><input id="f1" name="name" required autocomplete="name"></div>
+      <div class="f"><label for="f2">チーム名・団体名</label><input id="f2" name="team" autocomplete="organization"></div>
+      <div class="f"><label for="f3">メールアドレス<span class="req">REQUIRED</span></label><input id="f3" type="email" name="email" required autocomplete="email"></div>
+      <div class="f"><label for="f4">電話番号</label><input id="f4" type="tel" name="tel" autocomplete="tel"></div>
+      <div class="f full"><label for="f5">お問い合わせの種類<span class="req">REQUIRED</span></label>
+        <select id="f5" name="type" required>
+          <option value="">選択してください</option>
+          <option>大会・イベントについて</option>
+          <option>大会運営のご依頼</option>
+          <option>海外チーム・選手の受け入れ</option>
+          <option>進路相談</option>
+          <option>プレー分析・指導</option>
+          <option>指導者向けアドバイス</option>
+          <option>アプリについて</option>
+          <option>その他</option>
+        </select>
+      </div>
+      <div class="f full"><label for="f6">お問い合わせ内容<span class="req">REQUIRED</span></label><textarea id="f6" name="message" required></textarea></div>
+      <div class="form-foot">
+        <p>比較用のフォームです。入力した内容は送信されません。</p>
+        <button type="submit" class="btn btn-acc">送信する<span class="arw"></span></button>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div>
+        <a href="#top" class="logo" aria-label="Cerchio ホーム">
+          <svg viewBox="0 0 40 40" aria-hidden="true" style="width:32px;height:32px"><circle cx="20" cy="20" r="17.5" fill="none" stroke="#fff" stroke-width="2.5"/><line x1="20" y1="2.5" x2="20" y2="37.5" stroke="#fff" stroke-width="1.6"/><circle cx="20" cy="20" r="4.2" fill="#1fd1a8"/></svg>
+          <span><b style="color:#fff">CERCHIO</b><small>チェルキオ</small></span>
+        </a>
+        <p class="ft-copy">サッカーでつながる輪を、もっと大きく。</p>
+      </div>
+      <nav aria-label="フッター">
+        <ul>
+          <li><a href="#top">ホーム</a></li>
+          <li><a href="#events">大会・イベント</a></li>
+          <li><a href="#support">運営サポート</a></li>
+          <li><a href="#international">海外受け入れ</a></li>
+          <li><a href="#consult">相談・指導</a></li>
+          <li><a href="#apps">アプリ</a></li>
+          <li><a href="#company">代表紹介</a></li>
+          <li><a href="#contact">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="ft-word" aria-hidden="true">CERCHIO</div>
+    <div class="ft-bottom"><a href="#">プライバシーポリシー</a><span>© Cerchio</span></div>
+  </div>
+</footer>
+
+<script>
+  const b=document.querySelector('.burger'),n=document.getElementById('nav');
+  b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
+  n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');b.classList.remove('open');b.setAttribute('aria-expanded',false)}));
+  const contactType = document.getElementById('f5');
+  document.querySelectorAll('[data-contact-topic]').forEach(link => {
+    link.addEventListener('click', () => { contactType.value = link.dataset.contactTopic; });
+  });
+  const els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(e=>io.observe(e));
+  } else els.forEach(e=>e.classList.add('in'));
+</script>
+</body>
+</html>

@@ -2,15 +2,19 @@
 
 Cerchio（チェルキオ）のホームページ制作用リポジトリです。
 
-## ファイル
+## デザイン案と公開URL
 
-- `docs/index.html` … ホームページ試作 v2（ダーク×グリーン系のスポーツサイト調、1ページ構成）。ブラウザで開くとそのまま表示できます。
-- `site-copy.md` … ホームページの原稿（テキスト一式）。【要確認】は未確定の情報です。
+| デザイン | URL | ファイル |
+|---|---|---|
+| 案の一覧（入口） | https://mizuho-works.github.io/cerchio/ | `docs/index.html` |
+| ゴールネット | https://mizuho-works.github.io/cerchio/goal/ | `docs/goal/` |
+| 青空のピッチ | https://mizuho-works.github.io/cerchio/pitch/ | `docs/pitch/` |
+| ダーク | https://mizuho-works.github.io/cerchio/dark/ | `docs/dark/` |
 
-## 公開URL
-
-https://mizuho-works.github.io/cerchio/
+- `docs/assets/` … 3案で共通の画像・CSS
+- `site-copy.md` … 最初に作った原稿（現在のページの文章とは一部異なります）
 
 ## 状態
 
-- 試作段階です。写真は未掲載、お問い合わせフォームは見た目だけで送信機能はありません。
+- 比較段階です。お問い合わせフォームは送信機能がありません。
+- 各ページに `noindex` が入っており、検索エンジンには表示されません。本番公開時に外します。
