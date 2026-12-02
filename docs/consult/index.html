@@ -244,6 +244,21 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
   .fgrid{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* results: bubble + big number + stat rows */
+.rs{text-align:center}
+.rs-bubble{position:relative;display:inline-block;background:var(--dot);color:#fff;font-size:13px;font-weight:700;padding:3px 14px;border-radius:999px}
+.rs-bubble::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:6px solid transparent;border-bottom:0;border-top-color:var(--dot)}
+.rs-big{margin-top:14px;font-weight:900;font-size:clamp(22px,3.4vw,38px);line-height:1.4}
+.rs-big b{font-family:var(--en);font-weight:800;font-size:1.7em;color:var(--green);margin:0 .08em}
+.rs-note{margin-top:4px;font-size:12px;color:var(--muted)}
+.rs-list{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:left}
+.rs-list li{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#fff;border-radius:14px;padding:18px 20px;box-shadow:0 6px 22px rgba(17,26,46,.08)}
+.rs-ev{font-size:14px;font-weight:700;line-height:1.5}
+.rs-ev small{display:block;margin-top:6px;font-size:11px;font-weight:500;color:var(--muted);line-height:1.6}
+.rs-v{white-space:nowrap;font-size:12px;font-weight:700;color:var(--muted)}
+.rs-v b{font-family:var(--en);font-size:26px;color:var(--navy);margin-right:2px}
+@media (max-width:640px){.rs-list{grid-template-columns:1fr}.rs-list li{padding:16px 18px}.rs-v b{font-size:22px}}
 </style>
 </head>
 <body>
@@ -386,25 +401,17 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
 <section class="sec sec-beige" id="events" aria-labelledby="events-title">
   <div class="wrap">
     <h2 class="ttl" id="events-title">大会・リーグ実績</h2>
-    <div class="plans">
-      <article class="plan green">
-        <div class="plan-hd"><p class="when">12月</p><h3>なでしこU-15／U-18／U-20交流試合 in 関西</h3></div>
-        <div class="plan-bd"><p class="num"><b>約60</b>チーム参加</p><span class="chip">260試合</span><p>U-15・U-18・U-20のチームが集う交流試合です。</p></div>
-      </article>
-      <article class="plan">
-        <div class="plan-hd"><p class="when">4月〜12月</p><h3>U-18女子サッカー<br>リーグ関西</h3></div>
-        <div class="plan-bd"><p class="num"><b>約30</b>チーム参加</p><span class="chip">150試合</span><p>一般社団法人関西サッカー協会が主催するU-18女子のリーグ戦です。</p><p class="role"><b>Cerchioの担当</b>参加申し込みの受付、組み合わせの作成、試合記録</p></div>
-      </article>
-      <article class="plan">
-        <div class="plan-hd"><p class="when">4月</p><h3>能登復興支援女子サッカー（U-18）チャリティー大会</h3></div>
-        <div class="plan-bd"><p class="num"><b>約6</b>チーム参加</p><span class="chip">3日間</span><p>能登の復興支援を目的とした、3日間のチャリティー大会です。</p></div>
-      </article>
-      <article class="plan">
-        <div class="plan-hd"><p class="when">8月</p><h3>大阪女子ユース<br>フェスティバル</h3></div>
-        <div class="plan-bd"><p class="num"><b>約8</b>チーム参加</p><span class="chip">3日間</span><p>女子ユースチームが参加する3日間の大会です。</p></div>
-      </article>
+    <div class="rs">
+      <span class="rs-bubble">最大規模の交流試合は</span>
+      <p class="rs-big"><b>約60</b>チーム・<b>260</b>試合</p>
+      <p class="rs-note">※なでしこU-15／U-18／U-20交流試合 in 関西（直近の開催実績）</p>
+      <ul class="rs-list">
+        <li><p class="rs-ev">なでしこU-15／U-18／U-20交流試合 in 関西</p><p class="rs-v"><b>約60</b>チーム ・ <b>260</b>試合</p></li>
+        <li><p class="rs-ev">U-18女子サッカーリーグ関西<small>関西サッカー協会主催。Cerchioは参加申し込みの受付、組み合わせの作成、試合記録を担当</small></p><p class="rs-v"><b>約30</b>チーム ・ <b>150</b>試合</p></li>
+        <li><p class="rs-ev">能登復興支援 女子サッカー（U-18）チャリティー大会</p><p class="rs-v"><b>約6</b>チーム ・ <b>3</b>日間</p></li>
+        <li><p class="rs-ev">大阪女子ユースフェスティバル</p><p class="rs-v"><b>約8</b>チーム ・ <b>3</b>日間</p></li>
+      </ul>
     </div>
-    <p style="margin-top:12px;font-size:12px;color:var(--muted)">※チーム数・試合数は直近の開催実績です。</p>
     <div class="center"><a class="btn btn-fill" href="#contact" data-topic="大会・リーグ運営">大会運営について相談する</a></div>
   </div>
 </section>

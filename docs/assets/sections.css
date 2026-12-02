@@ -502,3 +502,25 @@ body #services .service-grid > article.service:nth-child(even) .service-copy {
   body #services .service-grid > article.service:nth-child(even) .service-copy { padding: .9rem 1rem 1.1rem; margin-top: 0; }
   body #services .svc-photo small { right: .4rem; bottom: .4rem; font-size: .62rem; }
 }
+
+/* ---------- Results: bubble + big number + stat rows ---------- */
+.design-goal #events { --rs-accent: #ff6a55; --rs-bubble-ink: #171b20; --rs-ink: #fff; --rs-muted: #cdd2d3; }
+.design-teal #events { --rs-accent: #b5e8df; --rs-bubble-ink: #123a40; --rs-ink: #fff; --rs-muted: #dbeceb; }
+.rs { text-align: center; }
+.rs-bubble { position: relative; display: inline-block; background: var(--rs-accent); color: var(--rs-bubble-ink); font-size: .82rem; font-weight: 700; line-height: 1.6; padding: .15rem .9rem; border-radius: 999px; }
+.rs-bubble::after { content: ""; position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); border: 6px solid transparent; border-bottom: 0; border-top-color: var(--rs-accent); }
+.rs-big { margin-top: .9rem; font-weight: 900; font-size: clamp(1.4rem, 3.4vw, 2.4rem); line-height: 1.4; color: var(--rs-ink); }
+.rs-big b { font-size: 1.7em; color: var(--rs-accent); margin: 0 .08em; }
+.rs-note { margin-top: .3rem; font-size: .75rem; color: var(--rs-muted); }
+.rs-list { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; text-align: left; }
+.rs-list li { display: flex; justify-content: space-between; align-items: center; gap: .9rem; background: #fff; color: #111a2e; border-radius: 14px; padding: 1.1rem 1.25rem; box-shadow: 0 6px 22px rgba(17,26,46,.08); }
+.rs-ev { font-size: .9rem; font-weight: 700; line-height: 1.5; color: #111a2e !important; margin: 0 !important; }
+.rs-ev small { display: block; margin-top: .35rem; font-size: .7rem; font-weight: 500; color: #596277; line-height: 1.6; }
+.rs-v { white-space: nowrap; font-size: .75rem; font-weight: 700; color: #596277 !important; margin: 0 !important; }
+.rs-v b { font-size: 1.6rem; color: #111a2e; margin-right: .1rem; }
+:is(.design-goal, .design-teal) #events .events-action { margin-top: 1.5rem; }
+@media (max-width: 680px) {
+  .rs-list { grid-template-columns: minmax(0, 1fr); }
+  .rs-list li { padding: 1rem 1.1rem; }
+  .rs-v b { font-size: 1.4rem; }
+}
