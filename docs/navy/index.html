@@ -145,19 +145,13 @@ mark{background:linear-gradient(transparent 58%,rgba(20,168,116,.32) 58%);color:
   margin-inline: auto;
 }
 
-.diagram::before,
-.diagram::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  width: 52%;
-  height: 19%;
-  border: solid #d7efe4;
-  border-radius: 50%;
-  transform: rotate(-15deg);
-}
-.diagram::before { inset: 7% auto auto -11%; border-width: clamp(.7rem, 2.8vw, 1.5rem) 0 0; }
-.diagram::after { inset: auto -10% 7% auto; border-width: 0 0 clamp(.7rem, 2.8vw, 1.5rem); }
+.diagram-art { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.diagram-art img { position: absolute; height: auto; mix-blend-mode: multiply; }
+.diagram-art .ribbon-left { width: 45%; inset: 6% auto auto -11%; }
+.diagram-art .ribbon-right { width: 57%; inset: auto -11% 4% auto; }
+.diagram-art .goal { width: 29%; inset: auto auto 5% -1%; }
+.diagram-art .lights { width: 17%; inset: 0 -2% auto auto; }
+.diagram-art .cloud { width: 12%; inset: 10% 17% auto auto; }
 
 .d-ring { position: absolute; inset: 14%; border: 2px dashed #9eb7c3; border-radius: 50%; }
 .d-core {
@@ -191,7 +185,7 @@ mark{background:linear-gradient(transparent 58%,rgba(20,168,116,.32) 58%);color:
   line-height: 1.25;
 }
 .node:hover { background: var(--mint); border-color: var(--green); }
-.node img { width: 33%; height: auto; }
+.node img { width: 43%; height: auto; max-height: 34%; object-fit: contain; mix-blend-mode: multiply; }
 .node.n1 { left: 36%; top: 0; }
 .node.n2 { right: 0; top: 36%; }
 .node.n3 { left: 36%; bottom: 0; }
@@ -499,22 +493,29 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
       <p class="concept-lead">大会・リーグの運営から、チーム・選手の受け入れ、指導者のサポート、運営アプリまで。<br>ピッチの外から、サッカーのつながりを支えます。</p>
     </div>
     <div class="diagram">
+      <div class="diagram-art" aria-hidden="true">
+        <img class="ribbon-left" src="../assets/illustrations/about-ribbon-left.webp" width="339" height="88" alt="" loading="lazy">
+        <img class="ribbon-right" src="../assets/illustrations/about-ribbon-right.webp" width="378" height="115" alt="" loading="lazy">
+        <img class="goal" src="../assets/illustrations/about-goal.webp" width="372" height="178" alt="" loading="lazy">
+        <img class="lights" src="../assets/illustrations/about-lights.webp" width="260" height="253" alt="" loading="lazy">
+        <img class="cloud" src="../assets/illustrations/about-cloud.webp" width="260" height="106" alt="" loading="lazy">
+      </div>
       <div class="d-ring" aria-hidden="true"></div>
       <div class="d-core"><img src="../assets/cerchio-logo-white.png?v=2" width="554" height="180" alt="Cerchio" loading="lazy"></div>
       <a class="node n1" href="#service-events">
-        <img src="../assets/icons/trophy.svg" width="24" height="24" alt="">
+        <img src="../assets/illustrations/about-trophy.webp" width="259" height="224" alt="" loading="lazy">
         <span>大会の<br>企画・運営</span>
       </a>
       <a class="node n2" href="#service-exchange">
-        <img src="../assets/icons/globe.svg" width="24" height="24" alt="">
+        <img src="../assets/illustrations/about-plane.webp" width="255" height="217" alt="" loading="lazy">
         <span>海外チーム・<br>選手の<br>受け入れ</span>
       </a>
       <a class="node n3" href="#service-apps">
-        <img src="../assets/icons/smartphone.svg" width="24" height="24" alt="">
+        <img src="../assets/illustrations/about-phone.webp" width="173" height="240" alt="" loading="lazy">
         <span>試合・大会の<br>運営アプリ</span>
       </a>
       <a class="node n4" href="#service-support">
-        <img src="../assets/icons/users.svg" width="24" height="24" alt="">
+        <img src="../assets/illustrations/about-people.webp" width="260" height="168" alt="" loading="lazy">
         <span>選手・<br>指導者の<br>サポート</span>
       </a>
     </div>
