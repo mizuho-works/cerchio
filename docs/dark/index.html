@@ -11,20 +11,20 @@
 <style>
 :root{
   --ink:#0a0f0d;
-  --ink-2:#121a17;
-  --ink-3:#1b2622;
+  --ink-2:#ffffff;
+  --ink-3:#f3f7f4;
   --paper:#f3f4f1;
   --white:#ffffff;
   --green:#0f5132;
   --green-deep:#0a3a24;
-  --accent:#1fd1a8;
-  --accent-ink:#06261c;
+  --accent:#0f7a4f;
+  --accent-ink:#ffffff;
   --gold:#c9a24a;
   --text:#121816;
   --muted:#5f6b66;
-  --muted-d:rgba(255,255,255,.62);
+  --muted-d:#5f6b66;
   --line:rgba(10,15,13,.12);
-  --line-d:rgba(255,255,255,.12);
+  --line-d:rgba(10,15,13,.12);
   --max:1200px;
   --ja:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
   --en:"Barlow Condensed","Noto Sans JP",sans-serif;
@@ -549,8 +549,45 @@ a{color:inherit}
   #about .rep-name, #company .rep-name { color: var(--ink); }
   .flow-profile.content-disclosure { margin-top: .75rem; }
 }
+<style>
+/* ===== Bright theme: light base, deep green + warm yellow ===== */
+.hd{background:rgba(255,255,255,.96);color:var(--ink);border-bottom-color:var(--line)}
+.logo{color:var(--green)}
+.logo small{color:var(--muted)}
+.nav a{color:var(--ink)}
+.nav a:hover{color:var(--accent)}
+.nav .cta a{color:#fff}
+.nav .cta a:hover{background:var(--green);color:#fff}
+.burger span{background:var(--ink)}
+@media (max-width:960px){.nav{background:#fff}}
+.hero{background:linear-gradient(160deg,#f7fbf8 0%,#e6f1ea 100%);color:var(--ink);clip-path:none}
+.hero-bg .glow{background:radial-gradient(circle,rgba(242,184,75,.18),rgba(15,122,79,.08) 45%,transparent 70%)}
+.hero-word{-webkit-text-stroke:1px rgba(15,81,50,.08)}
+.hero-sub strong{color:var(--ink)}
+.btn-acc:hover{background:var(--green);color:#fff}
+.btn-line{border-color:rgba(19,32,26,.35);color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+.ticker{background:var(--green);color:#fff;transform:none;margin-top:0}
+.ticker span::after{border-color:#f2b84b}
+.sec-no{color:#d3e7da;-webkit-text-stroke:0}
+.dark{background:#fff;color:var(--ink)}
+.dark .sec-no{color:#d3e7da;-webkit-text-stroke:0}
+.months div{color:var(--muted)}
+.bar.lg{background:rgba(15,122,79,.1)}
+.bar.gd{background:#f2b84b}
+.bar.wh{background:#fff;border:1px solid var(--line)}
+.pt-lbl{color:var(--ink)}
+.design-original #events .fx{background:#f3f7f4}
+.design-original #events .fx.lead-event{background:#fff;box-shadow:0 0 0 1px var(--line)}
+.fx-date .m{color:var(--ink)}
+.design-original #events .fx-body > p{color:var(--muted)}
+.design-original #events .event-role{background:#fff;color:var(--ink)}
+.ft{background:#123b2a}
+.ft .logo{color:#fff}
+.ft .logo small{color:rgba(255,255,255,.6)}
+.ft-bottom{border-top-color:rgba(255,255,255,.15)}
 </style>
-  <link rel="stylesheet" href="../assets/sections.css?v=20261202">
+  <link rel="stylesheet" href="../assets/sections.css?v=20261202b">
 </head>
 <body class="design-original">
 
@@ -559,9 +596,9 @@ a{color:inherit}
   <div class="wrap">
     <a href="#top" class="logo" aria-label="Cerchio ホーム">
       <svg viewBox="0 0 40 40" aria-hidden="true">
-        <circle cx="20" cy="20" r="17.5" fill="none" stroke="#fff" stroke-width="2.5"/>
-        <line x1="20" y1="2.5" x2="20" y2="37.5" stroke="#fff" stroke-width="1.6"/>
-        <circle cx="20" cy="20" r="4.2" fill="#1fd1a8"/>
+        <circle cx="20" cy="20" r="17.5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <line x1="20" y1="2.5" x2="20" y2="37.5" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="20" cy="20" r="4.2" fill="#f2b84b"/>
       </svg>
       <span><b>CERCHIO</b><small>チェルキオ</small></span>
     </a>
@@ -587,18 +624,18 @@ a{color:inherit}
   <div class="hero-bg">
     <div class="glow"></div>
     <svg class="hero-pitch" viewBox="0 0 1000 1000" aria-hidden="true">
-      <g fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.5">
+      <g fill="none" stroke="rgba(15,81,50,.14)" stroke-width="1.5">
         <circle cx="500" cy="500" r="480"/>
         <circle cx="500" cy="500" r="360"/>
         <line x1="500" y1="0" x2="500" y2="1000"/>
       </g>
-      <circle cx="500" cy="500" r="220" fill="none" stroke="#1fd1a8" stroke-width="2.5" stroke-dasharray="2 12" stroke-linecap="round"/>
-      <circle cx="500" cy="500" r="220" fill="none" stroke="rgba(31,209,168,.5)" stroke-width="1.5"/>
-      <circle cx="500" cy="500" r="7" fill="#1fd1a8"/>
+      <circle cx="500" cy="500" r="220" fill="none" stroke="#0f7a4f" stroke-width="2.5" stroke-dasharray="2 12" stroke-linecap="round"/>
+      <circle cx="500" cy="500" r="220" fill="none" stroke="rgba(15,122,79,.4)" stroke-width="1.5"/>
+      <circle cx="500" cy="500" r="7" fill="#0f7a4f"/>
       <circle cx="500" cy="140" r="6" fill="#c9a24a"/>
-      <circle cx="812" cy="680" r="6" fill="#fff"/>
-      <circle cx="188" cy="680" r="6" fill="rgba(255,255,255,.5)"/>
-      <circle cx="720" cy="500" r="5" fill="#1fd1a8"/>
+      <circle cx="812" cy="680" r="6" fill="#f2b84b"/>
+      <circle cx="188" cy="680" r="6" fill="rgba(15,81,50,.3)"/>
+      <circle cx="720" cy="500" r="5" fill="#0f7a4f"/>
     </svg>
     <div class="hero-word" aria-hidden="true">CERCHIO</div>
   </div>
@@ -678,6 +715,7 @@ a{color:inherit}
           <div class="fx-tags"><span class="chip">LEAGUE</span><span class="chip">U-18</span></div>
           <h3>U-18女子サッカーリーグ関西</h3>
           <p>関西のU-18女子チームによるリーグ戦です。4月から12月まで、シーズンを通して試合を重ねます。主催は一般社団法人関西サッカー協会です。</p>
+          <p class="event-role"><b>Cerchioの担当</b>参加申し込みの受付、組み合わせの作成、試合記録</p><ul class="event-stats"><li><strong>約30</strong>チーム参加</li><li><strong>150</strong>試合</li></ul>
         </div>
       </article>
 
@@ -687,6 +725,7 @@ a{color:inherit}
           <div class="fx-tags"><span class="chip gd">CHARITY</span><span class="chip">U-18</span></div>
           <h3>能登復興支援 女子サッカー（U-18）チャリティー大会</h3>
           <p>能登の復興を支援するために開催する、U-18女子チームによるチャリティー大会です。</p>
+          <ul class="event-stats"><li><strong>約6</strong>チーム参加</li><li><strong>3</strong>日間</li></ul>
         </div>
       </article>
 
@@ -696,6 +735,7 @@ a{color:inherit}
           <div class="fx-tags"><span class="chip">FESTIVAL</span><span class="chip">OSAKA</span></div>
           <h3>大阪女子ユースフェスティバル</h3>
           <p>夏に大阪で開催する、女子ユースチームのフェスティバルです。</p>
+          <ul class="event-stats"><li><strong>約8</strong>チーム参加</li><li><strong>3</strong>日間</li></ul>
         </div>
       </article>
     </div>
@@ -733,7 +773,7 @@ a{color:inherit}
         <h3>海外チーム・選手の受け入れ</h3>
         <div class="svc-info">
           <p>来日チームの対戦相手を調整し、海外選手には日本のチームでの練習参加をサポートします。</p>
-          <details class="content-disclosure"><summary class="disclosure-control"><span>受け入れの対象</span><span class="disclosure-chevron" aria-hidden="true"></span></summary><p>チーム・選手ともに、性別や年代を問わずご相談いただけます。</p><div class="flow-detail-link"><a href="#contact" data-contact-topic="海外チーム・選手の受け入れ">受け入れについて相談する</a></div></details>
+          <p>チーム・選手ともに、性別や年代を問わずご相談いただけます。</p><div class="flow-detail-link"><a href="#contact" data-contact-topic="海外チーム・選手の受け入れ">受け入れについて相談する</a></div>
         </div>
       </article>
       <article class="svc svc-entry rv" id="consult">
@@ -741,7 +781,7 @@ a{color:inherit}
         <h3>選手・指導者のサポート</h3>
         <div class="svc-info">
           <p>進路相談、個人やチームのプレー分析、指導者へのアドバイス。</p>
-          <details class="content-disclosure"><summary class="disclosure-control"><span>サポート内容を見る</span><span class="disclosure-chevron" aria-hidden="true"></span></summary><dl><dt>サッカーの進路相談</dt><dd>性別を問わず、主に8歳から22歳までの選手の進路についてアドバイスします。</dd><dt>プレー分析・指導</dt><dd>選手個人やチームのプレーを分析し、その内容をもとにアドバイスや指導を行います。</dd><dt>指導者へのアドバイス</dt><dd>プロ・アマチュアを問わず、サッカー指導者の方が現場で抱えている課題について、解決に向けたアドバイスを行います。</dd></dl><div class="flow-detail-link"><a href="#contact">進路・プレー・指導について相談する</a></div></details>
+          <dl><dt>サッカーの進路相談</dt><dd>性別を問わず、主に8歳から22歳までの選手の進路についてアドバイスします。</dd><dt>プレー分析・指導</dt><dd>選手個人やチームのプレーを分析し、その内容をもとにアドバイスや指導を行います。</dd><dt>指導者へのアドバイス</dt><dd>プロ・アマチュアを問わず、サッカー指導者の方が現場で抱えている課題について、解決に向けたアドバイスを行います。</dd></dl><div class="flow-detail-link"><a href="#contact">進路・プレー・指導について相談する</a></div>
         </div>
       </article>
       <article class="svc svc-entry rv" id="apps">
@@ -749,7 +789,7 @@ a{color:inherit}
         <h3>試合・大会運営アプリ</h3>
         <div class="svc-info">
           <p>スマホでの公式記録作成や、試合結果からの対戦表・順位表づくりに。</p>
-          <details class="content-disclosure"><summary class="disclosure-control"><span>アプリの機能を見る</span><span class="disclosure-chevron" aria-hidden="true"></span></summary><dl><dt>サッカー公式記録作成アプリ</dt><dd>公式記録をスマートフォンで入力してPDFで出力できます。得点者、警告・退場の対象選手、チーム順位は自動で集計します。</dd><dt>大会トーナメント表・リーグ戦表作成アプリ</dt><dd>試合結果からトーナメント表やリーグ戦表を自動作成します。作成した表はPDFで出力でき、Webでの公開にも対応しています。</dd></dl><div class="flow-detail-link"><a href="#contact" data-contact-topic="アプリについて">アプリについて問い合わせる</a></div></details>
+          <dl><dt>サッカー公式記録作成アプリ</dt><dd>公式記録をスマートフォンで入力してPDFで出力できます。得点者、警告・退場の対象選手、チーム順位は自動で集計します。</dd><dt>大会トーナメント表・リーグ戦表作成アプリ</dt><dd>試合結果からトーナメント表やリーグ戦表を自動作成します。作成した表はPDFで出力でき、Webでの公開にも対応しています。</dd></dl><div class="flow-detail-link"><a href="#contact" data-contact-topic="アプリについて">アプリについて問い合わせる</a></div>
         </div>
       </article>
     </div>
@@ -767,13 +807,20 @@ a{color:inherit}
     <div class="rep-profile rv">
       <h3 class="rep-name">天野 泰男</h3>
         <p class="flow-role">育成年代を指導し、女子サッカーリーグの監督を経験。</p>
-        <details class="flow-profile content-disclosure">
-          <summary class="disclosure-control"><span>経歴・指導理念を見る</span><span class="disclosure-chevron" aria-hidden="true"></span></summary>
-          <p>大阪体育大学卒業後、神戸FCで主に小・中学生年代を指導し、神戸市少年選抜の監督を務めました。その後、日本女子サッカーリーグの田崎ペルーレでコーチ、監督を歴任。フレスカではイタリアの育成方法を研究し、チームの指導に取り入れました。ヴィッセル神戸を経て、2007年に大阪桐蔭高等学校に着任しました。</p>
+        <div class="flow-profile">
+          <h4>経歴</h4>
+          <ol class="career">
+            <li><b>大阪体育大学</b><span>卒業</span></li>
+            <li><b>神戸FC</b><span>主に小・中学生年代を指導。神戸市少年選抜の監督を務める</span></li>
+            <li><b>田崎ペルーレ</b><span>日本女子サッカーリーグでコーチ、監督を歴任</span></li>
+            <li><b>フレスカ</b><span>イタリアの育成方法を研究し、チームの指導に取り入れる</span></li>
+            <li><b>ヴィッセル神戸</b></li>
+            <li><b>大阪桐蔭高等学校</b><span>2007年に着任</span></li>
+          </ol>
         <h4>指導で大切にしてきたこと</h4>
         <p>「自分で考え、自分で判断し、自分で行動する人間に育てる」ことを指導理念としています。</p>
       <p class="organization-name">Cerchio（チェルキオ）は、イタリア語で「円」や「輪」を意味します。</p>
-        </details>
+        </div>
     </div>
   </div>
 </section>
@@ -824,7 +871,7 @@ a{color:inherit}
     <div class="ft-top">
       <div>
         <a href="#top" class="logo" aria-label="Cerchio ホーム">
-          <svg viewBox="0 0 40 40" aria-hidden="true" style="width:32px;height:32px"><circle cx="20" cy="20" r="17.5" fill="none" stroke="#fff" stroke-width="2.5"/><line x1="20" y1="2.5" x2="20" y2="37.5" stroke="#fff" stroke-width="1.6"/><circle cx="20" cy="20" r="4.2" fill="#1fd1a8"/></svg>
+          <svg viewBox="0 0 40 40" aria-hidden="true" style="width:32px;height:32px"><circle cx="20" cy="20" r="17.5" fill="none" stroke="#fff" stroke-width="2.5"/><line x1="20" y1="2.5" x2="20" y2="37.5" stroke="#fff" stroke-width="1.6"/><circle cx="20" cy="20" r="4.2" fill="#f2b84b"/></svg>
           <span><b style="color:#fff">CERCHIO</b><small>チェルキオ</small></span>
         </a>
         <p class="ft-copy">サッカーでつながる輪を、もっと大きく。</p>

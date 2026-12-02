@@ -14,7 +14,7 @@ body {
   --services-surface: #f1eeea;
   --service-icon-color: #a43d30;
   --emblem-surface: #faebe5;
-  --contact-surface: #f6e2db;
+  --contact-surface: #f1eeea;
   --event-surface: #fffaf7;
   --event-ink: #242326;
   --event-muted: #505459;
@@ -372,3 +372,48 @@ body {
   clip-path: inset(0 -100vmax);
 }
 :is(.design-goal, .design-teal) #about .about-copy { margin-inline: auto; }
+
+/* ---------- Event cards: Cerchio's role and numbers on every card ---------- */
+#events .event-role {
+  margin-top: .7rem;
+  padding: .55rem .75rem;
+  border-left: 3px solid var(--bar-accent, var(--event-accent));
+  background: rgba(255,255,255,.07);
+  font-size: .88rem;
+  line-height: 1.6;
+}
+#events .event-role b { display: block; font-size: .78rem; letter-spacing: .04em; opacity: .85; }
+#events :is(.event, .fx):not(.lead-event) .event-stats {
+  margin-top: .85rem;
+  color: inherit;
+  font-size: .82rem;
+  gap: .25rem 1.25rem;
+}
+#events :is(.event, .fx):not(.lead-event) .event-stats strong {
+  font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+  color: var(--bar-accent, var(--event-accent));
+}
+
+/* ---------- Service cards: details shown, link at the bottom ---------- */
+#services :is(.service-copy, .svc-info) > p + p { margin-top: .65rem; }
+#services :is(.service-copy, .svc-info) dl {
+  margin: .9rem 0 0;
+  padding-top: .35rem;
+  border-top: 1px solid var(--line, #d9dbd8);
+}
+#services :is(.service-copy, .svc-info) dt { margin-top: .65rem; font-weight: 750; color: var(--ink); }
+#services :is(.service-copy, .svc-info) dd { margin: .15rem 0 0; color: var(--muted); font-size: .94rem; line-height: 1.7; }
+#services .flow-detail-link { margin-top: .9rem; }
+
+/* ---------- Profile: career shown as a short timeline ---------- */
+.flow-profile h4 { margin-top: 1.4rem; }
+.career { list-style: none; margin: .7rem 0 0; padding: 0; border-left: 2px solid var(--line, #d9dbd8); }
+.career li { position: relative; padding: 0 0 .85rem 1.15rem; line-height: 1.6; }
+.career li::before {
+  content: ""; position: absolute; left: -6px; top: .5em;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--bar-accent, var(--event-accent)); border: 2px solid #fff;
+}
+.career li:last-child { padding-bottom: 0; }
+.career b { display: block; color: var(--ink); }
+.career span { display: block; color: var(--muted); font-size: .94rem; }
