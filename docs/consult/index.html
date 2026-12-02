@@ -53,22 +53,23 @@ img{display:block;max-width:100%;height:auto}
 .hd-cta .call{position:absolute;right:0;top:-14px;line-height:1;font-size:11px;font-weight:700;color:var(--green);white-space:nowrap}
 
 /* ---------- Hero ---------- */
-.hero{background:var(--gray);padding:44px 0 52px}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr) 330px;gap:28px;align-items:center}
-.badge{display:inline-block;border-bottom:3px solid var(--dot);font-weight:900;font-size:18px;padding-bottom:2px}
-.badge b{font-family:var(--en);font-size:26px;color:var(--green);margin:0 2px}
-.hero h1{margin-top:16px;font-size:clamp(28px,2.9vw,40px);font-weight:900;line-height:1.4;word-break:keep-all}
+.hero{position:relative;isolation:isolate;color:#fff;padding:64px 0 72px;background:var(--navy)}
+.hero-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:40% 60%}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(17,26,46,.9) 0%,rgba(17,26,46,.72) 45%,rgba(17,26,46,.35) 100%)}
+.hero-credit{position:absolute;right:12px;bottom:10px;font-size:11px;color:#fff;background:rgba(17,26,46,.6);padding:1px 8px;border-radius:999px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:center}
+.badge{display:inline-block;border-bottom:3px solid var(--dot);color:#fff;font-weight:900;font-size:18px;padding-bottom:2px}
+.badge b{font-family:var(--en);font-size:26px;color:#7ee2b8;margin:0 2px}
+.hero h1{margin-top:16px;font-size:clamp(30px,3.6vw,48px);font-weight:900;line-height:1.4;word-break:keep-all}
 .hero h1 span{display:block}
-.brand{margin-top:6px;font-family:var(--en);font-weight:800;font-size:clamp(40px,4.6vw,64px);line-height:1;letter-spacing:-.01em}
-.hero-sub{margin-top:18px;font-size:14px;color:var(--muted);line-height:1.9}
-.hero-sub u{text-decoration-color:var(--dot);text-decoration-thickness:2px;text-underline-offset:4px;color:var(--text);font-weight:700}
-.hero-btns{margin-top:24px;display:grid;gap:12px}
-.hero-visual{position:relative;aspect-ratio:1;width:100%;max-width:420px;justify-self:center}
-.hv-ring{position:absolute;inset:0;border-radius:50%;border:2px solid var(--navy)}
-.hv-photo{position:absolute;inset:14px;border-radius:50%;overflow:hidden}
-.hv-photo img{width:100%;height:100%;object-fit:cover;object-position:30% 55%}
-.hv-dot{position:absolute;right:8%;top:5%;width:12%;aspect-ratio:1;border-radius:50%;background:var(--dot);box-shadow:0 0 0 7px var(--gray)}
-.hv-credit{position:absolute;left:18%;top:16%;font-size:11px;color:#fff;background:rgba(17,26,46,.7);padding:1px 8px;border-radius:999px}
+.hero-sub{margin-top:18px;max-width:34em;font-size:15px;color:rgba(255,255,255,.85);line-height:1.9}
+.hero-sub u{text-decoration-color:var(--dot);text-decoration-thickness:2px;text-underline-offset:4px;color:#fff;font-weight:700}
+.hero-btns{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+.hero-btns .btn{max-width:280px}
+.hero .btn-fill{background:var(--dot);border-color:var(--dot)}
+.hero .btn-fill:hover{background:#fff;border-color:#fff;color:var(--navy)}
+.hero .btn-line{background:transparent;color:#fff;border-color:#fff}
+.hero .btn-line:hover{background:#fff;color:var(--navy)}
 .qform{background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(17,26,46,.12);overflow:hidden}
 .qform h2{background:var(--navy);color:#fff;font-size:15px;text-align:center;padding:12px 10px}
 .qform h2 b{color:#7ee2b8}
@@ -205,8 +206,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
 
 /* ---------- Responsive ---------- */
 @media (max-width:1100px){
-  .hero-grid{grid-template-columns:minmax(0,1fr) 330px}
-  .hero-visual{display:none}
   .gnav{display:none}
 }
 @media (max-width:860px){
@@ -224,9 +223,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
   .logo img{width:122px}
   .hd-cta{margin-left:auto}
   .hd-cta .btn-line,.hd-cta .call{display:none}
-  .hero{padding:30px 0 40px}
-  .hero h1{font-size:clamp(24px,7vw,30px)}
-  .brand{font-size:40px}
+  .hero{padding:40px 0 32px}
+  .hero::after{background:linear-gradient(180deg,rgba(17,26,46,.55) 0%,rgba(17,26,46,.85) 60%,rgba(17,26,46,.95) 100%)}
+  .hero-btns .btn{max-width:none}
+  .hero-credit{top:10px;bottom:auto}
+  .hero h1{font-size:clamp(28px,8vw,36px)}
   .btn{max-width:none}
   .slash{font-size:16px}
   .slash b{font-size:28px}
@@ -268,22 +269,17 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
 
 <!-- ===== Hero with quick form ===== -->
 <section class="hero" aria-labelledby="hero-title">
+  <img class="hero-bg" src="../assets/football-ground.webp" alt="" width="1100" height="733" fetchpriority="high">
+  <span class="hero-credit">イメージ写真</span>
   <div class="wide-wrap hero-grid">
     <div>
       <p class="badge">最大規模の交流試合は<b>約60</b>チーム</p>
       <h1 id="hero-title"><span>大会をつくり、</span><span>チームと選手を支える。</span></h1>
-      <p class="brand">Cerchio</p>
-      <p class="hero-sub"><u>サッカー大会・リーグの運営</u>、海外チーム・選手の受け入れ、選手・指導者の支援、試合運営アプリ。ピッチの外から、関西のサッカーを支えています。</p>
+            <p class="hero-sub"><u>サッカー大会・リーグの運営</u>、海外チーム・選手の受け入れ、選手・指導者の支援、試合運営アプリ。ピッチの外から、関西のサッカーを支えています。</p>
       <div class="hero-btns">
         <a class="btn btn-fill" href="#contact">相談する</a>
         <a class="btn btn-line" href="#events">大会・リーグ実績を見る</a>
       </div>
-    </div>
-    <div class="hero-visual">
-      <div class="hv-ring" aria-hidden="true"></div>
-      <div class="hv-photo"><img src="../assets/football-ground.webp" alt="" width="1100" height="733" fetchpriority="high"></div>
-      <span class="hv-dot" aria-hidden="true"></span>
-      <span class="hv-credit">イメージ写真</span>
     </div>
     <div class="qform">
       <h2>かんたん<b>相談</b>フォーム</h2>
