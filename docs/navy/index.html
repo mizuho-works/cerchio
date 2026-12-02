@@ -150,6 +150,10 @@ mark{background:linear-gradient(transparent 58%,rgba(20,168,116,.32) 58%);color:
 /* ---------- Service cards ---------- */
 .svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
 .svc{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 28px 28px;scroll-margin-top:96px}
+.svc{overflow:hidden}
+.svc-photo{position:relative;margin:-26px -28px 20px;aspect-ratio:16/9;overflow:hidden}
+.svc-photo img{width:100%;height:100%;object-fit:cover}
+.svc-photo small{position:absolute;right:10px;bottom:10px;font-size:11px;color:#fff;background:rgba(17,26,46,.65);padding:1px 8px;border-radius:999px}
 .svc-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .svc h3{font-size:20px;color:var(--navy)}
 .icon{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--mint)}
@@ -254,6 +258,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
   .ev-top{height:120px}
   .ev-top.photo{height:170px}
   .svc{padding:22px 20px}
+  .svc-photo{margin:-22px -20px 16px}
   .icon{width:52px;height:52px}
   .stat .v b{font-size:24px}
   .float{right:12px;bottom:12px;padding:12px 18px;font-size:14px}
@@ -423,17 +428,20 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
     </div>
     <div class="svc-grid">
       <article class="svc" id="service-events">
+        <figure class="svc-photo"><img src="../assets/photos/service-events.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"><small>イメージ写真</small></figure>
         <div class="svc-top"><h3>大会の企画・運営</h3><span class="icon" aria-hidden="true"><i data-i="calendar-check"></i></span></div>
         <p>新しい大会の企画から、既存の公式戦・招待大会の運営まで。</p>
         <a class="link" href="#contact" data-topic="大会・リーグ運営">大会運営について相談する</a>
       </article>
       <article class="svc" id="service-exchange">
+        <figure class="svc-photo"><img src="../assets/photos/service-exchange.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"><small>イメージ写真</small></figure>
         <div class="svc-top"><h3>海外チーム・選手の受け入れ</h3><span class="icon" aria-hidden="true"><i data-i="globe"></i></span></div>
         <p>来日チームの対戦相手を調整し、海外選手には日本のチームでの練習参加をサポートします。</p>
         <p>チーム・選手ともに、性別や年代を問わずご相談いただけます。</p>
         <a class="link" href="#contact" data-topic="海外チーム・選手の受け入れ">受け入れについて相談する</a>
       </article>
       <article class="svc" id="service-support">
+        <figure class="svc-photo"><img src="../assets/photos/service-support.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"><small>イメージ写真</small></figure>
         <div class="svc-top"><h3>選手・指導者のサポート</h3><span class="icon" aria-hidden="true"><i data-i="users"></i></span></div>
         <p>進路相談、個人やチームのプレー分析、指導者へのアドバイス。</p>
         <dl>
@@ -444,6 +452,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
         <a class="link" href="#contact" data-topic="進路・プレー・指導の相談">進路・プレー・指導について相談する</a>
       </article>
       <article class="svc" id="service-apps">
+        <figure class="svc-photo"><img src="../assets/photos/service-apps.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"><small>イメージ写真</small></figure>
         <div class="svc-top"><h3>試合・大会運営アプリ</h3><span class="icon" aria-hidden="true"><i data-i="smartphone"></i></span></div>
         <p>スマホでの公式記録作成や、試合結果からの対戦表・順位表づくりに。</p>
         <dl>
