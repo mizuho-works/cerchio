@@ -248,8 +248,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
   .hero h1{font-size:clamp(25px,7.4vw,34px)}
   .hero-cta{grid-template-columns:1fr}
   .cta-box{min-height:64px}
-  .chips{gap:8px}
-  .chips a{font-size:13px;padding:8px 12px;line-height:1.4}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips a{flex:0 0 auto;font-size:13px;padding:6px 14px;min-height:40px;white-space:nowrap}
+  .number .big{font-size:22px}
+  .number .big b{font-size:1.6em}
   .fgrid{grid-template-columns:1fr}
   .ev-top{height:120px}
   .ev-top.photo{height:170px}
