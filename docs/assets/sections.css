@@ -651,3 +651,7 @@ body #services .service-copy a.text-link:hover { background: rgba(17, 26, 46, .0
   #about .pnum { width: 3.9rem; height: 3.9rem; }
   #about .pnum b { font-size: 1.3rem; }
 }
+
+#about .pts-ttl { margin: 1.75rem 0 0; font-size: 1rem; color: #111a2e; }
+#about .pts-ttl + .points { margin-top: .6rem; }
+#about .pnum small { font-size: .7rem; letter-spacing: .05em; }
