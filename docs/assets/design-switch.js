@@ -83,8 +83,11 @@
     updateTopLink();
     topLink.addEventListener("click", event => {
       event.preventDefault();
-      location.hash = "top";
-      window.scrollTo({ top: 0 });
+      const current = new URL(location.href);
+      current.hash = "";
+      history.replaceState(history.state, "", current);
+      reportHash();
+      window.scrollTo({ top: 0, behavior: "instant" });
       document.querySelector("#top a").focus({ preventScroll: true });
     });
   }
