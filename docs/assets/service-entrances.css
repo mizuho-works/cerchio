@@ -1,75 +1,89 @@
 .service-entrances {
   --entrance-accent: #0b7552;
   --entrance-bg: #f4f8f6;
-  padding-block: clamp(1.1rem, 2.5vw, 1.75rem);
+  padding-block: clamp(1.6rem, 3.8vw, 3rem);
   background: var(--entrance-bg);
   color: var(--ink, var(--text));
 }
-.design-goal .service-entrances { --entrance-accent: #a43d30; --entrance-bg: #faf9f5; }
+.design-goal .service-entrances { --entrance-accent: #a43d30; --entrance-bg: #faf5ef; }
 .design-teal .service-entrances { --entrance-accent: #08736e; --entrance-bg: #eaf6f8; }
 
-.service-entrances h2 { margin: 0 0 .75rem; font-size: 1.05rem; line-height: 1.4; }
+.service-entrances h2 { margin: 0 0 1rem; font-size: clamp(1.15rem, 2.4vw, 1.65rem); line-height: 1.4; }
 .service-entrances h2 b { color: var(--entrance-accent); }
 
 .service-entrances ul {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: .65rem;
+  gap: clamp(.55rem, 1.6vw, 1.15rem);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .service-entrances a {
+  position: relative;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: .5rem;
+  grid-template-rows: auto 1fr;
+  justify-items: center;
   align-items: center;
+  gap: .35rem;
   height: 100%;
-  min-height: 3.25rem;
-  padding: .55rem .7rem;
+  padding: clamp(.7rem, 1.8vw, 1.25rem) .55rem clamp(1.2rem, 2.4vw, 1.65rem);
   border: 1px solid var(--line);
-  border-radius: .5rem;
+  border-radius: clamp(.8rem, 1.6vw, 1.15rem);
   background: #fff;
   color: inherit;
-  font-size: .92rem;
-  font-weight: 750;
-  line-height: 1.4;
+  font-size: clamp(.84rem, 1.45vw, 1.1rem);
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
   text-decoration: none;
+  box-shadow: 0 2px 6px rgba(17, 26, 46, .045);
 }
 
-.service-entrances a::after {
+.service-entrances .entrance-label {
+  display: grid;
+  place-items: center;
+  min-height: 2.7em;
+  text-wrap: balance;
+}
+
+.service-entrances img {
+  width: min(77%, 10.25rem);
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+.service-entrances .entrance-arrow {
+  position: absolute;
+  inset: auto .55rem .55rem auto;
+  display: grid;
+  place-items: center;
+  width: clamp(1.2rem, 2.5vw, 1.65rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--entrance-accent);
+  color: #fff;
+}
+
+.service-entrances .entrance-arrow::after {
   content: "";
-  width: .38rem;
-  height: .38rem;
-  border: solid var(--entrance-accent);
+  width: .34rem;
+  height: .34rem;
+  border: solid currentColor;
   border-width: 1.5px 1.5px 0 0;
-  transform: rotate(45deg);
+  transform: translateX(-1px) rotate(45deg);
 }
 
 .service-entrances a:hover {
   border-color: var(--entrance-accent);
-  text-decoration: underline;
-  text-underline-offset: .2em;
+  box-shadow: 0 4px 14px rgba(17, 26, 46, .1);
 }
-
-.service-entrances .service-icon {
-  width: 1.25rem;
-  height: 1.25rem;
-  background: var(--entrance-accent);
-  -webkit-mask: var(--entrance-icon) center / contain no-repeat;
-  mask: var(--entrance-icon) center / contain no-repeat;
-}
-.service-entrances .service-icon[data-icon="0"] { --entrance-icon: url("icons/calendar-check.svg"); }
-.service-entrances .service-icon[data-icon="1"] { --entrance-icon: url("icons/globe.svg"); }
-.service-entrances .service-icon[data-icon="2"] { --entrance-icon: url("icons/users.svg"); }
-.service-entrances .service-icon[data-icon="3"] { --entrance-icon: url("icons/smartphone.svg"); }
 
 @media (max-width: 900px) {
-  .service-entrances ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
+  .service-entrances ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 420px) {
-  .service-entrances a { gap: .35rem; padding-inline: .5rem; font-size: .84rem; }
-  .service-entrances .service-icon { width: 1rem; height: 1rem; }
+  .service-entrances a { padding-inline: .4rem; }
 }
