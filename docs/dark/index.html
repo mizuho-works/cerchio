@@ -7,7 +7,7 @@
 <meta name="description" content="Cerchio（チェルキオ）は、女子ユースサッカーの大会を中心に、大会の企画・運営、海外チーム・選手の受け入れ、進路相談やプレー分析、大会運営アプリの開発まで、サッカーに関わる人たちを支えています。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#0a0f0d;
@@ -27,7 +27,7 @@
   --line-d:rgba(10,15,13,.12);
   --max:1200px;
   --ja:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
-  --en:"Barlow Condensed","Noto Sans JP",sans-serif;
+  --en:"Outfit","Noto Sans JP",sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:68px}
@@ -551,45 +551,96 @@ a{color:inherit}
 }
 </style>
 <style>
-/* ===== Bright theme: light base, deep green + warm yellow ===== */
+/* ===== Logo tone: white base, navy ink, one green accent ===== */
+:root{
+  --ink:#111a2e; --text:#111a2e; --navy:#111a2e; --navy-2:#1c2742;
+  --accent:#111a2e; --accent-ink:#ffffff;
+  --green:#0e8a5f; --dot:#14a874; --green-soft:#e7f6ef;
+  --paper:#f5f7fa; --muted:#596277; --muted-d:#596277;
+  --line:rgba(17,26,46,.12); --line-d:rgba(17,26,46,.12);
+  --ink-2:#ffffff; --ink-3:#f5f7fa;
+}
+.design-original{--event-accent:#0e8a5f;--event-surface:#fff;--services-surface:#f5f7fa;--emblem-surface:#e7f6ef;--contact-surface:#eef2f7;--service-icon-color:#0e8a5f}
+body{background:#fff}
 .hd{background:rgba(255,255,255,.96);color:var(--ink);border-bottom-color:var(--line)}
-.logo{color:var(--green)}
-.logo small{color:var(--muted)}
+.logo-img{display:block;width:150px;height:auto}
+.ft .logo-img{width:140px}
 .nav a{color:var(--ink)}
-.nav a:hover{color:var(--accent)}
-.nav .cta a{color:#fff}
+.nav a:hover{color:var(--green)}
+.nav .cta a{background:var(--navy);color:#fff;border-radius:999px}
 .nav .cta a:hover{background:var(--green);color:#fff}
 .burger span{background:var(--ink)}
 @media (max-width:960px){.nav{background:#fff}}
-.hero{background:linear-gradient(160deg,#f7fbf8 0%,#e6f1ea 100%);color:var(--ink);clip-path:none}
-.hero-bg .glow{background:radial-gradient(circle,rgba(242,184,75,.18),rgba(15,122,79,.08) 45%,transparent 70%)}
-.hero-word{-webkit-text-stroke:1px rgba(15,81,50,.08)}
-.hero-sub strong{color:var(--ink)}
+.btn{border-radius:999px;font-family:var(--ja)}
+.btn-acc{background:var(--navy);color:#fff}
 .btn-acc:hover{background:var(--green);color:#fff}
-.btn-line{border-color:rgba(19,32,26,.35);color:var(--ink)}
-.btn-line:hover{background:var(--ink);color:#fff}
-.ticker{background:var(--green);color:#fff;transform:none;margin-top:0}
-.ticker span::after{border-color:#f2b84b}
-.sec-no{color:#d3e7da;-webkit-text-stroke:0}
+.btn-line{border:1.5px solid var(--navy);color:var(--navy)}
+.btn-line:hover{background:var(--navy);color:#fff}
+.btn-ink{background:var(--navy);color:#fff}
+.btn-ink:hover{background:var(--green)}
+.ticker{background:var(--navy);color:#fff;transform:none;margin-top:0}
+.ticker span{font-weight:600;letter-spacing:.14em;font-size:18px}
+.ticker span::after{border:0;background:var(--dot);width:9px;height:9px}
+.sec-no{color:#e6eaf1;-webkit-text-stroke:0;font-weight:700}
+.sec-label{color:var(--green);letter-spacing:.24em;font-weight:600}
 .dark{background:#fff;color:var(--ink)}
-.dark .sec-no{color:#d3e7da;-webkit-text-stroke:0}
-.months div{color:var(--muted)}
-.bar.lg{background:rgba(15,122,79,.1)}
-.bar.gd{background:#f2b84b}
-.bar.wh{background:#fff;border:1px solid var(--line)}
+.dark .sec-no{color:#e6eaf1;-webkit-text-stroke:0}
+.dark .sec-label{color:var(--green)}
+.season-label{color:var(--green)}
+.months div{color:var(--muted);font-weight:600}
+.bar.lg{background:rgba(14,138,95,.1);color:var(--green);border-left-color:var(--green)}
+.bar.pt{background:var(--navy);color:#fff}
+.bar.gd{background:var(--dot);color:#fff}
+.bar.wh{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .pt-lbl{color:var(--ink)}
-.design-original #events .fx{background:#f3f7f4}
+.design-original #events .fx{background:var(--paper)}
 .design-original #events .fx.lead-event{background:#fff;box-shadow:0 0 0 1px var(--line)}
-.fx-date .m{color:var(--ink)}
+.fx-date .m{color:var(--ink);font-weight:700}
 .design-original #events .fx-body > p{color:var(--muted)}
 .design-original #events .event-role{background:#fff;color:var(--ink)}
-.ft{background:#123b2a}
-.ft .logo{color:#fff}
-.ft .logo small{color:rgba(255,255,255,.6)}
+.chip.acc{border-color:var(--green);color:var(--green)}
+.ft{background:var(--navy)}
+.ft a:hover{color:var(--dot)}
+.ft-word{-webkit-text-stroke:1px rgba(255,255,255,.1);font-weight:800}
 .ft-bottom{border-top-color:rgba(255,255,255,.15)}
-.logo-img{display:block;width:150px;height:auto}
-.ft .logo-img{width:140px}
-@media (max-width:720px){.logo-img{width:128px}}
+
+/* ===== Hero ===== */
+.hx{position:relative;overflow:hidden;background:#fff;padding:calc(68px + clamp(40px,7vw,96px)) 0 clamp(56px,8vw,110px)}
+.hx::before{content:"";position:absolute;right:-12vw;top:-8vw;width:62vw;height:62vw;max-width:880px;max-height:880px;border-radius:50%;background:var(--paper)}
+.hx-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hx-kicker{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--green);letter-spacing:.04em}
+.hx-kicker::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--dot)}
+.hx h1{margin-top:20px;font-weight:900;font-size:clamp(34px,4.6vw,62px);line-height:1.3;letter-spacing:.01em;color:var(--ink)}
+.hx h1 span{display:block}
+.hx h1 em{font-style:normal;position:relative;white-space:nowrap}
+.hx h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.16em;background:var(--dot);opacity:.35;z-index:-1;border-radius:4px}
+.hx-sub{margin-top:22px;max-width:30em;color:var(--muted);font-size:16px;line-height:1.95}
+.hx .hero-cta{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
+.hx-visual{position:relative;justify-self:center;width:min(100%,520px);aspect-ratio:1}
+.hx-ring{position:absolute;inset:0;border-radius:50%;border:2px solid var(--navy)}
+.hx-photo{position:absolute;inset:18px;border-radius:50%;overflow:hidden;background:var(--paper)}
+.hx-photo img{width:100%;height:100%;object-fit:cover;object-position:30% 55%}
+.hx-dot{position:absolute;right:9%;top:6%;width:13%;aspect-ratio:1;border-radius:50%;background:var(--dot);box-shadow:0 0 0 8px #fff}
+.hx-card{position:absolute;left:-4%;bottom:6%;background:#fff;border-radius:16px;padding:16px 20px;box-shadow:0 14px 40px rgba(17,26,46,.14);max-width:74%}
+.hx-card .when{font-size:12px;font-weight:700;color:var(--green)}
+.hx-card .name{font-size:14px;font-weight:700;line-height:1.5;color:var(--ink);margin-top:2px}
+.hx-card .nums{display:flex;gap:16px;margin-top:6px;font-size:12px;font-weight:700;color:var(--muted)}
+.hx-card .nums b{font-family:var(--en);font-size:24px;color:var(--ink);margin-right:3px}
+.hx-credit{position:absolute;right:14%;bottom:12%;font-size:11px;color:#fff;background:rgba(17,26,46,.7);padding:1px 8px;border-radius:999px}
+@media (max-width:860px){
+  .hx-grid{grid-template-columns:1fr}
+  .hx-visual{width:min(86%,420px);order:-1;margin-bottom:8px}
+  .hx::before{width:120vw;height:120vw;right:-40vw;top:-30vw}
+}
+@media (max-width:720px){
+  .logo-img{width:128px}
+  .hx{padding-top:calc(68px + 28px)}
+  .hx h1{font-size:clamp(28px,8vw,38px)}
+  .hx-sub{font-size:15px}
+  .hx .btn{padding:14px 22px}
+  .hx-card{padding:12px 14px;left:-2%}
+  .hx-card .nums b{font-size:20px}
+}
 </style>
   <link rel="stylesheet" href="../assets/sections.css?v=20261202c">
 </head>
@@ -617,35 +668,29 @@ a{color:inherit}
 <main id="top">
 
 <!-- ================= HERO ================= -->
-<section class="hero">
-  <div class="hero-bg">
-    <div class="glow"></div>
-    <svg class="hero-pitch" viewBox="0 0 1000 1000" aria-hidden="true">
-      <g fill="none" stroke="rgba(15,81,50,.14)" stroke-width="1.5">
-        <circle cx="500" cy="500" r="480"/>
-        <circle cx="500" cy="500" r="360"/>
-        <line x1="500" y1="0" x2="500" y2="1000"/>
-      </g>
-      <circle cx="500" cy="500" r="220" fill="none" stroke="#0f7a4f" stroke-width="2.5" stroke-dasharray="2 12" stroke-linecap="round"/>
-      <circle cx="500" cy="500" r="220" fill="none" stroke="rgba(15,122,79,.4)" stroke-width="1.5"/>
-      <circle cx="500" cy="500" r="7" fill="#0f7a4f"/>
-      <circle cx="500" cy="140" r="6" fill="#c9a24a"/>
-      <circle cx="812" cy="680" r="6" fill="#f2b84b"/>
-      <circle cx="188" cy="680" r="6" fill="rgba(15,81,50,.3)"/>
-      <circle cx="720" cy="500" r="5" fill="#0f7a4f"/>
-    </svg>
-    <div class="hero-word" aria-hidden="true">CERCHIO</div>
-  </div>
-  <div class="wrap">
-    <p class="kicker">サッカーでつながる輪を、もっと大きく。</p>
-    <h1><span>大会をつくり、</span><span>チームと選手を支える。</span></h1>
-    <p class="hero-sub">サッカー大会・リーグの運営、海外チーム・選手の受け入れ、選手・指導者の支援、試合運営アプリ。</p>
-    <div class="hero-cta">
-      <a href="#contact" class="btn btn-acc">相談する<span class="arw"></span></a>
-      <a href="#events" class="btn btn-line">関わってきた大会を見る<span class="arw"></span></a>
+<section class="hx" aria-labelledby="hero-title">
+  <div class="wrap hx-grid">
+    <div class="hx-copy">
+      <p class="hx-kicker">サッカーでつながる輪を、もっと大きく。</p>
+      <h1 id="hero-title"><span>大会をつくり、</span><span><em>チームと選手</em>を支える。</span></h1>
+      <p class="hx-sub">サッカー大会・リーグの運営、海外チーム・選手の受け入れ、選手・指導者の支援、試合運営アプリ。</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-acc">相談する<span class="arw"></span></a>
+        <a href="#events" class="btn btn-line">関わってきた大会を見る<span class="arw"></span></a>
+      </div>
+    </div>
+    <div class="hx-visual">
+      <div class="hx-ring" aria-hidden="true"></div>
+      <div class="hx-photo"><img src="../assets/football-ground.webp" alt="" width="1100" height="733" fetchpriority="high"></div>
+      <span class="hx-dot" aria-hidden="true"></span>
+      <span class="hx-credit">イメージ写真</span>
+      <div class="hx-card">
+        <p class="when">12月</p>
+        <p class="name">なでしこU-15／U-18／U-20交流試合 in 関西</p>
+        <p class="nums"><span><b>約60</b>チーム参加</span><span><b>260</b>試合</span></p>
+      </div>
     </div>
   </div>
-  <div class="scroll-hint">SCROLL</div>
 </section>
 
 <nav class="service-entrances" aria-label="依頼・相談できること">

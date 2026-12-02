@@ -9,7 +9,7 @@ Cerchio（チェルキオ）のホームページ制作用リポジトリです�
 | 案の一覧（入口） | https://mizuho-works.github.io/cerchio/ | `docs/index.html` |
 | ゴールネット | https://mizuho-works.github.io/cerchio/goal/ | `docs/goal/` |
 | 青空のピッチ | https://mizuho-works.github.io/cerchio/pitch/ | `docs/pitch/` |
-| グリーン（白ベース） | https://mizuho-works.github.io/cerchio/dark/ | `docs/dark/` |
+| ロゴトーン（白×ネイビー） | https://mizuho-works.github.io/cerchio/dark/ | `docs/dark/` |
 
 - `docs/assets/` … 3案で共通の画像・CSS
 - `site-copy.md` … 最初に作った原稿（現在のページの文章とは一部異なります）
