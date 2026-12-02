@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#eaf6f8">
   <meta name="description" content="Cerchio（チェルキオ）は、関西を中心にサッカー大会・リーグの企画運営、海外チーム・選手の受け入れ、選手・指導者へのサポート、サッカー運営アプリの開発・販売を行っています。">
   <title>Cerchio（チェルキオ）｜サッカー大会・リーグ運営、海外交流、選手・指導者サポート</title>
-  <link rel="stylesheet" href="style.css?v=service-rows">
+  <link rel="stylesheet" href="style.css?v=goal-hero">
   <link rel="preload" href="pitch-daylight.png" as="image">
   <script src="site.js" defer></script>
 <style>
@@ -20,8 +20,6 @@
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem 1.1rem; }
 .secondary-action { font-size: .95rem; font-weight: 750; text-underline-offset: .3em; }
 .service details > p { color: var(--muted); }
-.hero-copy { max-width: 32rem; color: var(--muted); margin-top: .75rem; font-size: clamp(.9rem, 1.8vw, 1.05rem); line-height: 1.65; }
-@media (max-width: 680px) { .hero-copy { font-size: .88rem; } }
   
 .flow-profile { margin-top: 1rem; }
 .flow-profile summary { cursor: pointer; font-weight: 700; padding-block: .65rem; }
@@ -75,8 +73,10 @@
   #events .event.featured-event h3, #events .featured-event .fx-body h3 { font-size: 1.08rem; }
   #events .event-list { margin-top: .15rem; }
 }
-.hero h1 { font-size: clamp(1.9rem, 3.65vw, 3.35rem); }
-@media (max-width: 680px) { .hero h1 { font-size: clamp(1.3rem, 5.65vw, 2.1rem); } }
+
+@media (min-width: 681px) {
+  .hero h1 { font-size: clamp(2.05rem, 3.6vw, 3.05rem); }
+}
 
 .service-entrances { --entrance-ink: #102838; --entrance-bg: #f5f9f9; --entrance-line: #c9dcdb; color: var(--entrance-ink); background: var(--entrance-bg); padding-block: 1.25rem; }
 .service-entrances ul { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); list-style: none; padding: 0; gap: .65rem; }
@@ -202,13 +202,9 @@
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-art" aria-hidden="true">
-        <div class="hero-sweep"></div>
-        <div class="hero-edge"></div>
-        <img class="hero-image" src="pitch-daylight.png" alt="" width="1536" height="1024" fetchpriority="high">
-      </div>
+      <img class="hero-image" src="pitch-daylight.png" alt="" width="1536" height="1024" fetchpriority="high">
       <div class="wrap hero-inner">
-        <p class="hero-label">チームと選手をつなぐ。</p>
+        <p class="hero-label">ピッチから、次の舞台へ。</p>
         <h1 id="hero-title"><span>大会をつくり、</span><span>チームと選手を支える。</span></h1>
         <p class="hero-copy">サッカー大会・リーグの運営、海外チーム・選手の受け入れ、選手・指導者の支援、試合運営アプリ。</p>
         <div class="actions"><a class="button primary" href="#contact">相談する</a><a class="secondary-action" href="#events">関わってきた大会を見る</a></div>
@@ -322,7 +318,7 @@
       </header>
       <div class="about-copy">
         <h3 class="rep-name">天野 泰男</h3>
-        <p class="flow-role">育成年代を指導し、女子サッカーリーグの監督を経験。</p>
+        <p class="flow-role">指導理念は「自分で考え、自分で判断し、自分で行動する人間に育てる」こと。</p>
         <div class="flow-profile">
           <h4 class="pts-ttl">指導者としての3つの経験</h4>
           <div class="points">
@@ -339,11 +335,6 @@
             <li><b>ヴィッセル神戸</b></li>
             <li><b>大阪桐蔭高等学校</b><span>2007年 着任</span></li>
           </ol>
-          <div class="philo">
-            <h4>指導で大切にしてきたこと</h4>
-            <p>指導理念は「自分で考え、自分で判断し、自分で行動する人間に育てる」こと。</p>
-          </div>
-          <p class="name-note">Cerchio（チェルキオ）は、イタリア語で「円」「輪」の意味。</p>
         </div>
       </div>
     </section>
