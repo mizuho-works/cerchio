@@ -107,8 +107,42 @@ mark{background:linear-gradient(transparent 58%,rgba(20,168,116,.32) 58%);color:
 }
 
 .concept .head { margin-bottom: clamp(1.5rem, 4vw, 2.7rem); }
-.concept h2 { font-size: clamp(1.55rem, 5vw, 2.9rem); line-height: 1.5; font-weight: 900; }
-.concept h2 mark { padding: .03em .17em .08em; border-radius: .25em; background: #def0d6; }
+.concept h2 {
+  margin: .28em 0 0;
+  font-size: clamp(2.05rem, 8.6vw, 5.1rem);
+  line-height: 1.35;
+  font-weight: 900;
+  letter-spacing: .025em;
+}
+.concept-title-lockup { position: relative; display: inline-block; white-space: nowrap; }
+.concept-title-ring { position: relative; isolation: isolate; }
+.concept-title-ring::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto -.38em -.02em -.32em;
+  height: .31em;
+  background: url("../assets/illustrations/about-ribbon-left.webp") center / 100% 100% no-repeat;
+  mix-blend-mode: multiply;
+}
+.concept-title-rays {
+  position: absolute;
+  inset: -.12em .2em auto auto;
+  width: .72em;
+  height: .5em;
+  pointer-events: none;
+}
+.concept-title-rays i {
+  position: absolute;
+  top: 0;
+  width: .045em;
+  height: .23em;
+  border-radius: 999px;
+  background: #9dcb63;
+}
+.concept-title-rays i:nth-child(1) { left: .15em; transform: rotate(5deg); }
+.concept-title-rays i:nth-child(2) { left: .39em; top: .07em; transform: rotate(30deg); }
+.concept-title-rays i:nth-child(3) { left: .59em; top: .25em; transform: rotate(66deg); }
 .concept .concept-label {
   display: flex;
   justify-content: center;
@@ -489,7 +523,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
   <div class="wrap">
     <div class="head">
       <p class="concept-label" aria-hidden="true">ABOUT</p>
-      <h2 id="concept-title">サッカーに関わる人を、<br><mark>「輪」</mark>でつなぐ。</h2>
+      <h2 id="concept-title"><span class="concept-title-lockup">「<span class="concept-title-ring">輪</span>で繋ぐ」<span class="concept-title-rays" aria-hidden="true"><i></i><i></i><i></i></span></span></h2>
       <p class="concept-lead">大会・リーグの運営から、チーム・選手の受け入れ、指導者のサポート、運営アプリまで。<br>ピッチの外から、サッカーのつながりを支えます。</p>
     </div>
     <div class="diagram">
