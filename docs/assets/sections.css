@@ -421,8 +421,7 @@ body {
 /* ---------- Service cards: icon and title on one line ---------- */
 body #services .service-grid > article.service {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: .85rem;
+  grid-template-columns: minmax(0, 1fr);
   row-gap: 0;
   align-items: center;
 }
@@ -444,3 +443,6 @@ body #services .svc-photo small {
   font-size: .7rem; line-height: 1.5; color: #fff;
   background: rgba(17,26,46,.65); padding: .05rem .5rem; border-radius: 999px;
 }
+
+/* goal: results without the photo */
+.design-goal #events .lead-event.featured-event { grid-template-columns: minmax(0, 1fr); }

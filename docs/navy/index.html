@@ -112,6 +112,8 @@ mark{background:linear-gradient(transparent 58%,rgba(20,168,116,.32) 58%);color:
 .node.n4{left:0;top:37.5%}
 
 /* ---------- Big number ---------- */
+.num-ttl{font-size:clamp(22px,2.6vw,28px)!important;margin-bottom:20px}
+.stat .ev small{display:block;margin-top:6px;font-size:11px;font-weight:500;color:var(--muted);line-height:1.6}
 .number .big{font-size:clamp(24px,3.4vw,40px);font-weight:900;line-height:1.5}
 .number .big b{font-family:var(--en);font-weight:800;font-size:1.7em;color:var(--green);margin:0 .08em}
 .number .note{margin-top:8px;font-size:12px;color:var(--muted)}
@@ -275,7 +277,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
     <a class="logo" href="#top"><img src="../assets/cerchio-logo.png?v=2" width="554" height="180" alt="Cerchio（チェルキオ）"></a>
     <nav class="gnav" aria-label="メインナビゲーション">
       <a href="#events">大会・リーグ実績</a>
-      <a href="#services">相談できること</a>
+      <a href="#services">サービス</a>
       <a href="#about">代表紹介</a>
     </nav>
     <div class="hd-cta">
@@ -303,7 +305,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
 </section>
 
 <!-- ===== Quick panel ===== -->
-<section class="quick" aria-label="注目の大会と相談できること">
+<section class="quick" aria-label="注目の大会とサービス">
   <div class="wrap quick-grid">
     <a class="feature" href="#events">
       <span class="tag">最大規模の大会</span>
@@ -311,7 +313,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
       <p class="nums"><span><b>約60</b>チーム参加</span><span><b>260</b>試合</span></p>
     </a>
     <div>
-      <h2 class="q-title">Cerchioで<b>相談できること</b></h2>
+      <h2 class="q-title">Cerchioの<b>サービス</b></h2>
       <div class="chips">
         <a href="#service-events">大会の企画・運営</a>
         <a href="#service-events">公式戦・招待大会の運営</a>
@@ -342,80 +344,26 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
       <a class="node n3" href="#service-apps">試合・大会<br>運営アプリ</a>
       <a class="node n4" href="#service-support">選手・<br>指導者の<br>サポート</a>
     </div>
-    <p class="more"><a class="link" href="#services">相談できることを詳しく見る</a></p>
+    <p class="more"><a class="link" href="#services">サービスを詳しく見る</a></p>
   </div>
 </section>
 
 <!-- ===== Big number ===== -->
-<section class="sec sec-paper number" aria-labelledby="number-title">
+<section class="sec sec-paper number" id="events" aria-labelledby="events-title">
   <div class="wrap">
     <div class="head" style="margin-bottom:0">
+      <h2 id="events-title" class="num-ttl">大会・リーグ実績</h2>
       <span class="bubble">最大規模の交流試合は</span>
-      <h2 id="number-title" class="big"><b>約60</b>チーム・<b>260</b>試合</h2>
+      <p class="big"><b>約60</b>チーム・<b>260</b>試合</p>
       <p class="note">※なでしこU-15／U-18／U-20交流試合 in 関西（直近の開催実績）</p>
     </div>
     <div class="stats">
       <div class="stat"><p class="ev">なでしこU-15／U-18／U-20<br>交流試合 in 関西</p><p class="v"><b>約60</b>チーム ・ <b>260</b>試合</p></div>
-      <div class="stat"><p class="ev">U-18女子サッカー<br>リーグ関西</p><p class="v"><b>約30</b>チーム ・ <b>150</b>試合</p></div>
+      <div class="stat"><p class="ev">U-18女子サッカー<br>リーグ関西<small>関西サッカー協会主催。Cerchioは参加申し込みの受付、組み合わせの作成、試合記録を担当</small></p><p class="v"><b>約30</b>チーム ・ <b>150</b>試合</p></div>
       <div class="stat"><p class="ev">能登復興支援 女子サッカー<br>（U-18）チャリティー大会</p><p class="v"><b>約6</b>チーム ・ <b>3</b>日間</p></div>
       <div class="stat"><p class="ev">大阪女子ユース<br>フェスティバル</p><p class="v"><b>約8</b>チーム ・ <b>3</b>日間</p></div>
     </div>
-  </div>
-</section>
-
-<!-- ===== Events ===== -->
-<section class="sec" id="events" aria-labelledby="events-title">
-  <div class="wrap">
-    <div class="head">
-      <h2 id="events-title">大会・リーグ実績</h2>
-      <p>女子ユースの交流試合・リーグ戦など、関わってきた大会をご紹介します。</p>
-    </div>
-    <div class="ev-grid">
-      <article class="ev-card">
-        <div class="ev-top photo">
-          <img src="../assets/football-ground.webp" alt="" width="1100" height="733" loading="lazy" decoding="async">
-          <span class="m">12<small>月</small></span>
-          <span class="credit">イメージ写真</span>
-        </div>
-        <div class="ev-body">
-          <h3>なでしこU-15／U-18／U-20交流試合 in 関西</h3>
-          <p>U-15・U-18・U-20のチームが集う交流試合です。</p>
-          <ul class="tags"><li><b>約60</b>チーム参加</li><li><b>260</b>試合</li><li>U-15・U-18・U-20</li></ul>
-        </div>
-      </article>
-      <article class="ev-card">
-        <div class="ev-top"><span class="m">4–12<small>月</small></span></div>
-        <div class="ev-body">
-          <h3>U-18女子サッカーリーグ関西</h3>
-          <p>一般社団法人関西サッカー協会が主催するU-18女子のリーグ戦です。</p>
-          <p class="role"><b>Cerchioの担当</b>参加申し込みの受付、組み合わせの作成、試合記録</p>
-          <ul class="tags"><li><b>約30</b>チーム参加</li><li><b>150</b>試合</li><li>リーグ戦</li></ul>
-        </div>
-      </article>
-      <article class="ev-card">
-        <div class="ev-top green"><span class="m">4<small>月</small></span></div>
-        <div class="ev-body">
-          <h3>能登復興支援女子サッカー（U-18）チャリティー大会</h3>
-          <p>能登の復興支援を目的とした、3日間のチャリティー大会です。</p>
-          <ul class="tags"><li><b>約6</b>チーム参加</li><li><b>3</b>日間</li><li>チャリティー</li></ul>
-        </div>
-      </article>
-      <article class="ev-card">
-        <div class="ev-top navy2"><span class="m">8<small>月</small></span></div>
-        <div class="ev-body">
-          <h3>大阪女子ユースフェスティバル</h3>
-          <p>女子ユースチームが参加する3日間の大会です。</p>
-          <ul class="tags"><li><b>約8</b>チーム参加</li><li><b>3</b>日間</li><li>フェスティバル</li></ul>
-        </div>
-      </article>
-    </div>
-    <div class="ev-more">
-      <div>
-        <h3>大会の企画・運営をご検討の方へ</h3>
-        <p>新しい大会の企画から、既存の公式戦・招待大会の運営まで、ご相談いただけます。</p>
-      </div>
-      <a class="btn btn-navy arrow" href="#contact" data-topic="大会・リーグ運営">大会運営について相談する</a>
-    </div>
+    <div class="more"><a class="btn btn-navy arrow" href="#contact" data-topic="大会・リーグ運営">大会運営について相談する</a></div>
   </div>
 </section>
 
@@ -423,26 +371,26 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
 <section class="sec sec-cream" id="services" aria-labelledby="services-title">
   <div class="wrap">
     <div class="head">
-      <h2 id="services-title">依頼・相談できること</h2>
+      <h2 id="services-title">サービス</h2>
       <p>大会の運営から、海外との交流、選手や指導者のサポート、運営アプリまで。</p>
     </div>
     <div class="svc-grid">
       <article class="svc" id="service-events">
         <figure class="svc-photo"><img src="../assets/photos/service-events.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"><small>イメージ写真</small></figure>
-        <div class="svc-top"><h3>大会の企画・運営</h3><span class="icon" aria-hidden="true"><i data-i="calendar-check"></i></span></div>
+        <div class="svc-top"><h3>大会の企画・運営</h3></div>
         <p>新しい大会の企画から、既存の公式戦・招待大会の運営まで。</p>
         <a class="link" href="#contact" data-topic="大会・リーグ運営">大会運営について相談する</a>
       </article>
       <article class="svc" id="service-exchange">
         <figure class="svc-photo"><img src="../assets/photos/service-exchange.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"><small>イメージ写真</small></figure>
-        <div class="svc-top"><h3>海外チーム・選手の受け入れ</h3><span class="icon" aria-hidden="true"><i data-i="globe"></i></span></div>
+        <div class="svc-top"><h3>海外チーム・選手の受け入れ</h3></div>
         <p>来日チームの対戦相手を調整し、海外選手には日本のチームでの練習参加をサポートします。</p>
         <p>チーム・選手ともに、性別や年代を問わずご相談いただけます。</p>
         <a class="link" href="#contact" data-topic="海外チーム・選手の受け入れ">受け入れについて相談する</a>
       </article>
       <article class="svc" id="service-support">
         <figure class="svc-photo"><img src="../assets/photos/service-support.webp?v=2" alt="" width="1200" height="675" loading="lazy" decoding="async"><small>イメージ写真</small></figure>
-        <div class="svc-top"><h3>選手・指導者のサポート</h3><span class="icon" aria-hidden="true"><i data-i="users"></i></span></div>
+        <div class="svc-top"><h3>選手・指導者のサポート</h3></div>
         <p>進路相談、個人やチームのプレー分析、指導者へのアドバイス。</p>
         <dl>
           <dt>サッカーの進路相談</dt><dd>性別を問わず、主に8歳から22歳までの選手の進路についてアドバイスします。</dd>
@@ -453,7 +401,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
       </article>
       <article class="svc" id="service-apps">
         <figure class="svc-photo"><img src="../assets/photos/service-apps.webp?v=2" alt="" width="1200" height="675" loading="lazy" decoding="async"><small>イメージ写真</small></figure>
-        <div class="svc-top"><h3>試合・大会運営アプリ</h3><span class="icon" aria-hidden="true"><i data-i="smartphone"></i></span></div>
+        <div class="svc-top"><h3>試合・大会運営アプリ</h3></div>
         <p>スマホでの公式記録作成や、試合結果からの対戦表・順位表づくりに。</p>
         <dl>
           <dt>サッカー公式記録作成アプリ</dt><dd>公式記録をスマートフォンで入力してPDFで出力できます。得点者、警告・退場の対象選手、チーム順位は自動で集計します。</dd>
@@ -533,7 +481,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
       </div>
       <nav aria-label="フッター">
         <a href="#events">大会・リーグ実績</a>
-        <a href="#services">相談できること</a>
+        <a href="#services">サービス</a>
         <a href="#about">代表紹介</a>
         <a href="#contact">お問い合わせ</a>
       </nav>

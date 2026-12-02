@@ -130,7 +130,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
 .media.alt{background:var(--green)}
 .media.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .media.photo small{position:absolute;right:10px;bottom:10px;font-size:11px;color:#fff;background:rgba(17,26,46,.65);padding:1px 8px;border-radius:999px}
-.feat-txt{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;margin-top:18px}
+.feat-txt{margin-top:18px}
 .cico{width:64px;height:64px;border-radius:50%;background:var(--gray);display:grid;place-items:center;color:var(--navy)}
 .cico svg{width:28px;height:28px}
 .feat-txt h3{font-size:19px}
@@ -236,7 +236,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
   .band-card{grid-template-columns:1fr;padding:28px 16px 18px;text-align:center}
   .band-card .ico{display:none}
   .band-card .btn{padding:10px 40px 10px 24px;font-size:14px}
-  .feat-txt{grid-template-columns:52px minmax(0,1fr)}
   .cico{width:52px;height:52px}
   .plans{grid-template-columns:1fr}
   .point{grid-template-columns:68px minmax(0,1fr);gap:16px;padding:24px 0}
@@ -255,7 +254,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
     <a class="logo" href="#top"><img src="../assets/cerchio-logo.png?v=2" width="554" height="180" alt="Cerchio（チェルキオ）"></a>
     <nav class="gnav" aria-label="メインナビゲーション">
       <a href="#about">Cerchioとは</a>
-      <a href="#services">相談できること</a>
+      <a href="#services">サービス</a>
       <a href="#events">大会・リーグ実績</a>
       <a href="#profile">代表紹介</a>
     </nav>
@@ -349,19 +348,19 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
 <!-- ===== Services ===== -->
 <section class="sec" id="services" aria-labelledby="services-title">
   <div class="wrap">
-    <h2 class="ttl" id="services-title">Cerchioに相談できること</h2>
+    <h2 class="ttl" id="services-title">サービス</h2>
     <div class="feat-grid">
       <div>
         <div class="media photo"><img src="../assets/photos/service-events.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"><small>イメージ写真</small></div>
-        <div class="feat-txt"><span class="cico" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"> <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /> </svg></span><div><h3>大会の企画・運営</h3><p>新しい大会の企画から、既存の公式戦・招待大会の運営まで。担当者の方の負担を軽くします。</p></div></div>
+        <div class="feat-txt"><div><h3>大会の企画・運営</h3><p>新しい大会の企画から、既存の公式戦・招待大会の運営まで。担当者の方の負担を軽くします。</p></div></div>
       </div>
       <div>
         <div class="media photo"><img src="../assets/photos/service-exchange.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"><small>イメージ写真</small></div>
-        <div class="feat-txt"><span class="cico" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"> <circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /> </svg></span><div><h3>海外チーム・選手の受け入れ</h3><p>来日チームの対戦相手を調整し、海外選手には日本のチームでの練習参加をサポートします。</p></div></div>
+        <div class="feat-txt"><div><h3>海外チーム・選手の受け入れ</h3><p>来日チームの対戦相手を調整し、海外選手には日本のチームでの練習参加をサポートします。</p></div></div>
       </div>
     </div>
 
-    <p class="sub-ttl">他にも相談できること</p>
+    <p class="sub-ttl">その他のサービス</p>
     <div class="icons">
       <a href="#d-career"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"> <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /> <polyline points="16 7 22 7 22 13" /> </svg>進路相談</a>
       <a href="#d-analysis"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"> <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /> </svg>プレー分析<br>・指導</a>
@@ -468,7 +467,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
       </div>
       <nav aria-label="フッター">
         <a href="#about">Cerchioとは</a>
-        <a href="#services">相談できること</a>
+        <a href="#services">サービス</a>
         <a href="#events">大会・リーグ実績</a>
         <a href="#profile">代表紹介</a>
         <a href="#contact">お問い合わせ</a>
