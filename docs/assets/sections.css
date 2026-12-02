@@ -317,3 +317,58 @@ body {
     gap: 1.15rem;
   }
 }
+
+/* ---------- Section headings: centered title + two-tone bar (goal / pitch) ---------- */
+.design-goal { --bar-accent: #ff6a55; }
+.design-teal { --bar-accent: #007d78; }
+.design-teal #events { --bar-accent: #b5e8df; }
+
+:is(.design-goal, .design-teal) :is(#events, #services, #about, #contact) {
+  padding-block: clamp(4.5rem, 9vw, 7.5rem);
+}
+
+:is(.design-goal, .design-teal) :is(#events, #services, #about, #contact) .section-head {
+  max-width: 44rem;
+  margin: 0 auto clamp(2.5rem, 5.5vw, 3.75rem);
+  text-align: center;
+}
+
+:is(.design-goal, .design-teal) :is(#events, #services, #about, #contact) .section-head h2 {
+  display: block;
+  position: relative;
+  margin: 0;
+  padding: 0 0 clamp(1.3rem, 3vw, 1.7rem);
+  border: 0;
+}
+
+:is(.design-goal, .design-teal) :is(#events, #services, #about, #contact) .section-head h2::after {
+  content: "";
+  position: absolute;
+  inset: auto auto 0 50%;
+  width: clamp(4.5rem, 10vw, 6rem);
+  height: 4px;
+  flex: none;
+  border: 0;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, currentColor 0 50%, var(--bar-accent) 50% 100%);
+}
+
+:is(.design-goal, .design-teal) :is(#events, #services, #about, #contact) .section-head .heading-label {
+  margin: 0 0 .5rem;
+}
+
+:is(.design-goal, .design-teal) :is(#events, #services, #about, #contact) .section-head > p:not(.heading-label) {
+  max-width: 36rem;
+  margin: clamp(1.4rem, 3.2vw, 1.9rem) auto 0;
+}
+
+/* Centered headings read better with the content stacked under them */
+:is(.design-goal, .design-teal) #events .events-action { justify-self: center; }
+
+:is(.design-goal, .design-teal) #about {
+  display: block;
+  /* the section carries .wrap, so extend its white background to the full width */
+  box-shadow: 0 0 0 100vmax white;
+  clip-path: inset(0 -100vmax);
+}
+:is(.design-goal, .design-teal) #about .about-copy { margin-inline: auto; }
