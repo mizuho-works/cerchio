@@ -91,10 +91,11 @@
 .service-entrances { --entrance-bg: #eaf6f8; }
 
 .service-entrances a { grid-template-columns: auto minmax(0, 1fr) auto; gap: .6rem; }
-.service-icon { flex: none; width: 24px; height: 24px; background: var(--service-icon-color, #086d66); -webkit-mask: url("../assets/service-icons.png") no-repeat var(--icon-position, 0px) 0 / 96px 24px; mask: url("../assets/service-icons.png") no-repeat var(--icon-position, 0px) 0 / 96px 24px; }
-.service-icon[data-icon="1"] { --icon-position: -24px; }
-.service-icon[data-icon="2"] { --icon-position: -48px; }
-.service-icon[data-icon="3"] { --icon-position: -72px; }
+.service-icon { flex: none; width: 24px; height: 24px; background: var(--service-icon-color, #086d66); -webkit-mask: no-repeat center / contain; mask: no-repeat center / contain; }
+.service-icon[data-icon="0"] { -webkit-mask-image: url("../assets/icons/calendar-check.svg"); mask-image: url("../assets/icons/calendar-check.svg"); }
+.service-icon[data-icon="1"] { -webkit-mask-image: url("../assets/icons/globe.svg"); mask-image: url("../assets/icons/globe.svg"); }
+.service-icon[data-icon="2"] { -webkit-mask-image: url("../assets/icons/users.svg"); mask-image: url("../assets/icons/users.svg"); }
+.service-icon[data-icon="3"] { -webkit-mask-image: url("../assets/icons/smartphone.svg"); mask-image: url("../assets/icons/smartphone.svg"); }
 
 .events-photo { grid-column: 1 / -1; position: relative; margin: clamp(1.35rem, 3.5vw, 2.75rem) 0 0; }
 .events-photo img { display: block; width: 100%; height: clamp(10.5rem, 26vw, 19rem); object-fit: cover; object-position: 50% 58%; }

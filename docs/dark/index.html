@@ -153,7 +153,11 @@ mark{background:linear-gradient(transparent 58%,rgba(20,168,116,.32) 58%);color:
 .svc-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .svc h3{font-size:20px;color:var(--navy)}
 .icon{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--mint)}
-.icon i{width:24px;height:24px;transform:scale(1.35);background:var(--green);-webkit-mask:url("../assets/service-icons.png") no-repeat var(--x,0) 0/96px 24px;mask:url("../assets/service-icons.png") no-repeat var(--x,0) 0/96px 24px}
+.icon i{width:28px;height:28px;background:var(--green);-webkit-mask:no-repeat center/contain;mask:no-repeat center/contain}
+.icon i[data-i="calendar-check"]{-webkit-mask-image:url("../assets/icons/calendar-check.svg");mask-image:url("../assets/icons/calendar-check.svg")}
+.icon i[data-i="globe"]{-webkit-mask-image:url("../assets/icons/globe.svg");mask-image:url("../assets/icons/globe.svg")}
+.icon i[data-i="users"]{-webkit-mask-image:url("../assets/icons/users.svg");mask-image:url("../assets/icons/users.svg")}
+.icon i[data-i="smartphone"]{-webkit-mask-image:url("../assets/icons/smartphone.svg");mask-image:url("../assets/icons/smartphone.svg")}
 .svc > p{margin-top:10px;color:var(--muted)}
 .svc dl{margin-top:14px;border-top:1px solid var(--line)}
 .svc dt{margin-top:12px;font-weight:700;font-size:15px}
@@ -419,18 +423,18 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
     </div>
     <div class="svc-grid">
       <article class="svc" id="service-events">
-        <div class="svc-top"><h3>大会の企画・運営</h3><span class="icon" aria-hidden="true"><i style="--x:0px"></i></span></div>
+        <div class="svc-top"><h3>大会の企画・運営</h3><span class="icon" aria-hidden="true"><i data-i="calendar-check"></i></span></div>
         <p>新しい大会の企画から、既存の公式戦・招待大会の運営まで。</p>
         <a class="link" href="#contact" data-topic="大会・リーグ運営">大会運営について相談する</a>
       </article>
       <article class="svc" id="service-exchange">
-        <div class="svc-top"><h3>海外チーム・選手の受け入れ</h3><span class="icon" aria-hidden="true"><i style="--x:-24px"></i></span></div>
+        <div class="svc-top"><h3>海外チーム・選手の受け入れ</h3><span class="icon" aria-hidden="true"><i data-i="globe"></i></span></div>
         <p>来日チームの対戦相手を調整し、海外選手には日本のチームでの練習参加をサポートします。</p>
         <p>チーム・選手ともに、性別や年代を問わずご相談いただけます。</p>
         <a class="link" href="#contact" data-topic="海外チーム・選手の受け入れ">受け入れについて相談する</a>
       </article>
       <article class="svc" id="service-support">
-        <div class="svc-top"><h3>選手・指導者のサポート</h3><span class="icon" aria-hidden="true"><i style="--x:-48px"></i></span></div>
+        <div class="svc-top"><h3>選手・指導者のサポート</h3><span class="icon" aria-hidden="true"><i data-i="users"></i></span></div>
         <p>進路相談、個人やチームのプレー分析、指導者へのアドバイス。</p>
         <dl>
           <dt>サッカーの進路相談</dt><dd>性別を問わず、主に8歳から22歳までの選手の進路についてアドバイスします。</dd>
@@ -440,7 +444,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
         <a class="link" href="#contact" data-topic="進路・プレー・指導の相談">進路・プレー・指導について相談する</a>
       </article>
       <article class="svc" id="service-apps">
-        <div class="svc-top"><h3>試合・大会運営アプリ</h3><span class="icon" aria-hidden="true"><i style="--x:-72px"></i></span></div>
+        <div class="svc-top"><h3>試合・大会運営アプリ</h3><span class="icon" aria-hidden="true"><i data-i="smartphone"></i></span></div>
         <p>スマホでの公式記録作成や、試合結果からの対戦表・順位表づくりに。</p>
         <dl>
           <dt>サッカー公式記録作成アプリ</dt><dd>公式記録をスマートフォンで入力してPDFで出力できます。得点者、警告・退場の対象選手、チーム順位は自動で集計します。</dd>

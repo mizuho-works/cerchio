@@ -13,6 +13,7 @@ Cerchio（チェルキオ）のホームページ制作用リポジトリです�
 | 相談フォーム型 | https://mizuho-works.github.io/cerchio/consult/ | `docs/consult/` |
 
 - `docs/assets/` … 各案で共通の画像・CSS
+- `docs/assets/icons/` … アイコン（[Lucide](https://lucide.dev/) v0.460.0、ISCライセンス。`LICENSE.txt` 同梱）
 - `site-copy.md` … 最初に作った原稿（現在のページの文章とは一部異なります）
 
 ## 状態
