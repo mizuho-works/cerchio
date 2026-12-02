@@ -51,9 +51,34 @@ body.design-teal {
 .back-to-top:hover { border-color: var(--event-accent, #18786d); }
 .float.show ~ .back-to-top { bottom: max(4.5rem, calc(env(safe-area-inset-bottom) + 3.75rem)); }
 
+html.photo-preview { scroll-padding-top: 4.25rem; }
+.photo-preview .header { position: sticky; top: 0; z-index: 50; }
+.photo-preview .header-cta-mobile { display: none; }
+.photo-preview .desktop-nav .nav-contact,
+.photo-preview .header-cta-mobile {
+  min-height: 44px;
+  padding: .35rem .9rem;
+  border: 0;
+  border-radius: .55rem;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
 @media (min-width: 681px) {
   html.photo-preview { scroll-padding-top: 5.25rem; }
-  .photo-preview .header { position: sticky; top: 0; z-index: 50; }
+}
+
+@media (max-width: 680px) {
+  .photo-preview .header-cta-mobile {
+    display: inline-flex;
+    align-items: center;
+    margin-inline-start: auto;
+    padding-inline: .65rem;
+    font-size: .82rem;
+  }
 }
 
 .navy-mint {
