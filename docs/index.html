@@ -550,8 +550,9 @@ a{color:inherit}
   .flow-profile.content-disclosure { margin-top: .75rem; }
 }
 </style>
+  <link rel="stylesheet" href="assets/sections.css">
 </head>
-<body>
+<body class="design-original">
 
 <!-- ================= HEADER ================= -->
 <header class="hd">
@@ -655,12 +656,19 @@ a{color:inherit}
     </div>
 
     <div class="fixtures">
-      <article class="fx rv featured-event">
-        <div class="fx-date"><span class="lbl">DECEMBER</span><span class="m">12<small>月</small></span></div>
+      <article class="fx rv featured-event lead-event">
+        <figure class="events-photo">
+          <img src="assets/football-ground.webp" alt="" width="1100" height="733" loading="lazy" decoding="async">
+          <figcaption>イメージ写真</figcaption>
+        </figure>
         <div class="fx-body">
-          <div class="fx-tags"><span class="chip">U-15 / U-18 / U-20</span></div>
+          <p class="event-period">12月</p>
           <h3>なでしこ U-15 / U-18 / U-20 交流試合 in 関西</h3>
           <p>U-15・U-18・U-20のチームが集う交流試合です。</p>
+          <ul class="event-stats">
+            <li><strong>約60</strong>チーム参加</li>
+            <li><strong>260</strong>試合</li>
+          </ul>
         </div>
       </article>
 
@@ -692,10 +700,6 @@ a{color:inherit}
       </article>
     </div>
 
-    <figure class="events-photo">
-        <img src="assets/football-ground.webp" alt="" width="1100" height="733" loading="lazy" decoding="async">
-        <figcaption>イメージ写真</figcaption>
-      </figure>
     <div class="more-note rv">
       <div>
         <h3>そのほかの大会の企画・運営</h3>
@@ -717,32 +721,32 @@ a{color:inherit}
 
     <div class="svc-list">
       <article class="svc svc-entry rv" id="support">
-        <span class="n" aria-hidden="true">01</span>
-        <h3><span class="tag">TOURNAMENTS</span>大会の企画・運営</h3>
+        <div class="service-emblem" aria-hidden="true"><span class="service-icon" data-icon="0"></span></div>
+        <h3>大会の企画・運営</h3>
         <div class="svc-info">
           <p>新しい大会の企画から、既存の公式戦・招待大会の運営まで。</p>
           <a href="#contact" data-contact-topic="大会運営のご依頼">大会運営について相談する</a>
         </div>
       </article>
       <article class="svc svc-entry rv" id="international">
-        <span class="n" aria-hidden="true">02</span>
-        <h3><span class="tag">INTERNATIONAL</span>海外チーム・選手の受け入れ</h3>
+        <div class="service-emblem" aria-hidden="true"><span class="service-icon" data-icon="1"></span></div>
+        <h3>海外チーム・選手の受け入れ</h3>
         <div class="svc-info">
           <p>来日チームの対戦相手を調整し、海外選手には日本のチームでの練習参加をサポートします。</p>
           <details class="content-disclosure"><summary class="disclosure-control"><span>受け入れの対象</span><span class="disclosure-chevron" aria-hidden="true"></span></summary><p>チーム・選手ともに、性別や年代を問わずご相談いただけます。</p><div class="flow-detail-link"><a href="#contact" data-contact-topic="海外チーム・選手の受け入れ">受け入れについて相談する</a></div></details>
         </div>
       </article>
       <article class="svc svc-entry rv" id="consult">
-        <span class="n" aria-hidden="true">03</span>
-        <h3><span class="tag">COACHING</span>選手・指導者のサポート</h3>
+        <div class="service-emblem" aria-hidden="true"><span class="service-icon" data-icon="2"></span></div>
+        <h3>選手・指導者のサポート</h3>
         <div class="svc-info">
           <p>進路相談、個人やチームのプレー分析、指導者へのアドバイス。</p>
           <details class="content-disclosure"><summary class="disclosure-control"><span>サポート内容を見る</span><span class="disclosure-chevron" aria-hidden="true"></span></summary><dl><dt>サッカーの進路相談</dt><dd>性別を問わず、主に8歳から22歳までの選手の進路についてアドバイスします。</dd><dt>プレー分析・指導</dt><dd>選手個人やチームのプレーを分析し、その内容をもとにアドバイスや指導を行います。</dd><dt>指導者へのアドバイス</dt><dd>プロ・アマチュアを問わず、サッカー指導者の方が現場で抱えている課題について、解決に向けたアドバイスを行います。</dd></dl><div class="flow-detail-link"><a href="#contact">進路・プレー・指導について相談する</a></div></details>
         </div>
       </article>
       <article class="svc svc-entry rv" id="apps">
-        <span class="n" aria-hidden="true">04</span>
-        <h3><span class="tag">APPS</span>試合・大会運営アプリ</h3>
+        <div class="service-emblem" aria-hidden="true"><span class="service-icon" data-icon="3"></span></div>
+        <h3>試合・大会運営アプリ</h3>
         <div class="svc-info">
           <p>スマホでの公式記録作成や、試合結果からの対戦表・順位表づくりに。</p>
           <details class="content-disclosure"><summary class="disclosure-control"><span>アプリの機能を見る</span><span class="disclosure-chevron" aria-hidden="true"></span></summary><dl><dt>サッカー公式記録作成アプリ</dt><dd>公式記録をスマートフォンで入力してPDFで出力できます。得点者、警告・退場の対象選手、チーム順位は自動で集計します。</dd><dt>大会トーナメント表・リーグ戦表作成アプリ</dt><dd>試合結果からトーナメント表やリーグ戦表を自動作成します。作成した表はPDFで出力でき、Webでの公開にも対応しています。</dd></dl><div class="flow-detail-link"><a href="#contact" data-contact-topic="アプリについて">アプリについて問い合わせる</a></div></details>
@@ -778,13 +782,12 @@ a{color:inherit}
 <section class="sec ct" id="contact">
   <div class="wrap ct-grid">
     <div class="rv">
-      <div class="sec-head" style="grid-template-columns:1fr;margin-bottom:32px">
+      <div class="sec-head">
         <div class="sec-no" style="grid-row:auto">04</div>
         <p class="sec-label">CONTACT</p>
       </div>
       <p class="ct-big">まずはお気軽に<br>ご相談ください</p>
       <p class="ct-lead">大会運営のご依頼、海外チーム・選手の受け入れ、進路のご相談、アプリについてなど、どんなことでもお問い合わせください。大会の開催時期や参加チーム数、相談したい内容など、分かる範囲でお聞かせください。</p>
-      <div class="ct-types"><span>大会・イベント</span><span>大会運営のご依頼</span><span>海外受け入れ</span><span>進路相談</span><span>プレー分析・指導</span><span>指導者向け</span><span>アプリ</span></div>
     </div>
     <form class="form rv" onsubmit="event.preventDefault(); alert('これはデザイン確認用のサンプルです。送信機能はまだありません。');">
       <div class="f"><label for="f1">お名前<span class="req">REQUIRED</span></label><input id="f1" name="name" required autocomplete="name"></div>
