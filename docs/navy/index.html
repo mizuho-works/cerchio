@@ -457,9 +457,22 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
 .ft small{display:block;margin-top:32px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}
 
 /* ---------- Floating CTA ---------- */
-.float{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;align-items:center;gap:8px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:999px;box-shadow:0 10px 28px rgba(17,26,46,.28);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s,background .2s}
+.floating-actions {
+  position: fixed;
+  z-index: 42;
+  right: clamp(.75rem, 2vw, 1.25rem);
+  bottom: max(.75rem, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .625rem;
+  pointer-events: none;
+}
+.floating-actions a { pointer-events: auto; }
+.floating-actions .back-to-top { position: static; }
+.float { display: flex;align-items:center;gap:8px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:999px;box-shadow:0 10px 28px rgba(17,26,46,.28);transition:background .2s}
 .float::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--dot)}
-.float.show{opacity:1;transform:none;pointer-events:auto}
+.float:not(.show) { display: none; }
 .float:hover{background:var(--green)}
 
 /* ---------- Responsive ---------- */
@@ -491,7 +504,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
   .svc{padding:22px 20px}
   .icon{width:52px;height:52px}
   .stat .v b{font-size:24px}
-  .float{right:12px;bottom:12px;padding:12px 18px;font-size:14px}
+  .float{padding:12px 18px;font-size:14px}
   .ft nav{gap:8px 24px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -885,7 +898,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
   </div>
 </footer>
 
-<a class="float" href="#contact">相談する</a>
+<div class="floating-actions">
+  <a class="back-to-top" href="#top" hidden><span aria-hidden="true">↑</span>ページ上部へ</a>
+  <a class="float" href="#contact">相談する</a>
+</div>
 
 <script>
   const form = document.getElementById('contact-form');
@@ -910,7 +926,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
   new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; sync(); }).observe(document.querySelector('.hero'));
   new IntersectionObserver(([e]) => { atContact = e.isIntersecting; sync(); }).observe(document.getElementById('contact'));
 </script>
-<a class="back-to-top" href="#top" hidden><span aria-hidden="true">↑</span>ページ上部へ</a>
   <script src="../assets/design-switch.js?v=comparison-2" data-family="circle" defer></script>
 </body>
 </html>
