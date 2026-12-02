@@ -1,0 +1,24 @@
+.hero .hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .85rem;
+  width: fit-content;
+  min-height: 3rem;
+  padding: .5rem .6rem .5rem 1rem;
+  border-radius: .75rem;
+  box-shadow: 0 4px 12px rgba(8, 16, 28, .18);
+}
+
+.hero .hero-cta span {
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .23);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.hero .hero-cta:hover span { background: rgba(255, 255, 255, .38); }
