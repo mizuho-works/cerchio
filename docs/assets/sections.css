@@ -544,3 +544,16 @@ body #services .service-grid > article.service:nth-child(even) .service-copy {
   .cta-btn { padding: .6rem 2.1rem .6rem 1.4rem; font-size: .92rem; white-space: nowrap; }
   .cta-btn::after { right: 1rem; }
 }
+
+/* ---------- Other services icon list (from consult) ---------- */
+#services .more-svc-title { margin: clamp(2.25rem, 5vw, 3rem) 0 0; font-size: 1rem; font-weight: 700; }
+#services .more-svc { margin-top: .9rem; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border: 2px solid rgba(17,26,46,.12); border-radius: 12px; background: #fff; overflow: hidden; }
+#services .more-svc a { display: flex; flex-direction: column; align-items: center; gap: .5rem; padding: 1.1rem .5rem; text-align: center; font-size: .82rem; font-weight: 700; line-height: 1.45; text-decoration: none; color: #111a2e; transition: background .2s; }
+#services .more-svc a + a { border-left: 2px dashed rgba(17,26,46,.12); }
+#services .more-svc a:hover { background: rgba(17,26,46,.04); }
+#services .more-svc svg { width: 2.1rem; height: 2.1rem; color: #111a2e; }
+@media (max-width: 860px) {
+  #services .more-svc { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #services .more-svc a:nth-child(4) { border-left: 0; }
+  #services .more-svc a:nth-child(n+4) { border-top: 2px dashed rgba(17,26,46,.12); }
+}

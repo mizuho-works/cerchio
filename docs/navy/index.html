@@ -299,6 +299,15 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
 .cta-btn::after{content:"";position:absolute;right:20px;top:50%;width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:translateY(-50%) rotate(45deg)}
 .cta-btn:hover{background:var(--navy)}
 @media (max-width:640px){.cta-band-grid{grid-template-columns:1fr}.cta-card p{font-size:15px}.cta-card{padding-left:16px;padding-right:16px}.cta-btn{padding:10px 34px 10px 22px;font-size:14.5px;white-space:nowrap}.cta-btn::after{right:16px}}
+
+/* other services icon list (same as consult) */
+.more-svc-title{margin-top:44px;font-size:16px;font-weight:700}
+.more-svc{margin-top:14px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:2px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.more-svc a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 8px;text-align:center;font-size:13px;font-weight:700;line-height:1.45;text-decoration:none;transition:background .2s}
+.more-svc a+a{border-left:2px dashed var(--line)}
+.more-svc a:hover{background:var(--mint)}
+.more-svc svg{width:34px;height:34px;color:var(--navy)}
+@media (max-width:860px){.more-svc{grid-template-columns:repeat(3,minmax(0,1fr))}.more-svc a:nth-child(4){border-left:0}.more-svc a:nth-child(n+4){border-top:2px dashed var(--line)}}
 </style>
 </head>
 <body>
@@ -468,6 +477,15 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
         <a class="link" href="#contact" data-topic="アプリ">アプリについて問い合わせる</a>
         </div>
       </article>
+    </div>
+    <p class="more-svc-title">その他のサービス</p>
+    <div class="more-svc">
+      <a href="#service-support"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"> <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /> <polyline points="16 7 22 7 22 13" /> </svg>進路相談</a>
+      <a href="#service-support"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"> <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /> </svg>プレー分析<br>・指導</a>
+      <a href="#service-support"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"> <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> </svg>指導者への<br>アドバイス</a>
+      <a href="#service-apps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"> <rect width="14" height="20" x="5" y="2" rx="2" ry="2" /> <path d="M12 18h.01" /> </svg>公式記録<br>作成アプリ</a>
+      <a href="#service-apps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"> <path d="M10 12h11" /> <path d="M10 18h11" /> <path d="M10 6h11" /> <path d="M4 10h2" /> <path d="M4 6h1v4" /> <path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1" /> </svg>対戦表・<br>順位表アプリ</a>
+      <a href="#service-exchange"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"> <path d="M8 3 4 7l4 4" /> <path d="M4 7h16" /> <path d="m16 21 4-4-4-4" /> <path d="M20 17H4" /> </svg>海外チームと<br>試合を組む</a>
     </div>
   </div>
 </section>
