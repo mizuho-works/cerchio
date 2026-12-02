@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta name="format-detection" content="telephone=no, address=no, email=no, date=no">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#111a2e">
@@ -306,6 +307,23 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
 .more-svc a:hover{background:var(--mint)}
 .more-svc svg{width:34px;height:34px;color:var(--navy)}
 @media (max-width:860px){.more-svc{grid-template-columns:repeat(3,minmax(0,1fr))}.more-svc a:nth-child(4){border-left:0}.more-svc a:nth-child(n+4){border-top:2px dashed var(--line)}}
+
+/* profile: points + timeline */
+.prof-v2{display:block}
+.prof-v2 .points{margin-top:22px;border-top:1px solid var(--line)}
+.prof-v2 .point{display:grid;grid-template-columns:80px minmax(0,1fr);gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.prof-v2 .pnum{width:80px;height:80px;border-radius:50%;border:2px dotted var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--en);line-height:1}
+.prof-v2 .pnum small{font-size:12px;font-weight:600}
+.prof-v2 .pnum b{font-size:28px;font-weight:700;margin-top:2px}
+.prof-v2 .point h4{font-size:clamp(17px,2.2vw,21px);line-height:1.5}
+.prof-v2 .point h4 em{font-style:normal;color:var(--green)}
+.prof-v2 .point p{margin-top:6px;color:var(--muted)}
+.prof-bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:30px}
+.prof-v2 .philo{border-left:5px solid var(--dot);background:var(--mint);border-radius:0 12px 12px 0;padding:16px 20px}
+.prof-v2 .philo h4{font-size:13px;color:var(--green)}
+.prof-v2 .philo p{margin-top:6px;font-weight:700}
+.prof-v2 .name-note{margin-top:16px}
+@media (max-width:640px){.prof-bottom{grid-template-columns:1fr;gap:28px}.prof-v2 .point{grid-template-columns:64px minmax(0,1fr);gap:14px}.prof-v2 .pnum{width:64px;height:64px}.prof-v2 .pnum b{font-size:22px}}
 </style>
 </head>
 <body>
@@ -486,27 +504,31 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
 <section class="sec sec-paper" id="about" aria-labelledby="about-title">
   <div class="wrap">
     <div class="head"><h2 id="about-title">代表紹介</h2></div>
-    <div class="prof">
-      <div>
-        <p class="role-line">代表</p>
-        <h3>天野 泰男</h3>
-        <p class="lead">育成年代を指導し、女子サッカーリーグの監督を経験。</p>
-        <div class="quote">
-          <h4>指導で大切にしてきたこと</h4>
-          <p>「自分で考え、自分で判断し、自分で行動する人間に育てる」ことを指導理念としています。</p>
+    <div class="prof prof-v2">
+      <div class="prof-top"><p class="role-line">代表</p><h3>天野 泰男</h3><p class="lead">育成年代を指導し、女子サッカーリーグの監督を経験。</p></div>
+      <div class="points">
+            <div class="point"><div class="pnum"><small>point</small><b>01.</b></div><div><h4><em>育成年代</em>を指導してきた経験</h4><p>大阪体育大学卒業後、神戸FCで主に小・中学生年代を指導。神戸市少年選抜の監督を務める。</p></div></div>
+            <div class="point"><div class="pnum"><small>point</small><b>02.</b></div><div><h4><em>女子サッカーリーグ</em>のコーチ・監督を歴任</h4><p>日本女子サッカーリーグの田崎ペルーレでコーチ、監督を歴任。</p></div></div>
+            <div class="point"><div class="pnum"><small>point</small><b>03.</b></div><div><h4><em>イタリアの育成方法</em>を研究</h4><p>フレスカでイタリアの育成方法を研究し、チームの指導に取り入れる。</p></div></div>
+          </div>
+      <div class="prof-bottom">
+        <div><p class="career-title">経歴</p>
+          <ol class="career">
+            <li><b>大阪体育大学</b><span>卒業</span></li>
+            <li><b>神戸FC</b><span>主に小・中学生年代を指導。神戸市少年選抜の監督を務める</span></li>
+            <li><b>田崎ペルーレ</b><span>日本女子サッカーリーグでコーチ、監督を歴任</span></li>
+            <li><b>フレスカ</b><span>イタリアの育成方法を研究し、チームの指導に取り入れる</span></li>
+            <li><b>ヴィッセル神戸</b></li>
+            <li><b>大阪桐蔭高等学校</b><span>2007年に着任</span></li>
+          </ol>
         </div>
-        <p class="name-note">Cerchio（チェルキオ）は、イタリア語で「円」や「輪」を意味します。</p>
-      </div>
-      <div>
-        <p class="career-title">経歴</p>
-        <ol class="career">
-          <li><b>大阪体育大学</b><span>卒業</span></li>
-          <li><b>神戸FC</b><span>主に小・中学生年代を指導。神戸市少年選抜の監督を務める</span></li>
-          <li><b>田崎ペルーレ</b><span>日本女子サッカーリーグでコーチ、監督を歴任</span></li>
-          <li><b>フレスカ</b><span>イタリアの育成方法を研究し、チームの指導に取り入れる</span></li>
-          <li><b>ヴィッセル神戸</b></li>
-          <li><b>大阪桐蔭高等学校</b><span>2007年に着任</span></li>
-        </ol>
+        <div>
+          <div class="philo">
+            <h4>指導で大切にしてきたこと</h4>
+            <p>指導理念は「自分で考え、自分で判断し、自分で行動する人間に育てる」こと。</p>
+          </div>
+          <p class="name-note">Cerchio（チェルキオ）は、イタリア語で「円」「輪」の意味。</p>
+        </div>
       </div>
     </div>
   </div>

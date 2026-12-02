@@ -628,3 +628,26 @@ body #services .service-copy a.text-link:hover { background: rgba(17, 26, 46, .0
   body #services .service-grid > article.service .service-copy,
   body #services .service-grid > article.service:nth-child(even) .service-copy { padding: 0; margin-top: .7rem; }
 }
+
+/* ---------- Profile: points + timeline ---------- */
+.design-goal #about { --pt-accent: #d2513f; --pt-line: #ff806d; }
+.design-teal #about { --pt-accent: #08736e; --pt-line: #4fa9a3; }
+#about .points { margin-top: 1.5rem; border-top: 1px solid rgba(17,26,46,.1); }
+#about .point { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 1.1rem; padding: 1.4rem 0; border-bottom: 1px solid rgba(17,26,46,.1); }
+#about .pnum { width: 4.6rem; height: 4.6rem; border-radius: 50%; border: 2px dotted #111a2e; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; color: #111a2e; }
+#about .pnum small { font-size: .72rem; font-weight: 700; }
+#about .pnum b { font-size: 1.55rem; font-weight: 800; margin-top: .15rem; }
+#about .point h4 { margin: 0; font-size: clamp(1.05rem, 2.4vw, 1.3rem); line-height: 1.5; color: #111a2e; }
+#about .point h4 em { font-style: normal; color: var(--pt-accent); }
+#about .point p { margin: .4rem 0 0; color: #596277; line-height: 1.85; }
+#about .career-ttl { margin: 2rem 0 0; font-size: 1rem; }
+#about .career li::before { background: var(--pt-line); }
+#about .philo { margin-top: 1.75rem; border-left: 5px solid var(--pt-line); background: rgba(17,26,46,.03); border-radius: 0 12px 12px 0; padding: 1rem 1.25rem; }
+#about .philo h4 { margin: 0; font-size: .85rem; color: var(--pt-accent); }
+#about .philo p { margin: .35rem 0 0; font-weight: 700; color: #111a2e; line-height: 1.8; }
+#about .name-note { margin-top: 1.25rem; font-size: .9rem; color: #596277; }
+@media (max-width: 680px) {
+  #about .point { grid-template-columns: 3.9rem minmax(0, 1fr); gap: .9rem; }
+  #about .pnum { width: 3.9rem; height: 3.9rem; }
+  #about .pnum b { font-size: 1.3rem; }
+}

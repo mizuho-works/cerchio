@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta name="format-detection" content="telephone=no, address=no, email=no, date=no">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#111a2e">
@@ -259,6 +260,16 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
 .rs-v{white-space:nowrap;font-size:12px;font-weight:700;color:var(--muted)}
 .rs-v b{font-family:var(--en);font-size:26px;color:var(--navy);margin-right:2px}
 @media (max-width:640px){.rs-list{grid-template-columns:1fr}.rs-list li{padding:16px 18px}.rs-v b{font-size:22px}}
+
+/* profile timeline */
+#profile .career-ttl{margin-top:32px;font-size:16px}
+#profile .career{margin-top:12px;border-left:2px solid var(--line)}
+#profile .career li{position:relative;padding:0 0 16px 20px;line-height:1.6}
+#profile .career li::before{content:"";position:absolute;left:-7px;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--dot);border:2px solid #fff}
+#profile .career li:last-child{padding-bottom:0}
+#profile .career b{display:block}
+#profile .career span{display:block;color:var(--muted);font-size:14px}
+#profile .name-note{margin-top:16px;font-size:14px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -410,20 +421,30 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
     <div class="prof-head"><h3>天野 泰男</h3><span>育成年代を指導し、女子サッカーリーグの監督を経験。</span></div>
     <div class="point">
       <div class="pnum"><small>point</small><b>01.</b></div>
-      <div><h4><em>育成年代</em>を指導してきた経験</h4><p>大阪体育大学卒業後、神戸FCで主に小・中学生年代を指導し、神戸市少年選抜の監督を務めました。</p></div>
+      <div><h4><em>育成年代</em>を指導してきた経験</h4><p>大阪体育大学卒業後、神戸FCで主に小・中学生年代を指導。神戸市少年選抜の監督を務める。</p></div>
     </div>
     <div class="point">
       <div class="pnum"><small>point</small><b>02.</b></div>
-      <div><h4><em>女子サッカーリーグ</em>のコーチ・監督を歴任</h4><p>日本女子サッカーリーグの田崎ペルーレでコーチ、監督を歴任しました。</p></div>
+      <div><h4><em>女子サッカーリーグ</em>のコーチ・監督を歴任</h4><p>日本女子サッカーリーグの田崎ペルーレでコーチ、監督を歴任。</p></div>
     </div>
     <div class="point">
       <div class="pnum"><small>point</small><b>03.</b></div>
-      <div><h4><em>イタリアの育成方法</em>を研究</h4><p>フレスカではイタリアの育成方法を研究し、チームの指導に取り入れました。ヴィッセル神戸を経て、2007年に大阪桐蔭高等学校に着任しました。</p></div>
+      <div><h4><em>イタリアの育成方法</em>を研究</h4><p>フレスカでイタリアの育成方法を研究し、チームの指導に取り入れる。</p></div>
     </div>
+    <h4 class="career-ttl">経歴</h4>
+    <ol class="career">
+            <li><b>大阪体育大学</b><span>卒業</span></li>
+            <li><b>神戸FC</b><span>主に小・中学生年代を指導。神戸市少年選抜の監督を務める</span></li>
+            <li><b>田崎ペルーレ</b><span>日本女子サッカーリーグでコーチ、監督を歴任</span></li>
+            <li><b>フレスカ</b><span>イタリアの育成方法を研究し、チームの指導に取り入れる</span></li>
+            <li><b>ヴィッセル神戸</b></li>
+            <li><b>大阪桐蔭高等学校</b><span>2007年に着任</span></li>
+          </ol>
     <div class="philo">
       <h4>指導で大切にしてきたこと</h4>
-      <p>「自分で考え、自分で判断し、自分で行動する人間に育てる」ことを指導理念としています。</p>
+      <p>指導理念は「自分で考え、自分で判断し、自分で行動する人間に育てる」こと。</p>
     </div>
+    <p class="name-note">Cerchio（チェルキオ）は、イタリア語で「円」「輪」の意味。</p>
   </div>
 </section>
 
