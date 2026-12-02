@@ -68,7 +68,6 @@ mark{background:linear-gradient(transparent 58%,rgba(20,168,116,.32) 58%);color:
 .hero .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem 1.1rem; margin-top: 1.7rem; }
 .hero .primary { display: inline-flex; align-items: center; justify-content: center; min-height: 3.1rem; padding: .72rem 1rem; border: 1px solid transparent; background: var(--dot); color: var(--navy); font-size: .96rem; font-weight: 750; line-height: 1.4; text-align: center; text-decoration: none; }
 .hero .primary:hover { background: var(--mint-2); }
-.hero .secondary-action { color: inherit; font-size: .95rem; font-weight: 750; text-decoration: underline; text-underline-offset: .3em; }
 .hero .image-credit { position: absolute; bottom: .6rem; right: 1rem; color: #fff; background: #111a2ed9; padding: .1rem .4rem; font-size: .75rem; }
 
 @media (max-width: 680px) {
@@ -80,7 +79,6 @@ mark{background:linear-gradient(transparent 58%,rgba(20,168,116,.32) 58%);color:
   .hero-label { font-size: .85rem; gap: .55rem; line-height: 1.45; }
   .hero-label::before { width: 1.2rem; }
   .hero .actions { margin-top: 1.15rem; }
-  .hero .secondary-action { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
 /* ---------- Quick panel (under hero) ---------- */
@@ -365,7 +363,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
     <p class="hero-label">ピッチから、次の舞台へ。</p>
     <h1 id="hero-title"><span>大会をつくり、</span><span>チームと選手を支える。</span></h1>
     <p class="hero-copy">サッカー大会・リーグの運営、海外チーム・選手の受け入れ、選手・指導者の支援、試合運営アプリ。</p>
-    <div class="actions"><a class="button primary" href="#contact">相談する</a><a class="secondary-action" href="#events">関わってきた大会を見る</a></div>
+    <div class="actions"><a class="button primary" href="#contact">相談する</a></div>
   </div>
   <small class="image-credit">イメージ画像</small>
 </section>
@@ -374,7 +372,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
 <section class="quick" aria-label="サービス一覧">
   <div class="wrap quick-grid">
     <div>
-      <h2 class="q-title">Cerchioの<b>サービス</b></h2>
+      <h2 class="q-title">Cerchioに<b>お任せください</b></h2>
       <div class="chips">
         <a href="#service-events">大会の企画・運営</a>
         <a href="#service-events">公式戦・招待大会の運営</a>
