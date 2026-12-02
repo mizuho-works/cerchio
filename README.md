@@ -10,8 +10,9 @@ Cerchio（チェルキオ）のホームページ制作用リポジトリです�
 | ゴールネット | https://mizuho-works.github.io/cerchio/goal/ | `docs/goal/` |
 | 青空のピッチ | https://mizuho-works.github.io/cerchio/pitch/ | `docs/pitch/` |
 | ロゴトーン（白×ネイビー） | https://mizuho-works.github.io/cerchio/dark/ | `docs/dark/` |
+| 相談フォーム型 | https://mizuho-works.github.io/cerchio/consult/ | `docs/consult/` |
 
-- `docs/assets/` … 3案で共通の画像・CSS
+- `docs/assets/` … 各案で共通の画像・CSS
 - `site-copy.md` … 最初に作った原稿（現在のページの文章とは一部異なります）
 
 ## 状態
