@@ -275,6 +275,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
 
 </style>
   <link rel="stylesheet" href="../assets/company.css?v=1">
+  <link rel="stylesheet" href="../assets/service-cards.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -366,15 +367,23 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
 <section class="sec" id="services" aria-labelledby="services-title">
   <div class="wrap">
     <h2 class="ttl" id="services-title">サービス</h2>
-    <div class="feat-grid">
-      <div>
-        <div class="media photo"><img src="../assets/photos/service-events.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"><small>イメージ写真</small></div>
-        <div class="feat-txt"><div><h3>大会の企画・運営</h3><p>新しい大会の企画から、既存の公式戦・招待大会の運営まで。担当者の方の負担を軽くします。</p></div></div>
-      </div>
-      <div>
-        <div class="media photo"><img src="../assets/photos/service-exchange.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"><small>イメージ写真</small></div>
-        <div class="feat-txt"><div><h3>海外チーム・選手の受け入れ</h3><p>来日チームの対戦相手を調整し、海外選手には日本のチームでの練習参加をサポートします。</p></div></div>
-      </div>
+    <div class="service-cards">
+      <article class="service-card">
+        <figure class="service-card-photo"><img src="../assets/photos/service-events.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"><figcaption>イメージ写真</figcaption></figure>
+        <div class="service-card-body">
+          <h3>大会の企画・運営</h3>
+          <p>新しい大会の企画から、既存の公式戦・招待大会の運営まで。担当者の方の負担を軽くします。</p>
+          <a class="service-card-link" href="#contact" data-topic="大会・リーグ運営">大会運営について相談する</a>
+        </div>
+      </article>
+      <article class="service-card">
+        <figure class="service-card-photo"><img src="../assets/photos/service-exchange.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"><figcaption>イメージ写真</figcaption></figure>
+        <div class="service-card-body">
+          <h3>海外チーム・選手の受け入れ</h3>
+          <p>来日チームの対戦相手を調整し、海外選手には日本のチームでの練習参加をサポートします。</p>
+          <a class="service-card-link" href="#contact" data-topic="海外チーム・選手の受け入れ">受け入れについて相談する</a>
+        </div>
+      </article>
     </div>
 
     <p class="sub-ttl">その他のサービス</p>
