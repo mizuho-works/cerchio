@@ -1,0 +1,93 @@
+.company-overview {
+  --company-accent: var(--green);
+  --company-ink: var(--text);
+  color: var(--company-ink);
+}
+
+.design-goal .company-overview {
+  --company-accent: #a43d30;
+  --company-ink: var(--ink);
+  background: var(--paper);
+}
+
+.design-teal .company-overview {
+  --company-accent: var(--teal-text);
+  --company-ink: var(--ink);
+  background: #f4faf9;
+}
+
+.company-overview .wrap { max-width: 48rem; }
+
+.company-overview .company-label {
+  margin: 0 0 .5rem;
+  color: var(--company-accent);
+  font-size: .8rem;
+  font-weight: 750;
+  letter-spacing: .18em;
+}
+
+.company-label::before {
+  content: "";
+  display: inline-block;
+  width: .8em;
+  height: .8em;
+  margin-inline-end: .65em;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+:is(.design-goal, .design-teal) .company-overview .section-head { text-align: center; }
+
+:is(.design-goal, .design-teal) .company-overview h2 {
+  display: block;
+  position: relative;
+  padding: 0 0 1.4rem;
+  border: 0;
+}
+
+:is(.design-goal, .design-teal) .company-overview h2::after {
+  content: "";
+  position: absolute;
+  inset: auto auto 0 50%;
+  width: clamp(4.5rem, 10vw, 6rem);
+  height: 4px;
+  border: 0;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, currentColor 50%, var(--bar-accent) 50%);
+}
+
+.company-details {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.company-details > div {
+  display: grid;
+  grid-template-columns: clamp(5rem, 23%, 10rem) minmax(0, 1fr);
+  gap: clamp(.65rem, 2.5vw, 1.75rem);
+  padding: clamp(.9rem, 2.5vw, 1.3rem) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.company-details dt { font-weight: 750; }
+.company-details dd { margin: 0; overflow-wrap: anywhere; }
+
+.company-details ul {
+  margin: 0;
+  padding: 0 0 0 1.15em;
+  list-style: disc;
+}
+
+.company-details li + li { margin-top: .25em; }
+
+.company-pending {
+  display: inline-block;
+  max-width: 100%;
+  padding: .1em .5em;
+  border: 1px dashed #ac893f;
+  border-radius: .4em;
+  background: #fff5dc;
+  color: #73541b;
+  font-size: .8em;
+}
