@@ -446,3 +446,61 @@ body #services .svc-photo small {
 
 /* goal: results without the photo */
 .design-goal #events .lead-event.featured-event { grid-template-columns: minmax(0, 1fr); }
+
+/* ---------- Services: alternating photo / text rows (goal, pitch) ---------- */
+body #services .service-grid { grid-template-columns: minmax(0, 1fr); gap: clamp(1rem, 3vw, 1.6rem); }
+body #services .service-grid > article.service {
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  grid-template-areas: "photo title" "photo copy";
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(1.25rem, 3.5vw, 2.75rem);
+  align-items: start;
+  padding: 0;
+  min-height: 0;
+}
+body #services .service-grid > article.service:nth-child(even) {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  grid-template-areas: "title photo" "copy photo";
+}
+body #services .service-grid > article.service .svc-photo {
+  grid-area: photo;
+  grid-column: auto;
+  margin: 0;
+  aspect-ratio: auto;
+  min-height: 240px;
+  height: 100%;
+}
+body #services .service-grid > article.service > h3 {
+  grid-area: title;
+  padding: clamp(1.4rem, 3.5vw, 2.4rem) clamp(1.4rem, 3.5vw, 2.4rem) 0 0;
+}
+body #services .service-grid > article.service .service-copy {
+  grid-area: copy;
+  grid-column: auto;
+  margin-top: .5rem;
+  padding: 0 clamp(1.4rem, 3.5vw, 2.4rem) clamp(1.4rem, 3.5vw, 2.4rem) 0;
+}
+body #services .service-grid > article.service:nth-child(even) > h3,
+body #services .service-grid > article.service:nth-child(even) .service-copy {
+  padding-left: clamp(1.4rem, 3.5vw, 2.4rem);
+  padding-right: 0;
+}
+@media (max-width: 680px) {
+  body #services .service-grid > article.service {
+    grid-template-columns: 40% minmax(0, 1fr);
+    grid-template-areas: "photo title" "copy copy";
+    grid-template-rows: auto auto;
+    column-gap: 0;
+    align-items: center;
+  }
+  body #services .service-grid > article.service:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr) 40%;
+    grid-template-areas: "title photo" "copy copy";
+  }
+  body #services .service-grid > article.service .svc-photo { min-height: 0; height: auto; aspect-ratio: 4 / 3; }
+  body #services .service-grid > article.service > h3,
+  body #services .service-grid > article.service:nth-child(even) > h3 { padding: 0 1rem; font-size: 1.05rem; }
+  body #services .service-grid > article.service .service-copy,
+  body #services .service-grid > article.service:nth-child(even) .service-copy { padding: .9rem 1rem 1.1rem; margin-top: 0; }
+  body #services .svc-photo small { right: .4rem; bottom: .4rem; font-size: .62rem; }
+}

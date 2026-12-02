@@ -153,7 +153,7 @@ mark{background:linear-gradient(transparent 58%,rgba(20,168,116,.32) 58%);color:
 .svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
 .svc{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 28px 28px;scroll-margin-top:96px}
 .svc{overflow:hidden}
-.svc-photo{position:relative;margin:-26px -28px 20px;aspect-ratio:16/9;overflow:hidden}
+.svc-photo{position:relative;overflow:hidden}
 .svc-photo img{width:100%;height:100%;object-fit:cover}
 .svc-photo small{position:absolute;right:10px;bottom:10px;font-size:11px;color:#fff;background:rgba(17,26,46,.65);padding:1px 8px;border-radius:999px}
 .svc-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
@@ -260,13 +260,33 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
   .ev-top{height:120px}
   .ev-top.photo{height:170px}
   .svc{padding:22px 20px}
-  .svc-photo{margin:-22px -20px 16px}
   .icon{width:52px;height:52px}
   .stat .v b{font-size:24px}
   .float{right:12px;bottom:12px;padding:12px 18px;font-size:14px}
   .ft nav{gap:8px 24px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* services: alternating photo / text rows */
+.svc-grid{grid-template-columns:minmax(0,1fr)!important}
+.svc{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);padding:0;align-items:stretch}
+.svc:nth-child(even){grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+.svc:nth-child(even) .svc-photo{order:2}
+.svc .svc-photo{margin:0;aspect-ratio:auto;min-height:240px}
+.svc-body{padding:28px 32px 30px;align-self:center}
+@media (max-width:640px){
+  .svc,.svc:nth-child(even){grid-template-columns:40% minmax(0,1fr);align-items:center}
+  .svc:nth-child(even){grid-template-columns:minmax(0,1fr) 40%}
+  .svc-body{display:contents}
+  .svc .svc-photo{grid-row:1;grid-column:1;order:0;min-height:0;aspect-ratio:4/3}
+  .svc:nth-child(even) .svc-photo{grid-column:2}
+  .svc-top{grid-row:1;grid-column:2;padding:0 16px}
+  .svc:nth-child(even) .svc-top{grid-column:1}
+  .svc-top h3{font-size:17px}
+  .svc-body > :not(.svc-top){grid-column:1/-1;margin-left:18px;margin-right:18px}
+  .svc-body > :nth-child(2){margin-top:14px}
+  .svc-body > :last-child{margin-bottom:20px}
+}
 </style>
 </head>
 <body>
@@ -377,19 +397,24 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
     <div class="svc-grid">
       <article class="svc" id="service-events">
         <figure class="svc-photo"><img src="../assets/photos/service-events.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"><small>イメージ写真</small></figure>
+        <div class="svc-body">
         <div class="svc-top"><h3>大会の企画・運営</h3></div>
         <p>新しい大会の企画から、既存の公式戦・招待大会の運営まで。</p>
         <a class="link" href="#contact" data-topic="大会・リーグ運営">大会運営について相談する</a>
+        </div>
       </article>
       <article class="svc" id="service-exchange">
         <figure class="svc-photo"><img src="../assets/photos/service-exchange.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"><small>イメージ写真</small></figure>
+        <div class="svc-body">
         <div class="svc-top"><h3>海外チーム・選手の受け入れ</h3></div>
         <p>来日チームの対戦相手を調整し、海外選手には日本のチームでの練習参加をサポートします。</p>
         <p>チーム・選手ともに、性別や年代を問わずご相談いただけます。</p>
         <a class="link" href="#contact" data-topic="海外チーム・選手の受け入れ">受け入れについて相談する</a>
+        </div>
       </article>
       <article class="svc" id="service-support">
         <figure class="svc-photo"><img src="../assets/photos/service-support.webp?v=2" alt="" width="1200" height="675" loading="lazy" decoding="async"><small>イメージ写真</small></figure>
+        <div class="svc-body">
         <div class="svc-top"><h3>選手・指導者のサポート</h3></div>
         <p>進路相談、個人やチームのプレー分析、指導者へのアドバイス。</p>
         <dl>
@@ -398,9 +423,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
           <dt>指導者へのアドバイス</dt><dd>プロ・アマチュアを問わず、サッカー指導者の方が現場で抱えている課題について、解決に向けたアドバイスを行います。</dd>
         </dl>
         <a class="link" href="#contact" data-topic="進路・プレー・指導の相談">進路・プレー・指導について相談する</a>
+        </div>
       </article>
       <article class="svc" id="service-apps">
         <figure class="svc-photo"><img src="../assets/photos/service-apps.webp?v=2" alt="" width="1200" height="675" loading="lazy" decoding="async"><small>イメージ写真</small></figure>
+        <div class="svc-body">
         <div class="svc-top"><h3>試合・大会運営アプリ</h3></div>
         <p>スマホでの公式記録作成や、試合結果からの対戦表・順位表づくりに。</p>
         <dl>
@@ -408,6 +435,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
           <dt>大会トーナメント表・リーグ戦表作成アプリ</dt><dd>試合結果からトーナメント表やリーグ戦表を自動作成します。作成した表はPDFで出力でき、Webでの公開にも対応しています。</dd>
         </dl>
         <a class="link" href="#contact" data-topic="アプリ">アプリについて問い合わせる</a>
+        </div>
       </article>
     </div>
   </div>
