@@ -5,8 +5,8 @@
   gap: clamp(1rem, 2.8vw, 2rem);
 }
 
-.design-goal .service-cards { --service-accent: #c45341; --service-ink: var(--ink); }
-.design-teal .service-cards { --service-accent: #298b87; --service-ink: var(--ink); }
+.design-goal .service-cards { --service-accent: #1a7f0e; --service-ink: var(--ink); }
+.design-teal .service-cards { --service-accent: #1c41c5; --service-ink: var(--ink); }
 
 .service-card {
   display: grid;
@@ -15,11 +15,11 @@
   align-items: center;
   gap: clamp(1.1rem, 4vw, 3rem);
   padding: clamp(1.1rem, 3.5vw, 2.75rem);
-  border: 1px solid rgba(17, 26, 46, .08);
+  border: 1px solid rgba(15, 27, 69, .08);
   border-radius: clamp(1rem, 2.7vw, 2rem);
   background: #fff;
   color: var(--service-ink);
-  box-shadow: 0 5px 24px rgba(17, 26, 46, .09);
+  box-shadow: 0 5px 24px rgba(15, 27, 69, .09);
   scroll-margin-top: 1.5rem;
 }
 
@@ -44,7 +44,7 @@
   inset: auto .45rem .45rem auto;
   padding: .1rem .65rem;
   border-radius: 999px;
-  background: rgba(17, 26, 46, .8);
+  background: rgba(15, 27, 69, .8);
   color: #fff;
   font-size: .75rem;
 }
@@ -89,7 +89,7 @@
   transform: rotate(45deg);
 }
 
-.service-card-link:hover { background: rgba(17, 26, 46, .04); }
+.service-card-link:hover { background: rgba(15, 27, 69, .04); }
 
 @media (max-width: 680px) {
   .service-card {

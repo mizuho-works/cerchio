@@ -1,12 +1,12 @@
 .service-entrances {
-  --entrance-accent: #0b7552;
-  --entrance-bg: #f4f8f6;
+  --entrance-accent: #1c41c5;
+  --entrance-bg: #f4f6fb;
   padding-block: clamp(1.6rem, 3.8vw, 3rem);
   background: var(--entrance-bg);
   color: var(--ink, var(--text));
 }
-.design-goal .service-entrances { --entrance-accent: #a43d30; --entrance-bg: #faf5ef; }
-.design-teal .service-entrances { --entrance-accent: #08736e; --entrance-bg: #eaf6f8; }
+.design-goal .service-entrances { --entrance-accent: #1a7f0e; --entrance-bg: #f1f4fc; }
+.design-teal .service-entrances { --entrance-accent: #1c41c5; --entrance-bg: #eef2fd; }
 
 .service-entrances h2 { margin: 0 0 1rem; font-size: clamp(1.15rem, 2.4vw, 1.65rem); line-height: 1.4; }
 .service-entrances h2 b { color: var(--entrance-accent); }
@@ -40,7 +40,7 @@
   line-height: 1.35;
   text-align: center;
   text-decoration: none;
-  box-shadow: 0 2px 6px rgba(17, 26, 46, .045);
+  box-shadow: 0 2px 6px rgba(15, 27, 69, .045);
 }
 
 .service-entrances .entrance-label {
@@ -79,7 +79,7 @@
 
 .service-entrances a:hover {
   border-color: var(--entrance-accent);
-  box-shadow: 0 4px 14px rgba(17, 26, 46, .1);
+  box-shadow: 0 4px 14px rgba(15, 27, 69, .1);
 }
 
 @media (max-width: 420px) {
