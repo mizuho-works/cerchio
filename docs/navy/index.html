@@ -327,6 +327,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--dot);border-colo
 .prof-v2 .pts-ttl{margin-top:26px;font-size:16px}
 .prof-v2 .pnum small{font-family:var(--ja);font-size:11px;font-weight:700}
 .prof-v2 .points{margin-top:10px}
+
+/* career as a table */
+.prof-v2 .career{list-style:none;margin-top:12px;padding:0;border-left:0;border-top:1px solid var(--line)}
+.prof-v2 .career li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:13px 4px;border-bottom:1px solid var(--line);line-height:1.6}
+.prof-v2 .career li::before{content:none}
+.prof-v2 .career b{display:block;font-weight:700}
+.prof-v2 .career span{display:block;color:var(--muted);font-size:14px}
+@media (max-width:640px){.prof-v2 .career li{grid-template-columns:112px minmax(0,1fr);gap:12px;padding:11px 2px}.prof-v2 .career b{font-size:14px}.prof-v2 .career span{font-size:13px}}
 </style>
 </head>
 <body>
