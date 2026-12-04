@@ -5,18 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#1b3465">
-  <meta name="description" content="PitchNotaはCerchioのサッカー公式記録作成アプリ。スマホで試合を記録し、得点者やシュート数の集計から公式記録のPDF出力まで行えます。">
+  <meta name="description" content="PitchNotaは大会・リーグの記録係向けのサッカー公式記録作成アプリ。スマホで試合を記録し、集計から公式記録のPDF出力まで行えます。">
   <title>PitchNota｜サッカー公式記録作成アプリ｜Cerchio</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <a class="skip" href="#main">本文へ</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="../">
-        <img src="../assets/cerchio-logo.png?v=3" width="600" height="502" alt="Cerchio ホーム">
+      <a class="brand" href="../" aria-label="Cerchio ホーム">
+        <img src="../assets/cerchio-logo.png?v=3" width="600" height="502" alt="">
+        <span>PitchNota</span>
       </a>
-      <a class="back" href="../#service-apps">Cerchioのサービスに戻る</a>
+      <nav aria-label="ページ内メニュー">
+        <a href="#features">使い方</a>
+        <a href="#sample">PDFの見本</a>
+      </nav>
+      <div class="app-access">
+        <a class="button secondary" href="https://script.google.com/macros/s/AKfycbyjgpDTzjqtlK9QJ0ODWMbzb3yPzjvBHyWuR1sEcO5dW37xDb4xN787f3npLuB1zc26/exec" aria-describedby="login-note">アプリを開く</a>
+        <small id="login-note">Googleログインが必要</small>
+      </div>
     </div>
   </header>
 
@@ -24,66 +32,102 @@
     <section class="intro" aria-labelledby="product-title">
       <div class="wrap intro-grid">
         <div class="intro-copy">
-          <p class="product-type">サッカー公式記録作成アプリ</p>
-          <h1 id="product-title">PitchNota</h1>
-          <p class="lead">試合の記録から、<br>公式記録のPDFまで。</p>
-          <p>得点や交代などを試合中にスマホで入力。得点者やシュート数の集計、公式記録の作成まで行えます。</p>
-          <a class="button primary" href="https://script.google.com/macros/s/AKfycbyjgpDTzjqtlK9QJ0ODWMbzb3yPzjvBHyWuR1sEcO5dW37xDb4xN787f3npLuB1zc26/exec" aria-describedby="login-note">PitchNotaを開く <span aria-hidden="true">↗</span></a>
-          <p class="login-note" id="login-note">未ログインの場合はGoogleのログイン画面が表示されます。</p>
+          <p class="product-type">大会・リーグの記録係向け</p>
+          <h1 id="product-title">試合中にスマホで記録。<br>試合後は、公式記録を<span>PDFに。</span></h1>
+          <p class="intro-description">PitchNotaはサッカーの公式記録作成アプリです。得点・交代・警告をその場で入力し、得点者やシュート数の集計からPDFの出力・共有まで、スマホで進められます。</p>
+          <a class="button primary" href="#video"><span class="play" aria-hidden="true"></span>30秒で使い方を見る</a>
         </div>
-
-        <figure class="video" id="video">
-          <video controls playsinline preload="metadata" poster="intro-poster.webp" width="1280" height="720" aria-label="PitchNotaの30秒紹介動画">
-            <source src="intro.mp4" type="video/mp4">
-            <a href="intro.mp4">PitchNotaの紹介動画を開く（MP4）</a>
-          </video>
-          <figcaption>30秒の紹介動画</figcaption>
-        </figure>
+        <div class="hero-visual">
+          <figure class="hero-screen">
+            <div class="phone">
+              <img src="screen-match.webp" width="404" height="599" alt="試合時間が表示され、得点・交代・警告を選べるPitchNotaの操作画面">
+            </div>
+            <figcaption>試合中の入力画面</figcaption>
+          </figure>
+          <figure class="hero-sheet">
+            <a href="#sample">
+              <img src="report-sample.webp" width="708" height="1000" alt="">
+              <span>公式記録の見本</span>
+            </a>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <section class="workflow wrap" id="features" aria-labelledby="features-title">
-      <h2 id="features-title">試合前から試合後まで</h2>
-      <ol class="steps">
-        <li>
-          <span class="step-number" aria-hidden="true">01</span>
-          <div>
-            <h3>カレンダーから試合を選ぶ</h3>
-            <p>記録する試合を選ぶと、対戦カードと会場が自動で入ります。</p>
-          </div>
-        </li>
-        <li>
-          <span class="step-number" aria-hidden="true">02</span>
-          <div>
-            <h3>試合中の出来事を記録する</h3>
-            <p>得点・交代・警告などをタップで入力。記録時刻はアプリのタイマーから入ります。</p>
-          </div>
-        </li>
-        <li>
-          <span class="step-number" aria-hidden="true">03</span>
-          <div>
-            <h3>得点者・シュート数を自動集計する</h3>
-            <p>入力した記録から集計されるので、試合後に手作業で数え直す手間を減らせます。</p>
-          </div>
-        </li>
-        <li>
-          <span class="step-number" aria-hidden="true">04</span>
-          <div>
-            <h3>公式記録をPDFで出力する</h3>
-            <p>記録を確認したら、公式記録をPDFに。試合後の送付までスマホで進められます。</p>
-          </div>
-        </li>
-      </ol>
+    <section class="watch wrap section-pad" id="video" aria-labelledby="video-title">
+      <h2 id="video-title">30秒で見る、試合記録の流れ</h2>
+      <figure class="video">
+        <video controls playsinline preload="none" poster="video-poster.webp" width="1280" height="720" aria-label="PitchNotaの30秒紹介動画">
+          <source src="intro.mp4" type="video/mp4">
+          <a href="intro.mp4">PitchNotaの紹介動画を開く（MP4）</a>
+        </video>
+      </figure>
     </section>
 
-    <section class="inquiry wrap" aria-labelledby="inquiry-title">
-      <div>
-        <h2 id="inquiry-title">導入・使い方について</h2>
-        <p>大会やチームでの利用について、Cerchioにご相談ください。</p>
+    <section class="workflow section-pad" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <h2 id="features-title">試合前の準備から、終わった後の提出まで</h2>
+        <ol class="steps" role="list">
+          <li>
+            <div class="step-copy">
+              <p class="step-number"><span>1</span> 試合前</p>
+              <h3>カレンダーから試合を選ぶ</h3>
+              <p>記録する試合を選ぶと、対戦カードと会場が自動で入ります。</p>
+            </div>
+            <div class="step-screen"><img src="screen-calendar.webp" width="404" height="751" loading="lazy" alt="カレンダーの下に選択した試合と会場が表示される画面"></div>
+          </li>
+          <li>
+            <div class="step-copy">
+              <p class="step-number"><span>2</span> 試合中</p>
+              <h3>得点・交代・警告をタップで記録</h3>
+              <p>試合中に起きたことをその場で入力。記録時刻はアプリのタイマーから入ります。</p>
+            </div>
+            <div class="step-screen"><img src="screen-match.webp" width="404" height="599" loading="lazy" alt="得点・交代・警告のボタンと、入力済みの得点経過"></div>
+          </li>
+          <li>
+            <div class="step-copy">
+              <p class="step-number"><span>3</span> 試合後</p>
+              <h3>得点者・シュート数の集計を確認</h3>
+              <p>入力した記録から自動集計されるので、試合後に数え直す手間を減らせます。</p>
+            </div>
+            <div class="step-screen"><img src="screen-tally.webp" width="388" height="561" loading="lazy" alt="選手別にシュート数と得点を集計した画面"></div>
+          </li>
+          <li>
+            <div class="step-copy">
+              <p class="step-number"><span>4</span> 提出</p>
+              <h3>公式記録をPDFで出力・共有</h3>
+              <p>記録を確認してPDFを作成。試合後の送付までスマホで進められます。</p>
+            </div>
+            <div class="step-screen"><img src="screen-export.webp" width="388" height="666" loading="lazy" alt="対戦情報と記録の確認画面。PDFのダウンロードと送信のボタンがある"></div>
+          </li>
+        </ol>
       </div>
-      <a class="button primary" href="../#contact">導入について相談する <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="sample section-pad wrap" id="sample" aria-labelledby="sample-title">
+      <div class="sample-copy">
+        <h2 id="sample-title">公式記録PDFの見本</h2>
+        <p>対戦カードや会場、得点・交代・警告の経過、シュート数など、記録に入る項目を確認できます。</p>
+        <a class="button secondary" href="report-sample.pdf">記録用紙の見本を見る（PDF）</a>
+        <p class="sample-note">架空の試合で作った掲載用サンプルです。実際の出力書式や大会所定の提出様式と異なる場合があります。</p>
+      </div>
+      <figure class="sample-paper">
+        <a href="report-sample.pdf" aria-label="公式記録のPDF見本を拡大して見る">
+          <img src="report-sample.webp" width="708" height="1000" loading="lazy" alt="試合情報、試合経過、チーム別集計をまとめた架空の試合記録">
+        </a>
+      </figure>
+    </section>
+
+    <section class="access section-pad" aria-labelledby="access-title">
+      <div class="wrap access-inner">
+        <div>
+          <h2 id="access-title">利用を始めるには</h2>
+          <p>アプリを開き、Googleアカウントでログインしてください。</p>
+        </div>
+        <a class="button secondary" href="https://script.google.com/macros/s/AKfycbyjgpDTzjqtlK9QJ0ODWMbzb3yPzjvBHyWuR1sEcO5dW37xDb4xN787f3npLuB1zc26/exec">アプリを開く</a>
+      </div>
     </section>
   </main>
-  <footer class="footer"><div class="wrap"><small>© Cerchio</small></div></footer>
+  <footer class="footer"><div class="wrap"><a href="../#service-apps">Cerchioのサービスに戻る</a><small>© Cerchio</small></div></footer>
 </body>
 </html>
