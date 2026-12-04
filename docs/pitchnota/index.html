@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#172e56">
   <meta name="description" content="PitchNotaは大会・リーグの記録係向けのサッカー公式記録作成アプリ。スマホで試合を記録し、集計から公式記録のPDF出力まで行えます。">
   <title>PitchNota｜サッカー公式記録作成アプリ｜Cerchio</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <a class="skip" href="#main">本文へ</a>
@@ -23,7 +23,7 @@
         <a href="#sample">PDF見本</a>
       </nav>
       <div class="app-access">
-        <a class="button secondary" href="https://script.google.com/macros/s/AKfycbyjgpDTzjqtlK9QJ0ODWMbzb3yPzjvBHyWuR1sEcO5dW37xDb4xN787f3npLuB1zc26/exec" aria-describedby="login-note">アプリを開く</a>
+        <a class="button launch" href="https://script.google.com/macros/s/AKfycbyjgpDTzjqtlK9QJ0ODWMbzb3yPzjvBHyWuR1sEcO5dW37xDb4xN787f3npLuB1zc26/exec" aria-describedby="login-note">アプリを開く</a>
         <small id="login-note">Googleログインが必要</small>
       </div>
     </div>
@@ -38,7 +38,7 @@
           <p class="intro-description">得点・交代・警告を試合中に入力。得点者やシュート数の集計から、提出用のPDF作成までスマホで進められます。</p>
           <div class="hero-actions">
             <a class="button primary" href="#video"><span class="play" aria-hidden="true"></span>30秒の紹介動画を見る</a>
-            <a class="hero-link" href="#sample">PDFの見本を見る</a>
+            <a class="button hero-link" href="#sample">PDFの見本を見る</a>
           </div>
         </div>
         <div class="hero-visual">
@@ -75,34 +75,38 @@
         <h2 id="features-title">一試合の記録ができるまで</h2>
         <ol class="steps" role="list">
           <li>
+            <span class="step-number" aria-hidden="true">01</span>
             <div class="step-copy">
-              <p class="step-phase"><span aria-hidden="true">01</span> 試合前</p>
+              <p class="step-phase">試合前</p>
               <h3>カレンダーから試合を選ぶ</h3>
-              <p>記録する試合を選ぶと、対戦カードと会場が自動で入ります。</p>
+              <p>試合を選ぶと、対戦カードと会場が自動で入ります。</p>
             </div>
-            <div class="step-screen"><img src="screen-calendar.webp" width="404" height="751" loading="lazy" alt="カレンダーの下に選択した試合と会場が表示される画面"></div>
+            <div class="step-screen step-screen-calendar"><img src="screen-calendar.webp" width="404" height="751" loading="lazy" alt="カレンダーの下に選択した試合と会場が表示される画面"></div>
           </li>
           <li>
+            <span class="step-number" aria-hidden="true">02</span>
             <div class="step-copy">
-              <p class="step-phase"><span aria-hidden="true">02</span> 試合中</p>
+              <p class="step-phase">試合中</p>
               <h3><span>得点・交代・警告を</span><wbr><span>タップで記録</span></h3>
-              <p>試合中に起きたことをその場で入力。記録時刻はアプリのタイマーから入ります。</p>
+              <p>記録時刻はアプリのタイマーから自動で入ります。</p>
             </div>
-            <div class="step-screen"><img src="screen-match.webp" width="404" height="599" loading="lazy" alt="得点・交代・警告のボタンと、入力済みの得点経過"></div>
+            <div class="step-screen step-screen-match"><img src="screen-match.webp" width="404" height="599" loading="lazy" alt="得点・交代・警告のボタンと、入力済みの得点経過"></div>
           </li>
           <li>
+            <span class="step-number" aria-hidden="true">03</span>
             <div class="step-copy">
-              <p class="step-phase"><span aria-hidden="true">03</span> 試合後</p>
+              <p class="step-phase">試合後</p>
               <h3><span>得点者・シュート数の</span><wbr><span>集計を確認</span></h3>
-              <p>入力した記録から自動集計されるので、試合後に数え直す手間を減らせます。</p>
+              <p>試合中の入力から自動で集計します。</p>
             </div>
-            <div class="step-screen"><img src="screen-tally.webp" width="388" height="561" loading="lazy" alt="選手別にシュート数と得点を集計した画面"></div>
+            <div class="step-screen step-screen-tally"><img src="screen-tally.webp" width="388" height="561" loading="lazy" alt="選手別にシュート数と得点を集計した画面"></div>
           </li>
           <li>
+            <span class="step-number" aria-hidden="true">04</span>
             <div class="step-copy">
-              <p class="step-phase"><span aria-hidden="true">04</span> 提出</p>
+              <p class="step-phase">提出</p>
               <h3>公式記録をPDFで出力・共有</h3>
-              <p>記録を確認してPDFを作成。試合後の送付までスマホで進められます。</p>
+              <p>記録を確認し、スマホでPDFを作成・送付できます。</p>
             </div>
             <div class="step-screen"><img src="screen-export.webp" width="388" height="666" loading="lazy" alt="対戦情報と記録の確認画面。PDFのダウンロードと送信のボタンがある"></div>
           </li>
@@ -115,7 +119,7 @@
         <div class="sample-copy">
           <h2 id="sample-title">公式記録PDFの見本</h2>
           <p>対戦カードや会場、得点・交代・警告の経過、シュート数など、記録に入る項目を確認できます。</p>
-          <a class="button secondary" href="report-sample.pdf">記録用紙を拡大して見る（PDF）</a>
+          <a class="button secondary" href="report-sample.pdf">記録用紙をPDFで見る</a>
           <p class="sample-note">架空の試合で作った掲載用サンプルです。実際の出力書式や大会所定の提出様式と異なる場合があります。</p>
         </div>
         <figure class="sample-paper">
@@ -129,7 +133,7 @@
     <section class="access section-pad" aria-labelledby="access-title">
       <div class="wrap access-inner">
         <div>
-          <h2 id="access-title">PitchNotaを使う</h2>
+          <h2 id="access-title">PitchNotaで試合を記録する</h2>
           <p>アプリを開き、Googleアカウントでログインしてください。</p>
         </div>
         <a class="button primary" href="https://script.google.com/macros/s/AKfycbyjgpDTzjqtlK9QJ0ODWMbzb3yPzjvBHyWuR1sEcO5dW37xDb4xN787f3npLuB1zc26/exec">アプリを開く</a>
