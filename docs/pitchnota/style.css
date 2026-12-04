@@ -26,8 +26,16 @@ h2 { font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.42; letter-spacing: -
 
 .site-header { position: sticky; top: 0; z-index: 2; background: #fff; border-bottom: 1px solid var(--line); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: .55rem; }
-.brand { display: inline-flex; align-items: center; gap: .65rem; color: var(--navy); font-size: clamp(1.18rem, 2vw, 1.42rem); font-weight: 850; text-decoration: none; }
-.brand img { width: 2.75rem; }
+.brand { position: relative; display: block; flex: 0 1 12rem; min-width: 0; aspect-ratio: 3.12; overflow: hidden; }
+.brand img {
+  /* Trim the supplied image's white margins in the header. */
+  position: absolute;
+  top: 50%;
+  left: -13.2%;
+  width: 119%;
+  max-width: none;
+  transform: translateY(-52%);
+}
 .header-inner nav { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.65rem); margin-left: auto; font-size: .875rem; font-weight: 750; }
 .header-inner nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .header-inner nav a:hover, .footer a:hover { text-decoration: underline; text-underline-offset: .2em; }
@@ -115,6 +123,7 @@ h2 { font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.42; letter-spacing: -
 @media (max-width: 700px) {
   .wrap { width: calc(100% - 2rem); }
   .header-inner nav { display: none; }
+  .brand { flex-basis: 10.25rem; }
   .intro-grid, .watch, .sample-grid { grid-template-columns: 1fr; }
   .intro-grid { gap: 2rem; }
   .intro h1 { font-size: clamp(1.7rem, 7.9vw, 2.9rem); }
