@@ -6,6 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#12203f">
+<script>
+  if (new URLSearchParams(location.search).get('design') === 'night') {
+    document.documentElement.dataset.design = 'night';
+  }
+</script>
 <title>Cerchio（チェルキオ）｜サッカー大会・リーグ運営、海外交流、選手・指導者サポート</title>
 <meta name="description" content="Cerchio（チェルキオ）は、関西を中心にサッカー大会・リーグの企画運営、海外チーム・選手の受け入れ、選手・指導者へのサポート、サッカー運営アプリの開発・販売を行っています。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -515,13 +520,17 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);border-co
   <link rel="stylesheet" href="assets/service-entrances.css?v=brand2">
   <link rel="stylesheet" href="assets/hero-cta.css?v=brand2">
   <link rel="stylesheet" href="assets/site.css?v=wave">
+  <link rel="stylesheet" href="assets/night.css">
   </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
 
 <header class="hd" id="top">
   <div class="wrap hd-in">
-    <a class="logo" href="#top"><img src="assets/cerchio-logo.png?v=3" width="600" height="502" alt="Cerchio（チェルキオ）"></a>
+    <a class="logo" href="#top">
+      <img class="logo-standard" src="assets/cerchio-logo.png?v=3" width="600" height="502" alt="Cerchio（チェルキオ）">
+      <img class="logo-night" src="assets/cerchio-logo-white.png?v=3" width="600" height="502" alt="Cerchio（チェルキオ）">
+    </a>
     <nav class="gnav" aria-label="メインナビゲーション">
       <a href="#events">大会・リーグ実績</a>
       <a href="#services">サービス</a>
@@ -552,6 +561,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);border-co
       <h1 id="concept-title"><span class="concept-title-lockup"><span class="concept-title-bracket" aria-hidden="true">「</span><span class="concept-title-ring">輪</span>で繋ぐ<span class="concept-title-bracket" aria-hidden="true">」</span><span class="concept-title-rays" aria-hidden="true"><i></i><i></i><i></i></span></span></h1>
       <p class="concept-lead">Cerchio（チェルキオ）は、<br>大会・リーグの運営から、チーム・選手の受け入れ、指導者のサポート、運営アプリまで。<br>ピッチの外から、サッカーのつながりを支えます。</p>
       <a class="hero-cta" href="#contact">相談する<span aria-hidden="true">→</span></a>
+      <a class="night-services" href="#services">サービスを見る</a>
     </div>
     <div class="diagram">
       <div class="diagram-art" aria-hidden="true">
@@ -837,7 +847,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);border-co
         <a href="#contact">お問い合わせ</a>
       </nav>
     </div>
-    <small>© Cerchio</small>
+    <small class="footer-meta">
+      <span>© Cerchio</span>
+      <a class="design-night-link" href="?design=night">写真×ナイトブルー案を見る</a>
+      <a class="design-standard-link" href="./">白×波ラインに戻る</a>
+    </small>
   </div>
 </footer>
 
